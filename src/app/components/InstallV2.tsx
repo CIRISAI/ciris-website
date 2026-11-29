@@ -18,6 +18,7 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import PageShell from "@/app/components/PageShell";
 import { contentStyles as s } from "@/app/components/v2/ContentShell";
 import StoreBadges from "@/app/components/graphics/StoreBadges";
+import { DESKTOP_RELEASE as R } from "@/lib/desktop-release";
 
 /** Inline raw HTML from the dictionary. Content is authored/machine-translated by us, never user input. */
 const h = (str: string) => ({ __html: str });
@@ -128,6 +129,34 @@ export default function InstallV2({ t, locale }: { t: Dictionary; locale: string
         <p className={s.paragraph}>{i.mobileBannerSub}</p>
         <StoreBadges labels={t.lobby.store} />
       </div>
+
+      {/* Desktop app: unsigned installers from the GitHub release. */}
+      <section className={s.section}>
+        <h2 className={s.h2}>{i.desktopTitle}</h2>
+        <p className={s.paragraph}>{i.desktopSub.replace("{version}", R.version)}</p>
+        <div className={s.ctaRow}>
+          <a href={R.windows.url} className={`${s.btn} ${s.btnP}`}>
+            {i.desktopWin} · {R.windows.size}
+          </a>
+          <a href={R.macArm.url} className={`${s.btn} ${s.btnS}`}>
+            {i.desktopMacArm} · {R.macArm.size}
+          </a>
+          <a href={R.macIntel.url} className={`${s.btn} ${s.btnS}`}>
+            {i.desktopMacIntel} · {R.macIntel.size}
+          </a>
+        </div>
+        <div className={`${s.card} ${s.cBrass}`} style={{ marginTop: 12 }}>
+          <h3>{i.desktopUnsignedTitle}</h3>
+          <p>{i.desktopUnsignedWin}</p>
+          <p>{i.desktopUnsignedMac}</p>
+        </div>
+        <p className={s.footnote}>
+          {i.desktopMore}{" "}
+          <a href={R.page} target="_blank" rel="noopener noreferrer">
+            {i.desktopMoreLink}
+          </a>
+        </p>
+      </section>
 
       {/* Method 1: pip (recommended). */}
       <section className={s.section}>
