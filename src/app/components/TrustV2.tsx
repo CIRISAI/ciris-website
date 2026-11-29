@@ -1,10 +1,10 @@
 // v2 "dark-blueprint" trust page. Renders the same t.trust.* dictionary keys the
-// old TrustContent did — no copy is rewritten or re-translated here — inside the
+// old TrustContent did, inside the
 // reusable ContentShell, with the accountable signed-action federation graphic
-// (g03, teal accent). The page's content (DMV three-pillars, multi-source
+// (g03, teal accent). The page's content (three pillars, multi-source
 // validation, unified attestation cards, the 0–5 attestation levels, CIRISPortal,
-// identity-activation pricing tiers, post-quantum readiness, platform support, and
-// the closing CTAs) is mapped onto the shared content.module vocabulary:
+// post-quantum readiness, platform support, and the closing CTAs; there are no paid
+// tiers, and CIRIS issues no licenses or certificates) is mapped onto the shared content.module vocabulary:
 // sectionLabel/h2 headers, paragraphs, callouts, and the accent card variants.
 // Every existing link / CTA is preserved verbatim.
 //
@@ -52,7 +52,7 @@ export default function TrustV2({ t, locale }: { t: Dictionary; locale: string }
         </div>
       </section>
 
-      {/* DMV Analogy - Three Pillars */}
+      {/* Three Pillars: identity, integrity, accountability */}
       <section className={s.section}>
         <p className={s.sectionLabel}>{tr.pillarsEyebrow}</p>
         <h2 className={s.h2}>{tr.pillarsH2}</h2>
@@ -215,157 +215,6 @@ export default function TrustV2({ t, locale }: { t: Dictionary; locale: string }
         </div>
       </section>
 
-      {/* Identity Activation Pricing */}
-      <section className={s.section}>
-        <p className={s.sectionLabel}>{tr.identityActivationSubheadline}</p>
-        <h2 className={s.h2}>{tr.identityActivationHeadline}</h2>
-        <div className={`${s.cardGrid} ${s.cardGridTwo}`}>
-          {/* Community */}
-          <div className={`${s.card} ${s.cOk}`}>
-            <h3>{tr.tierCommunityName}</h3>
-            <p>
-              <b>{tr.tierCommunityPrice}</b> · {tr.tierCommunityPriceSub}
-              <br />
-              {tr.tierCommunityIssuance} {tr.tierCommunityIssuanceVal}
-              <br />
-              {tr.tierCommunityBond} {tr.tierCommunityBondVal}
-              <br />
-              {tr.tierCommunityMonthly} {tr.tierCommunityMonthlyVal}
-              <br />
-              {tr.tierCommunityAgentLimit}
-              <br />
-              ✓ {tr.tierCommunityFeature1}
-              <br />
-              ✓ {tr.tierCommunityFeature2}
-              <br />
-              ✓ {tr.tierCommunityFeature3}
-              <br />
-              ✓ {tr.tierCommunityFeature4}
-            </p>
-            <p>
-              <a href="https://portal.ciris.ai" className={`${s.btn} ${s.btnP}`}>
-                {tr.tierCommunityBtn}
-              </a>
-            </p>
-          </div>
-
-          {/* Professional */}
-          <div className={`${s.card} ${s.cTeal}`}>
-            <h3>{tr.tierProfessionalName}</h3>
-            <p>
-              <b>{tr.tierProfessionalPrice}</b> · {tr.tierProfessionalPriceSub}
-              <br />
-              {tr.tierProfessionalIssuance} {tr.tierProfessionalIssuanceVal}
-              <br />
-              {tr.tierProfessionalBond} {tr.tierProfessionalBondVal}
-              <br />
-              {tr.tierProfessionalMonthly} {tr.tierProfessionalMonthlyVal}
-              <br />
-              {tr.tierProfessionalAgentLimit}
-              <br />
-              ✓ {tr.tierProfessionalFeature1}
-              <br />
-              ✓ {tr.tierProfessionalFeature2}
-              <br />
-              ✓ {tr.tierProfessionalFeature3}
-              <br />
-              ✓ {tr.tierProfessionalFeature4}
-            </p>
-            <p>
-              <a
-                href="mailto:sales@ciris.ai?subject=Professional%20Tier%20Inquiry"
-                className={`${s.btn} ${s.btnS}`}
-              >
-                {tr.tierProfessionalBtn}
-              </a>
-            </p>
-          </div>
-
-          {/* Enterprise */}
-          <div className={`${s.card} ${s.cTeal}`}>
-            <h3>{tr.tierEnterpriseName}</h3>
-            <p>
-              <b>{tr.tierEnterprisePrice}</b> · {tr.tierEnterprisePriceSub}
-              <br />
-              {tr.tierEnterpriseIssuance} {tr.tierEnterpriseIssuanceVal}
-              <br />
-              {tr.tierEnterpriseBond} {tr.tierEnterpriseBondVal}
-              <br />
-              {tr.tierEnterpriseMonthly} {tr.tierEnterpriseMonthlyVal}
-              <br />
-              {tr.tierEnterpriseAgentLimit}
-              <br />
-              ✓ {tr.tierEnterpriseFeature1}
-              <br />
-              ✓ {tr.tierEnterpriseFeature2}
-              <br />
-              ✓ {tr.tierEnterpriseFeature3}
-              <br />
-              ✓ {tr.tierEnterpriseFeature4}
-            </p>
-            <p>
-              <a
-                href="mailto:sales@ciris.ai?subject=Enterprise%20Tier%20Inquiry"
-                className={`${s.btn} ${s.btnS}`}
-              >
-                {tr.tierEnterpriseBtn}
-              </a>
-            </p>
-          </div>
-
-          {/* Safety-Critical */}
-          <div className={`${s.card} ${s.cBrass}`}>
-            <h3>{tr.tierSafetyCriticalName}</h3>
-            <p>
-              <b>{tr.tierSafetyCriticalPrice}</b> · {tr.tierSafetyCriticalPriceSub}
-              <br />
-              {tr.tierSafetyCriticalIssuance} {tr.tierSafetyCriticalIssuanceVal}
-              <br />
-              {tr.tierSafetyCriticalBond} {tr.tierSafetyCriticalBondVal}
-              <br />
-              {tr.tierSafetyCriticalMonthly} {tr.tierSafetyCriticalMonthlyVal}
-              <br />
-              {tr.tierSafetyCriticalAgentLimit}
-              <br />
-              ✓ {tr.tierSafetyCriticalFeature1}
-              <br />
-              ✓ {tr.tierSafetyCriticalFeature2}
-              <br />
-              ✓ {tr.tierSafetyCriticalFeature3}
-              <br />
-              ✓ {tr.tierSafetyCriticalFeature4}
-            </p>
-            <p>
-              <a
-                href="mailto:sales@ciris.ai?subject=Safety-Critical%20Tier%20Inquiry"
-                className={`${s.btn} ${s.btnS}`}
-              >
-                {tr.tierSafetyCriticalBtn}
-              </a>
-            </p>
-          </div>
-        </div>
-
-        {/* Pricing Explainer */}
-        <div className={s.callout}>
-          <h2 className={s.h2}>{tr.pricingExplainerH3}</h2>
-          <div className={s.cardGrid}>
-            <div className={`${s.card} ${s.cTeal}`}>
-              <h3>{tr.pricingIssuanceFeeH4}</h3>
-              <p>{tr.pricingIssuanceFeeCopy}</p>
-            </div>
-            <div className={`${s.card} ${s.cTeal}`}>
-              <h3>{tr.pricingIdentityBondH4}</h3>
-              <p>{tr.pricingIdentityBondCopy}</p>
-            </div>
-            <div className={`${s.card} ${s.cTeal}`}>
-              <h3>{tr.pricingMonthlyAssuranceH4}</h3>
-              <p>{tr.pricingMonthlyAssuranceCopy}</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Post-Quantum Cryptography */}
       <div className={s.callout}>
         <h2 className={s.h2}>{tr.pqReadyH2}</h2>
@@ -443,9 +292,6 @@ export default function TrustV2({ t, locale }: { t: Dictionary; locale: string }
             className={`${s.btn} ${s.btnS}`}
           >
             {tr.closingBtnSource}
-          </a>
-          <a href="mailto:sales@ciris.ai" className={`${s.btn} ${s.btnS}`}>
-            {tr.closingBtnContact}
           </a>
         </div>
       </section>
