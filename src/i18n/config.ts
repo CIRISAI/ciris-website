@@ -123,6 +123,7 @@ export const LOCALIZED_ROUTES: ReadonlySet<string> = new Set([
   "/plain-answers",
   "/cewpos",
   "/architecture",
+  "/holon",
 ]);
 
 /**
