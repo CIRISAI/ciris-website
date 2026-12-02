@@ -11,6 +11,7 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { ogImages } from "@/lib/seo";
 
 const ANNOUNCEMENT = "https://cirisai.github.io/CIRISHolon/frame/";
+const LADDER = "https://cirisai.github.io/CIRISHolon/ladder/";
 const REPO = "https://github.com/CIRISAI/CIRISHolon";
 const BLOB = `${REPO}/blob/main`;
 
@@ -54,6 +55,21 @@ export default function HolonPage() {
       backHref="/"
       backLabel={t.pathsCommon.back}
     >
+      {/* The live engine, up front beside the announcement. */}
+      <section className={s.cta}>
+        <div className={s.ctaRow}>
+          <a href={LADDER} className={`${s.btn} ${s.btnP}`} {...ext}>
+            ▶ Explore the theory in your browser
+          </a>
+          <a href={ANNOUNCEMENT} className={`${s.btn} ${s.btnS}`} {...ext}>
+            Read the full announcement
+          </a>
+        </div>
+        <p className={s.footnote}>
+          A live simulation, from one cell to the edge of the universe. Nothing to install.
+        </p>
+      </section>
+
       <section className={s.section}>
         <p className={s.sectionLabel}>What the frame gives</p>
         <div className={`${s.cardGrid} ${s.cardGridTwo}`}>
@@ -128,7 +144,10 @@ export default function HolonPage() {
 
       <section className={s.cta}>
         <div className={s.ctaRow}>
-          <a href={ANNOUNCEMENT} className={`${s.btn} ${s.btnP}`} {...ext}>
+          <a href={LADDER} className={`${s.btn} ${s.btnP}`} {...ext}>
+            ▶ Explore the theory in your browser
+          </a>
+          <a href={ANNOUNCEMENT} className={`${s.btn} ${s.btnS}`} {...ext}>
             Read the full announcement
           </a>
           <a href={REPO} className={`${s.btn} ${s.btnS}`} {...ext}>
