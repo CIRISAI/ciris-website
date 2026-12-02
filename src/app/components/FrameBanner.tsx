@@ -28,7 +28,7 @@ export default function FrameBanner() {
       }}
     >
       <b>The frame: matter and the horizon from one number.</b> A candidate grand unified theory,
-      staked before it was run.{" "}
+      written down before it was run.{" "}
       <span style={{ color: "#c4b5fd", fontWeight: 600, whiteSpace: "nowrap" }}>
         Read the announcement &rarr;
       </span>
