@@ -28,7 +28,7 @@ const PAPERS: { cite: string; href: string }[] = [
   { cite: "H. M. Lee, S. Raby, M. Ratz, G. G. Ross, R. Schieren, K. Schmidt-Hoberg, P. K. S. Vaudrevange, Phys. Lett. B 694, 491 (2011), arXiv:1009.0905", href: "https://arxiv.org/abs/1009.0905" },
 ];
 
-// Open questions five to twelve, in the source page's order.
+// Open questions five to thirteen, in the source page's order (colliders before "no outside check").
 const OPEN_MORE = [
   ["open5Title", "open5Body"],
   ["open6Title", "open6Body"],
@@ -37,6 +37,7 @@ const OPEN_MORE = [
   ["open9Title", "open9Body"],
   ["open10Title", "open10Body"],
   ["open11Title", "open11Body"],
+  ["open13Title", "open13Body"],
   ["open12Title", "open12Body"],
 ] as const;
 
@@ -102,17 +103,23 @@ export default function HolonV2({ t, locale }: { t: Dictionary; locale: string }
         <p className={s.footnote}>{p.playSub}</p>
       </section>
 
-      {/* Stated first, as on the source page: the model is unproven. */}
-      <section className={s.section}>
+      {/* Stated first, as on the source page: why it is published, and that it is unproven. */}
+      <section className={s.section} id="why">
         <div className={s.callout}>
           <p className={s.paragraph}>
-            <b>{p.unprovenBody}</b>{" "}
-            <a href="#open">{p.unprovenBelow}</a>
+            <b>{p.whyTitle}</b>
+          </p>
+          <p className={s.paragraph}>{p.whyP1}</p>
+          <p className={s.paragraph}>
+            {p.whyP2} <a href="#open">{p.unprovenBelow}</a>
             {" · "}
             <a href={`${LADDER}scientists.html#open`} {...ext}>
               {p.unprovenSci}
             </a>
+            . {p.whyP2End}
           </p>
+          <p className={s.paragraph}>{p.whyP3}</p>
+          <p className={s.paragraph}>{p.whyP4}</p>
         </div>
       </section>
 
