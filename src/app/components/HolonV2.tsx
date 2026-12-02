@@ -176,7 +176,7 @@ export default function HolonV2({ t, locale }: { t: Dictionary; locale: string }
         </div>
       </section>
 
-      {/* The four bits (source page #bits): when a thing is read, and what each pattern left over. */}
+      {/* The bits (source page #bits): when a thing is read, and what each pattern left over. */}
       <section className={s.section} id="bits">
         <p className={s.sectionLabel}>{p.bitsLabel}</p>
         <p className={s.paragraph}>{p.bitsP1}</p>
