@@ -28,6 +28,18 @@ const PAPERS: { cite: string; href: string }[] = [
   { cite: "H. M. Lee, S. Raby, M. Ratz, G. G. Ross, R. Schieren, K. Schmidt-Hoberg, P. K. S. Vaudrevange, Phys. Lett. B 694, 491 (2011), arXiv:1009.0905", href: "https://arxiv.org/abs/1009.0905" },
 ];
 
+// Open questions five to twelve, in the source page's order.
+const OPEN_MORE = [
+  ["open5Title", "open5Body"],
+  ["open6Title", "open6Body"],
+  ["open7Title", "open7Body"],
+  ["open8Title", "open8Body"],
+  ["open9Title", "open9Body"],
+  ["open10Title", "open10Body"],
+  ["open11Title", "open11Body"],
+  ["open12Title", "open12Body"],
+] as const;
+
 export default function HolonV2({ t, locale }: { t: Dictionary; locale: string }) {
   const p = t.holonPage;
 
@@ -90,6 +102,20 @@ export default function HolonV2({ t, locale }: { t: Dictionary; locale: string }
         <p className={s.footnote}>{p.playSub}</p>
       </section>
 
+      {/* Stated first, as on the source page: the model is unproven. */}
+      <section className={s.section}>
+        <div className={s.callout}>
+          <p className={s.paragraph}>
+            <b>{p.unprovenBody}</b>{" "}
+            <a href="#open">{p.unprovenBelow}</a>
+            {" · "}
+            <a href={`${LADDER}scientists.html#open`} {...ext}>
+              {p.unprovenSci}
+            </a>
+          </p>
+        </div>
+      </section>
+
       <section className={s.section}>
         <p className={s.sectionLabel}>{p.foundLabel}</p>
         <div className={`${s.cardGrid} ${s.cardGridTwo}`}>
@@ -121,7 +147,7 @@ export default function HolonV2({ t, locale }: { t: Dictionary; locale: string }
       </section>
 
       {/* The model's known gaps, stated on the page (from the corrected source page). */}
-      <section className={s.section}>
+      <section className={s.section} id="open">
         <p className={s.sectionLabel}>{p.openLabel}</p>
         <div className={s.cardGrid}>
           <div className={`${s.card} ${s.cRose}`}>
@@ -145,6 +171,12 @@ export default function HolonV2({ t, locale }: { t: Dictionary; locale: string }
             <h3>{p.open3Title}</h3>
             <p>{p.open3Body}</p>
           </div>
+          {OPEN_MORE.map(([title, body]) => (
+            <div key={title} className={`${s.card} ${s.cBrass}`}>
+              <h3>{p[title]}</h3>
+              <p>{p[body]}</p>
+            </div>
+          ))}
         </div>
       </section>
 
