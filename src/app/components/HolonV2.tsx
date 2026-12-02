@@ -265,9 +265,7 @@ export default function HolonV2({ t, locale }: { t: Dictionary; locale: string }
           <a href={`${LADDER}predictions.html`} className={`${s.btn} ${s.btnS}`} {...ext}>
             {p.deeperPlain}
           </a>
-          <a href={`${LADDER}spiritual.html`} className={`${s.btn} ${s.btnS}`} {...ext}>
-            {p.deeperSpirit}
-          </a>
+          {/* "For the spiritual" (p.deeperSpirit, ladder/spiritual.html) goes here once that page serves its final text. */}
           <a href={`${LADDER}scientists.html`} className={`${s.btn} ${s.btnS}`} {...ext}>
             {p.deeperSci}
           </a>
