@@ -16,6 +16,18 @@ const REPO = "https://github.com/CIRISAI/CIRISHolon";
 const BLOB = `${REPO}/blob/main`;
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
+// The papers the shoulders paragraph names, in its order. Each checked
+// against INSPIRE and Crossref; the record cites the arXiv ones in STANCE.md
+// and TRIPLET_C1_RESULTS.md.
+const PAPERS: { cite: string; href: string }[] = [
+  { cite: "H. Georgi, S. L. Glashow, Phys. Rev. Lett. 32, 438 (1974)", href: "https://doi.org/10.1103/PhysRevLett.32.438" },
+  { cite: "J. C. Pati, A. Salam, Phys. Rev. D 10, 275 (1974)", href: "https://doi.org/10.1103/PhysRevD.10.275" },
+  { cite: "Y. Kawamura, Prog. Theor. Phys. 105, 999 (2001), arXiv:hep-ph/0012125", href: "https://arxiv.org/abs/hep-ph/0012125" },
+  { cite: "L. J. Hall, Y. Nomura, Phys. Rev. D 64, 055003 (2001), arXiv:hep-ph/0103125", href: "https://arxiv.org/abs/hep-ph/0103125" },
+  { cite: "R. Dermíšek, A. Mafi, Phys. Rev. D 65, 055002 (2002), arXiv:hep-ph/0108139", href: "https://arxiv.org/abs/hep-ph/0108139" },
+  { cite: "H. M. Lee, S. Raby, M. Ratz, G. G. Ross, R. Schieren, K. Schmidt-Hoberg, P. K. S. Vaudrevange, Phys. Lett. B 694, 491 (2011), arXiv:1009.0905", href: "https://arxiv.org/abs/1009.0905" },
+];
+
 export default function HolonV2({ t, locale }: { t: Dictionary; locale: string }) {
   const p = t.holonPage;
 
@@ -114,10 +126,19 @@ export default function HolonV2({ t, locale }: { t: Dictionary; locale: string }
           <div className={`${s.card} ${s.cRose}`}>
             <h3>{p.open1Title}</h3>
             <p>{p.open1Body}</p>
+            <p>
+              <a href={`${BLOB}/conformance/unify/LORENTZ2_RESULTS.md`} {...ext}>
+                LORENTZ2_RESULTS.md
+              </a>
+            </p>
           </div>
           <div className={`${s.card} ${s.cBrass}`}>
             <h3>{p.open2Title}</h3>
             <p>{p.open2Body}</p>
+          </div>
+          <div className={`${s.card} ${s.cBrass}`}>
+            <h3>{p.open4Title}</h3>
+            <p>{p.open4Body}</p>
           </div>
           <div className={`${s.card} ${s.cBrass}`}>
             <h3>{p.open3Title}</h3>
@@ -141,8 +162,22 @@ export default function HolonV2({ t, locale }: { t: Dictionary; locale: string }
 
       <section className={s.section}>
         <p className={s.sectionLabel}>{p.shouldersLabel}</p>
-        <p className={s.paragraph}>{p.shouldersP1}</p>
+        <p className={s.paragraph}>
+          {p.shouldersP1}{" "}
+          <a href={`${BLOB}/STANCE.md`} {...ext}>
+            STANCE.md
+          </a>
+        </p>
         <p className={s.paragraph}>{p.shouldersP2}</p>
+        <ol className={s.footnote} style={{ paddingLeft: 20 }}>
+          {PAPERS.map((x) => (
+            <li key={x.href}>
+              <a href={x.href} {...ext}>
+                {x.cite}
+              </a>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section className={s.section}>
@@ -163,6 +198,7 @@ export default function HolonV2({ t, locale }: { t: Dictionary; locale: string }
           </a>
           .
         </p>
+        <p className={s.footnote}>{p.creditLine}</p>
       </section>
 
       <section className={s.cta}>
