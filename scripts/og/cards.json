@@ -46,7 +46,7 @@
   "/stewardship": { "group": "about", "en": true },
   "/verification": { "text": "Alignment you can check, not just trust.", "group": "builders", "en": true },
   "/constitutional-mesh": { "title": "meshClaim.seoTitle", "group": "network", "night": true, "mode": "signet" },
-  "/holon": { "text": "The frame: matter and the horizon from one number", "group": "researchers", "night": true, "en": true },
+  "/holon": { "title": "holonPage.ogTitle", "group": "researchers", "night": true },
   "/papers": { "text": "The papers behind CIRIS", "group": "researchers", "night": true, "en": true },
   "/events": { "text": "Events and talks", "group": "about", "en": true },
   "/compliance": { "text": "Compliance, requirement by requirement", "group": "builders", "en": true },

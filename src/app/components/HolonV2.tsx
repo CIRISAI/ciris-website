@@ -1,0 +1,183 @@
+// The frame announcement (/holon, issue #51), from the holonPage dictionary.
+// Every number is in the Holon record (OBJECT.md "The frame's own walk",
+// PREDICTIONS.md, conformance/omega/FRAME_JOIN1_RESULTS.md, conformance/unify/
+// RUNNING1_RESULTS.md and TRIPLET_C1_RESULTS.md); the page states them
+// and links there. Wording follows the corrected plain-English source page,
+// docs/frame/index.html in CIRISHolon.
+
+import type { Dictionary } from "@/i18n/dictionaries";
+import PageShell from "@/app/components/PageShell";
+import { contentStyles as s } from "@/app/components/v2/ContentShell";
+
+const IO = "https://cirisai.github.io/CIRISHolon";
+const ANNOUNCEMENT = `${IO}/frame/`;
+const LADDER = `${IO}/ladder/`;
+const REPO = "https://github.com/CIRISAI/CIRISHolon";
+const BLOB = `${REPO}/blob/main`;
+const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
+
+export default function HolonV2({ t, locale }: { t: Dictionary; locale: string }) {
+  const p = t.holonPage;
+
+  return (
+    <PageShell
+      nav={t.homeHero}
+      locale={locale}
+      accent="violet"
+      kicker={p.kicker}
+      title={p.title}
+      lede={p.lede}
+      backHref="/"
+      backLabel={t.pathsCommon.back}
+      mtBanner={t.common.mtBanner}
+    >
+      {/* The live engine: a still it drew, with a play mark, opening the simulation. */}
+      <section className={s.section}>
+        <a
+          href={LADDER}
+          {...ext}
+          style={{ position: "relative", display: "block", borderRadius: 12, overflow: "hidden" }}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/holon/walk.png"
+            alt={p.pictureAlt}
+            width={1200}
+            height={630}
+            style={{ display: "block", width: "100%", height: "auto" }}
+          />
+          <span
+            aria-hidden="true"
+            style={{
+              position: "absolute",
+              inset: 0,
+              margin: "auto",
+              width: 72,
+              height: 72,
+              borderRadius: "50%",
+              background: "rgba(124, 92, 230, 0.92)",
+              color: "#fff",
+              display: "grid",
+              placeItems: "center",
+              fontSize: 30,
+              paddingLeft: 5,
+              boxShadow: "0 6px 24px rgba(0,0,0,0.35)",
+            }}
+          >
+            ▶
+          </span>
+        </a>
+        <div className={s.ctaRow} style={{ marginTop: 16 }}>
+          <a href={LADDER} className={`${s.btn} ${s.btnP}`} {...ext}>
+            ▶ {p.playLabel}
+          </a>
+          <a href={ANNOUNCEMENT} className={`${s.btn} ${s.btnS}`} {...ext}>
+            {p.readLabel}
+          </a>
+        </div>
+        <p className={s.footnote}>{p.playSub}</p>
+      </section>
+
+      <section className={s.section}>
+        <p className={s.sectionLabel}>{p.foundLabel}</p>
+        <div className={`${s.cardGrid} ${s.cardGridTwo}`}>
+          <div className={`${s.card} ${s.cViolet}`}>
+            <h3>{p.row1Title}</h3>
+            <p>{p.row1Body}</p>
+          </div>
+          <div className={`${s.card} ${s.cViolet}`}>
+            <h3>{p.row2Title}</h3>
+            <p>{p.row2Body}</p>
+          </div>
+        </div>
+        <p className={s.paragraph}>{p.foundBody}</p>
+        <p className={s.paragraph}>{p.inputsBody}</p>
+      </section>
+
+      <section className={s.section}>
+        <p className={s.sectionLabel}>{p.theoryLabel}</p>
+        <p className={s.paragraph}>{p.theoryP1}</p>
+        <p className={s.paragraph}>{p.theoryP2}</p>
+        <p className={s.paragraph}>{p.theoryP3}</p>
+        <p className={s.paragraph}>{p.candidate}</p>
+        <div className={s.callout}>
+          <p className={s.paragraph}>
+            <b>{p.failTitle}</b> {p.failBody}
+          </p>
+        </div>
+      </section>
+
+      {/* The model's known gaps, stated on the page (from the corrected source page). */}
+      <section className={s.section}>
+        <p className={s.sectionLabel}>{p.openLabel}</p>
+        <div className={s.cardGrid}>
+          <div className={`${s.card} ${s.cRose}`}>
+            <h3>{p.open1Title}</h3>
+            <p>{p.open1Body}</p>
+          </div>
+          <div className={`${s.card} ${s.cBrass}`}>
+            <h3>{p.open2Title}</h3>
+            <p>{p.open2Body}</p>
+          </div>
+          <div className={`${s.card} ${s.cBrass}`}>
+            <h3>{p.open3Title}</h3>
+            <p>{p.open3Body}</p>
+          </div>
+        </div>
+      </section>
+
+      <section className={s.section}>
+        <p className={s.sectionLabel}>{p.deeperLabel}</p>
+        <p className={s.paragraph}>{p.deeperBody}</p>
+        <div className={s.ctaRow}>
+          <a href={`${LADDER}predictions.html`} className={`${s.btn} ${s.btnS}`} {...ext}>
+            {p.deeperPlain}
+          </a>
+          <a href={`${LADDER}scientists.html`} className={`${s.btn} ${s.btnS}`} {...ext}>
+            {p.deeperSci}
+          </a>
+        </div>
+      </section>
+
+      <section className={s.section}>
+        <p className={s.sectionLabel}>{p.shouldersLabel}</p>
+        <p className={s.paragraph}>{p.shouldersP1}</p>
+        <p className={s.paragraph}>{p.shouldersP2}</p>
+      </section>
+
+      <section className={s.section}>
+        <p className={s.sectionLabel}>{p.isLabel}</p>
+        <p className={s.paragraph}>{p.isBody}</p>
+        <p className={s.footnote}>
+          {p.recordLead}{" "}
+          <a href={`${BLOB}/OBJECT.md#the-frames-own-walk-the-measured-result`} {...ext}>
+            {p.record1}
+          </a>
+          {", "}
+          <a href={`${BLOB}/PREDICTIONS.md`} {...ext}>
+            {p.record2}
+          </a>
+          {", "}
+          <a href={`${BLOB}/conformance/unify/TRIPLET_C1_RESULTS.md`} {...ext}>
+            {p.record3}
+          </a>
+          .
+        </p>
+      </section>
+
+      <section className={s.cta}>
+        <div className={s.ctaRow}>
+          <a href={LADDER} className={`${s.btn} ${s.btnP}`} {...ext}>
+            ▶ {p.playLabel}
+          </a>
+          <a href={ANNOUNCEMENT} className={`${s.btn} ${s.btnS}`} {...ext}>
+            {p.readLabel}
+          </a>
+          <a href={REPO} className={`${s.btn} ${s.btnS}`} {...ext}>
+            {p.repoLabel}
+          </a>
+        </div>
+      </section>
+    </PageShell>
+  );
+}

@@ -1,18 +1,21 @@
 "use client";
 
-// Site-wide announcement: the Holon frame (issue #51). English pages only until
-// the page is translated; hidden on /holon itself.
+// Site-wide announcement: the Holon frame (issue #51), in the reader's locale
+// (copy from holonPage.banner*, passed in by the root layout). Hidden on /holon.
 
 import { usePathname } from "next/navigation";
-import { delocalizePath } from "@/i18n/config";
+import { delocalizePath, localizedPath } from "@/i18n/config";
 
-export default function FrameBanner() {
+export type FrameBannerCopy = Record<string, { strong: string; body: string; cta: string }>;
+
+export default function FrameBanner({ copy }: { copy: FrameBannerCopy }) {
   const { locale, path } = delocalizePath(usePathname() || "/");
-  if (locale !== "en" || path === "/holon") return null;
+  const c = copy[locale] ?? copy.en;
+  if (path === "/holon" || !c) return null;
 
   return (
     <a
-      href="/holon"
+      href={localizedPath("/holon", locale)}
       style={{
         position: "relative",
         zIndex: 50,
@@ -27,11 +30,8 @@ export default function FrameBanner() {
         borderBottom: "1px solid rgba(167, 139, 250, 0.35)",
       }}
     >
-      <b>The frame: matter and the horizon from one number.</b> A candidate grand unified theory,
-      staked before it was run.{" "}
-      <span style={{ color: "#c4b5fd", fontWeight: 600, whiteSpace: "nowrap" }}>
-        Read the announcement &rarr;
-      </span>
+      <b>{c.strong}</b> {c.body}{" "}
+      <span style={{ color: "#c4b5fd", fontWeight: 600, whiteSpace: "nowrap" }}>{c.cta} &rarr;</span>
     </a>
   );
 }
