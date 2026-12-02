@@ -7,6 +7,7 @@ import type { Metadata } from "next";
 import { PREFIXED_LOCALES, LOCALIZED_ROUTES } from "@/i18n/config";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 import V1Banner from "@/app/components/V1Banner";
+import FrameBanner from "@/app/components/FrameBanner";
 import { NEW_LOOK_ROUTES, DARK_SCENE_ROUTES } from "@/app/components/newLookRoutes";
 
 // Universal language persistence: a locale chosen anywhere is stored, and
@@ -267,6 +268,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           forcedTheme="dark"
           enableSystem={false}
         >
+          <FrameBanner />
           <V1Banner />
           {children}
         </ThemeProvider>
