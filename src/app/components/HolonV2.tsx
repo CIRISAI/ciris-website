@@ -104,6 +104,7 @@ export default function HolonV2({ t, locale }: { t: Dictionary; locale: string }
         </div>
         <p className={s.paragraph}>{p.foundBody}</p>
         <p className={s.paragraph}>{p.inputsBody}</p>
+        <p className={s.paragraph}>{p.cautionBody}</p>
       </section>
 
       <section className={s.section}>

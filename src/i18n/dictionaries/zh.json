@@ -4164,6 +4164,7 @@
     "row2Body": "预测值为 1.98 × 10⁶¹ 个格胞，测得值为 1.03 × 10⁶¹ 个格胞，落在事先定好的两倍因子以内。",
     "foundBody": "一个数字把这两个结果连在一起。它是一个哈勃时间内包含的帧数，而哈勃时间是由宇宙膨胀速度决定的时间长度。第一个结果回答了一个老问题：为什么还会有物质存在？第二个结果给出了暗能量的强度。暗能量让宇宙越胀越快。",
     "inputsBody": "进入计算的不只有那个数字。计算还用了约二十个测得的值，比如剩余的物质量、今天的宇宙膨胀速度，以及三种力的强度。在其中一个量的取值范围内，宇宙大小的计算答案从测得大小的 0.8 倍变化到 4.5 倍。",
+    "cautionBody": "Two cautions about the second row. The horizon here is the final one, the size the expansion is heading toward: about 17.5 billion light-years. It is not the edge of the visible universe, which is about 46 billion light-years away. And the factor of two is a loose target. The measured values that go in are uncertain by more than that, so landing inside it is a weak test, not a confirmation.",
     "theoryLabel": "它所指向的更大理论",
     "theoryP1": "三种力作用于最小的粒子。物理学家长期以来一直在寻找将它们统一起来的理论，称为大统一理论。我们的模型落到了一个已知的理论上。它多出一个空间维度，两端各有一面壁。",
     "theoryP2": "这面墙起到了一个本需要新粒子来起的作用，而那个粒子会让质子衰变得太快。三种力的测得强度决定了墙的位置。在通过早期扫描的 3,851 个模型版本中，有 3,649 个符合这一点。我们的版本需要的重粒子层级也比已发表的版本更少。",
