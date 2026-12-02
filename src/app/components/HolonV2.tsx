@@ -28,6 +28,13 @@ const PAPERS: { cite: string; href: string }[] = [
   { cite: "H. M. Lee, S. Raby, M. Ratz, G. G. Ross, R. Schieren, K. Schmidt-Hoberg, P. K. S. Vaudrevange, Phys. Lett. B 694, 491 (2011), arXiv:1009.0905", href: "https://arxiv.org/abs/1009.0905" },
 ];
 
+// Further watching, as on the source page; titles stay as the videos' own.
+const VIDEOS = [
+  { title: "Can leptogenesis explain why there’s something instead of nothing?", by: "Fermilab", href: "https://www.youtube.com/watch?v=PsqEcGMjEfo", gloss: "watch1Gloss" },
+  { title: "Can protons decay?", by: "Fermilab", href: "https://www.youtube.com/watch?v=HCS7Fd47-aA", gloss: "watch2Gloss" },
+  { title: "The Universe Has Been Expanding Since the Big Bang. Just Not How We Thought.", by: "PBS Space Time", href: "https://www.youtube.com/watch?v=eYViePMalJE", gloss: "watch3Gloss" },
+] as const;
+
 // Open questions five to thirteen, in the source page's order (colliders before "no outside check").
 const OPEN_MORE = [
   ["open5Title", "open5Body"],
@@ -218,6 +225,19 @@ export default function HolonV2({ t, locale }: { t: Dictionary; locale: string }
             </li>
           ))}
         </ol>
+        <p className={s.paragraph}>
+          <b>{p.watchLabel}</b> {p.watchLead}
+        </p>
+        <ul className={s.footnote} style={{ paddingLeft: 20 }}>
+          {VIDEOS.map((v) => (
+            <li key={v.href}>
+              <a href={v.href} {...ext}>
+                {v.title}
+              </a>{" "}
+              ({v.by}): {p[v.gloss]}
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className={s.section}>
