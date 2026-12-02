@@ -137,6 +137,10 @@ export default function HolonV2({ t, locale }: { t: Dictionary; locale: string }
             <p>{p.open2Body}</p>
           </div>
           <div className={`${s.card} ${s.cBrass}`}>
+            <h3>{p.open4Title}</h3>
+            <p>{p.open4Body}</p>
+          </div>
+          <div className={`${s.card} ${s.cBrass}`}>
             <h3>{p.open3Title}</h3>
             <p>{p.open3Body}</p>
           </div>
@@ -194,6 +198,7 @@ export default function HolonV2({ t, locale }: { t: Dictionary; locale: string }
           </a>
           .
         </p>
+        <p className={s.footnote}>{p.creditLine}</p>
       </section>
 
       <section className={s.cta}>
