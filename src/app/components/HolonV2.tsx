@@ -8,6 +8,7 @@
 import type { Dictionary } from "@/i18n/dictionaries";
 import PageShell from "@/app/components/PageShell";
 import { contentStyles as s } from "@/app/components/v2/ContentShell";
+import table from "@/app/components/compare-v2.module.css";
 
 const IO = "https://cirisai.github.io/CIRISHolon";
 const ANNOUNCEMENT = `${IO}/frame/`;
@@ -33,6 +34,21 @@ const VIDEOS = [
   { title: "Can leptogenesis explain why there’s something instead of nothing?", by: "Fermilab", href: "https://www.youtube.com/watch?v=PsqEcGMjEfo", gloss: "watch1Gloss" },
   { title: "Can protons decay?", by: "Fermilab", href: "https://www.youtube.com/watch?v=HCS7Fd47-aA", gloss: "watch2Gloss" },
   { title: "The Universe Has Been Expanding Since the Big Bang. Just Not How We Thought.", by: "PBS Space Time", href: "https://www.youtube.com/watch?v=eYViePMalJE", gloss: "watch3Gloss" },
+] as const;
+
+// The four bits tables, as on the source page; the bit codes are language-neutral.
+const BITS = [
+  ["00", "bitsR1Read", "bitsR1What"],
+  ["10", "bitsR2Read", "bitsR2What"],
+  ["01", "bitsR3Read", "bitsR3What"],
+  ["11", "bitsR4Read", "bitsR4What"],
+] as const;
+const BITS2 = [
+  ["00 00", "bits2R1"],
+  ["10 10, 11 11", "bits2R2"],
+  ["10 01", "bits2R3"],
+  ["10 11", "bits2R4"],
+  ["10 00", "bits2R5"],
 ] as const;
 
 // Open questions five to thirteen, in the source page's order (colliders before "no outside check").
@@ -160,6 +176,54 @@ export default function HolonV2({ t, locale }: { t: Dictionary; locale: string }
         </div>
       </section>
 
+      {/* The four bits (source page #bits): when a thing is read, and what each pattern left over. */}
+      <section className={s.section} id="bits">
+        <p className={s.sectionLabel}>{p.bitsLabel}</p>
+        <p className={s.paragraph}>{p.bitsP1}</p>
+        <div className={table.tableWrap}>
+          <table className={table.table}>
+            <thead>
+              <tr>
+                <th className={table.colText}>{p.bitsTh1}</th>
+                <th className={table.colText}>{p.bitsTh2}</th>
+                <th className={table.colText}>{p.bitsTh3}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {BITS.map(([code, read, what]) => (
+                <tr key={code}>
+                  <td className={table.colText}><code>{code}</code></td>
+                  <td className={table.colText}>{p[read]}</td>
+                  <td className={table.colText}>{p[what]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className={s.paragraph}>{p.bitsP2}</p>
+        <div className={table.tableWrap}>
+          <table className={table.table}>
+            <thead>
+              <tr>
+                <th className={table.colText}>{p.bits2Th1}</th>
+                <th className={table.colText}>{p.bits2Th2}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {BITS2.map(([code, what]) => (
+                <tr key={code}>
+                  <td className={table.colText}><code>{code}</code></td>
+                  <td className={table.colText}>{p[what]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className={s.paragraph}>{p.bitsP3}</p>
+        <p className={s.paragraph}>{p.bitsP4}</p>
+        <p className={s.paragraph}>{p.bitsP5}</p>
+      </section>
+
       {/* The model's known gaps, stated on the page (from the corrected source page). */}
       <section className={s.section} id="open">
         <p className={s.sectionLabel}>{p.openLabel}</p>
@@ -200,6 +264,9 @@ export default function HolonV2({ t, locale }: { t: Dictionary; locale: string }
         <div className={s.ctaRow}>
           <a href={`${LADDER}predictions.html`} className={`${s.btn} ${s.btnS}`} {...ext}>
             {p.deeperPlain}
+          </a>
+          <a href={`${LADDER}spiritual.html`} className={`${s.btn} ${s.btnS}`} {...ext}>
+            {p.deeperSpirit}
           </a>
           <a href={`${LADDER}scientists.html`} className={`${s.btn} ${s.btnS}`} {...ext}>
             {p.deeperSci}
