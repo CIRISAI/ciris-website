@@ -14,6 +14,7 @@ export const NEW_LOOK_ROUTES: ReadonlySet<string> = new Set([
   "/architecture",
   "/cewpos",
   "/ai-welfare",
+  "/holon",
   "/cewp",
   "/ciris-scoring",
   "/coherence-collapse-analysis",
