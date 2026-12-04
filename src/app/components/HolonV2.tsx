@@ -66,6 +66,33 @@ const OPEN_MORE = [
   ["open15Title", "open15Body"],
 ] as const;
 
+// The straight line keeps the source's emphasis: **bold** and *italic* marks in the
+// dictionary strings, so translations can move them with the words they mark.
+function rich(text: string) {
+  return text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g).map((part, i) => {
+    if (part.startsWith("**") && part.endsWith("**")) return <b key={i}>{part.slice(2, -2)}</b>;
+    if (part.startsWith("*") && part.endsWith("*") && part.length > 2) return <em key={i}>{part.slice(1, -1)}</em>;
+    return part;
+  });
+}
+
+// The straight line (CIRISHolon CLAUDE.md, merged PR #198): twelve steps, each from
+// something anyone can observe to the simplest explanation and the number a run returned.
+const LINE = [
+  { n: 1, title: "line1Title", body: "line1Body" },
+  { n: 2, title: "line2Title", body: "line2Body", number: "line2Number" },
+  { n: 3, title: "line3Title", body: "line3Body" },
+  { n: 4, title: "line4Title", body: "line4Body" },
+  { n: 5, title: "line5Title", body: "line5Body" },
+  { n: 6, title: "line6Title", body: "line6Body" },
+  { n: 7, title: "line7Title", body: "line7Body" },
+  { n: 8, title: "line8Title", body: "line8Body" },
+  { n: 9, title: "line9Title", body: "line9Body" },
+  { n: 10, title: "line10Title", body: "line10Body", campaign: "line10Campaign" },
+  { n: 11, title: "line11Title", body: "line11Body", campaigns: "line11Campaigns" },
+  { n: 12, title: "line12Title", body: "line12Body", campaign: "line12Campaign" },
+] as const;
+
 export default function HolonV2({ t, locale }: { t: Dictionary; locale: string }) {
   const p = t.holonPage;
 
@@ -90,6 +117,37 @@ export default function HolonV2({ t, locale }: { t: Dictionary; locale: string }
           </p>
           <p className={s.paragraph}>{p.updateP1}</p>
         </div>
+      </section>
+
+      {/* The straight line, after the locked-down callout: the chain from observables first, detail after. */}
+      <section className={s.section} id="line">
+        <p className={s.sectionLabel}>{p.lineLabel}</p>
+        <p className={s.paragraph}>{rich(p.lineIntro)}</p>
+        {LINE.map((step) => (
+          <div key={step.n}>
+            <p className={s.paragraph}>
+              <b>
+                {step.n}. {p[step.title]}
+              </b>
+            </p>
+            <p className={s.paragraph}>{rich(p[step.body])}</p>
+            {"number" in step && (
+              <p className={s.paragraph}>
+                <em>{p.lineNumber}</em> {rich(p[step.number])}
+              </p>
+            )}
+            {"campaign" in step && (
+              <p className={s.paragraph}>
+                <em>{p.lineCampaign}</em> {rich(p[step.campaign])}
+              </p>
+            )}
+            {"campaigns" in step && (
+              <p className={s.paragraph}>
+                <em>{p.lineCampaigns}</em> {rich(p[step.campaigns])}
+              </p>
+            )}
+          </div>
+        ))}
       </section>
 
       {/* The live engine: a still it drew, with a play mark, opening the simulation. */}
