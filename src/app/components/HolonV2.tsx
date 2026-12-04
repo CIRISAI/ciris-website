@@ -81,6 +81,17 @@ export default function HolonV2({ t, locale }: { t: Dictionary; locale: string }
       backLabel={t.pathsCommon.back}
       mtBanner={t.common.mtBanner}
     >
+      {/* Leads the page, at Eric's direction (4 December): the speed of light is locked down.
+          The rest of the update follows in #update, before the open questions. */}
+      <section className={s.section}>
+        <div className={s.callout}>
+          <p className={s.paragraph}>
+            <b>{p.updateLabel}</b>
+          </p>
+          <p className={s.paragraph}>{p.updateP1}</p>
+        </div>
+      </section>
+
       {/* The live engine: a still it drew, with a play mark, opening the simulation. */}
       <section className={s.section}>
         <a
@@ -229,7 +240,6 @@ export default function HolonV2({ t, locale }: { t: Dictionary; locale: string }
       {/* What two days of runs changed (4 December 2026), from STEELMAN.md's table of the thirteen. */}
       <section className={s.section} id="update">
         <p className={s.sectionLabel}>{p.updateLabel}</p>
-        <p className={s.paragraph}>{p.updateP1}</p>
         <p className={s.paragraph}>{p.updateP2}</p>
         <p className={s.paragraph}>{p.updateP3}</p>
         <p className={s.paragraph}>{p.updateP4}</p>
