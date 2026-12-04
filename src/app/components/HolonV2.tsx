@@ -62,6 +62,8 @@ const OPEN_MORE = [
   ["open11Title", "open11Body"],
   ["open13Title", "open13Body"],
   ["open12Title", "open12Body"],
+  ["open14Title", "open14Body"],
+  ["open15Title", "open15Body"],
 ] as const;
 
 export default function HolonV2({ t, locale }: { t: Dictionary; locale: string }) {
@@ -79,6 +81,17 @@ export default function HolonV2({ t, locale }: { t: Dictionary; locale: string }
       backLabel={t.pathsCommon.back}
       mtBanner={t.common.mtBanner}
     >
+      {/* Leads the page, at Eric's direction (4 December): the speed of light is locked down.
+          The rest of the update follows in #update, before the open questions. */}
+      <section className={s.section}>
+        <div className={s.callout}>
+          <p className={s.paragraph}>
+            <b>{p.updateLabel}</b>
+          </p>
+          <p className={s.paragraph}>{p.updateP1}</p>
+        </div>
+      </section>
+
       {/* The live engine: a still it drew, with a play mark, opening the simulation. */}
       <section className={s.section}>
         <a
@@ -224,6 +237,14 @@ export default function HolonV2({ t, locale }: { t: Dictionary; locale: string }
         <p className={s.paragraph}>{p.bitsP5}</p>
       </section>
 
+      {/* What two days of runs changed (4 December 2026), from STEELMAN.md's table of the thirteen. */}
+      <section className={s.section} id="update">
+        <p className={s.sectionLabel}>{p.updateLabel}</p>
+        <p className={s.paragraph}>{p.updateP2}</p>
+        <p className={s.paragraph}>{p.updateP3}</p>
+        <p className={s.paragraph}>{p.updateP4}</p>
+      </section>
+
       {/* The model's known gaps, stated on the page (from the corrected source page). */}
       <section className={s.section} id="open">
         <p className={s.sectionLabel}>{p.openLabel}</p>
@@ -232,8 +253,8 @@ export default function HolonV2({ t, locale }: { t: Dictionary; locale: string }
             <h3>{p.open1Title}</h3>
             <p>{p.open1Body}</p>
             <p>
-              <a href={`${BLOB}/conformance/unify/LORENTZ2_RESULTS.md`} {...ext}>
-                LORENTZ2_RESULTS.md
+              <a href={`${BLOB}/conformance/unify/LORENTZ3C_ROUTE_R.md`} {...ext}>
+                LORENTZ3C_ROUTE_R.md
               </a>
             </p>
           </div>
