@@ -51,23 +51,6 @@ const BITS2 = [
   ["10 00", "bits2R5"],
 ] as const;
 
-// Open questions five to thirteen, in the source page's order (colliders before "no outside check").
-const OPEN_MORE = [
-  ["open5Title", "open5Body"],
-  ["open6Title", "open6Body"],
-  ["open7Title", "open7Body"],
-  ["open8Title", "open8Body"],
-  ["open9Title", "open9Body"],
-  ["open10Title", "open10Body"],
-  ["open11Title", "open11Body"],
-  ["open13Title", "open13Body"],
-  ["open12Title", "open12Body"],
-  ["open14Title", "open14Body"],
-  ["open15Title", "open15Body"],
-  ["open16Title", "open16Body"],
-  ["open17Title", "open17Body"],
-] as const;
-
 const KINDS = [
   ["kinds1Title", "kinds1Body"],
   ["kinds2Title", "kinds2Body"],
@@ -175,18 +158,21 @@ export default function HolonV2({ t, locale }: { t: Dictionary; locale: string }
       backLabel={t.pathsCommon.back}
       mtBanner={t.common.mtBanner}
     >
-      {/* Leads the page, at Eric's direction (4 December): the speed of light is locked down.
-          The rest of the update follows in #update, before the open questions. */}
-      <section className={s.section}>
+      {/* The page starts with the walk (Eric, 4 December): what the grid is, what a beat is,
+          and that the geometry forces the speed of light. The diagram sits with it. */}
+      <section className={s.section} id="walk">
         <div className={s.callout}>
           <p className={s.paragraph}>
-            <b>{p.updateLabel}</b>
+            <b>{p.walkLabel}</b>
           </p>
-          <p className={s.paragraph}>{p.updateP1}</p>
+          <p className={s.paragraph}>{rich(p.walkP1)}</p>
+          <p className={s.paragraph}>{rich(p.walkP2)}</p>
+          <FrameBeatDiagram p={p} />
+          <p className={s.paragraph}>{rich(p.walkP3)}</p>
         </div>
       </section>
 
-      {/* The straight line, after the locked-down callout: the chain from observables first, detail after. */}
+      {/* The straight line, after the walk: the chain from observables first, detail after. */}
       <section className={s.section} id="line">
         <p className={s.sectionLabel}>{p.lineLabel}</p>
         <p className={s.paragraph}>{rich(p.lineIntro)}</p>
@@ -213,7 +199,6 @@ export default function HolonV2({ t, locale }: { t: Dictionary; locale: string }
                 <em>{p.lineCampaigns}</em> {rich(p[step.campaigns])}
               </p>
             )}
-            {step.n === 2 && <FrameBeatDiagram p={p} />}
           </div>
         ))}
       </section>
@@ -315,6 +300,49 @@ export default function HolonV2({ t, locale }: { t: Dictionary; locale: string }
         </div>
       </section>
 
+      {/* What two days of runs changed (4 December 2026), from STEELMAN.md's table of the thirteen. */}
+      <section className={s.section} id="update">
+        <p className={s.sectionLabel}>{p.updateLabel}</p>
+        <p className={s.paragraph}>{p.updateP2}</p>
+        <p className={s.paragraph}>{p.updateP3}</p>
+        <p className={s.paragraph}>{p.updateP4}</p>
+      </section>
+
+      {/* Four kinds of result, so each number is read for what it is. */}
+      <section className={s.section} id="kinds">
+        <p className={s.sectionLabel}>{p.kindsLabel}</p>
+        <p className={s.paragraph}>{p.kindsIntro}</p>
+        <div className={`${s.cardGrid} ${s.cardGridTwo}`}>
+          {KINDS.map(([title, body]) => (
+            <div key={title} className={`${s.card} ${s.cViolet}`}>
+              <h3>{p[title]}</h3>
+              <p>{p[body]}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* The page sorted into kinds (Eric, 4 December): forced by the geometry, results of the
+          unified theory and the wall, open questions, runs in progress, checks. Bodies unchanged. */}
+      <section className={s.section} id="forced">
+        <p className={s.sectionLabel}>{p.forcedLabel}</p>
+        <p className={s.paragraph}>{p.forcedIntro}</p>
+        <div className={s.cardGrid}>
+          <div className={`${s.card} ${s.cViolet}`}>
+            <h3>{p.open1Title}</h3>
+            <p>{p.open1Body}</p>
+            <p>
+              <a href={`${BLOB}/conformance/unify/LORENTZ3C_ROUTE_R.md`} {...ext}>
+                LORENTZ3C_ROUTE_R.md
+              </a>
+            </p>
+          </div>
+        </div>
+        <p className={s.paragraph}>
+          <a href="#line">{p.lineLabel}</a> 1–9
+        </p>
+      </section>
+
       {/* The bits (source page #bits): when a thing is read, and what each pattern left over. */}
       <section className={s.section} id="bits">
         <p className={s.sectionLabel}>{p.bitsLabel}</p>
@@ -363,59 +391,94 @@ export default function HolonV2({ t, locale }: { t: Dictionary; locale: string }
         <p className={s.paragraph}>{p.bitsP5}</p>
       </section>
 
-      {/* What two days of runs changed (4 December 2026), from STEELMAN.md's table of the thirteen. */}
-      <section className={s.section} id="update">
-        <p className={s.sectionLabel}>{p.updateLabel}</p>
-        <p className={s.paragraph}>{p.updateP2}</p>
-        <p className={s.paragraph}>{p.updateP3}</p>
-        <p className={s.paragraph}>{p.updateP4}</p>
-      </section>
-
-      {/* Four kinds of result, so each number is read for what it is. */}
-      <section className={s.section} id="kinds">
-        <p className={s.sectionLabel}>{p.kindsLabel}</p>
-        <p className={s.paragraph}>{p.kindsIntro}</p>
-        <div className={`${s.cardGrid} ${s.cardGridTwo}`}>
-          {KINDS.map(([title, body]) => (
-            <div key={title} className={`${s.card} ${s.cViolet}`}>
-              <h3>{p[title]}</h3>
-              <p>{p[body]}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* The model's known gaps, stated on the page (from the corrected source page). */}
-      <section className={s.section} id="open">
-        <p className={s.sectionLabel}>{p.openLabel}</p>
+      <section className={s.section} id="results">
+        <p className={s.sectionLabel}>{p.resultsLabel}</p>
+        <p className={s.paragraph}>{p.resultsIntro}</p>
         <div className={s.cardGrid}>
-          <div className={`${s.card} ${s.cRose}`}>
-            <h3>{p.open1Title}</h3>
-            <p>{p.open1Body}</p>
-            <p>
-              <a href={`${BLOB}/conformance/unify/LORENTZ3C_ROUTE_R.md`} {...ext}>
-                LORENTZ3C_ROUTE_R.md
-              </a>
-            </p>
+          <div className={`${s.card} ${s.cViolet}`}>
+            <h3>{p.open7Title}</h3>
+            <p>{p.open7Body}</p>
           </div>
-          <div className={`${s.card} ${s.cBrass}`}>
-            <h3>{p.open2Title}</h3>
-            <p>{p.open2Body}</p>
-          </div>
-          <div className={`${s.card} ${s.cBrass}`}>
-            <h3>{p.open4Title}</h3>
-            <p>{p.open4Body}</p>
-          </div>
-          <div className={`${s.card} ${s.cBrass}`}>
+          <div className={`${s.card} ${s.cViolet}`}>
             <h3>{p.open3Title}</h3>
             <p>{p.open3Body}</p>
           </div>
-          {OPEN_MORE.map(([title, body]) => (
-            <div key={title} className={`${s.card} ${s.cBrass}`}>
-              <h3>{p[title]}</h3>
-              <p>{p[body]}</p>
-            </div>
-          ))}
+          <div className={`${s.card} ${s.cViolet}`}>
+            <h3>{p.open13Title}</h3>
+            <p>{p.open13Body}</p>
+          </div>
+          <div className={`${s.card} ${s.cViolet}`}>
+            <h3>{p.open5Title}</h3>
+            <p>{p.open5Body}</p>
+          </div>
+          <div className={`${s.card} ${s.cViolet}`}>
+            <h3>{p.open6Title}</h3>
+            <p>{p.open6Body}</p>
+          </div>
+          <div className={`${s.card} ${s.cViolet}`}>
+            <h3>{p.open2Title}</h3>
+            <p>{p.open2Body}</p>
+          </div>
+        </div>
+      </section>
+
+      <section className={s.section} id="open">
+        <p className={s.sectionLabel}>{p.openLabel}</p>
+        <p className={s.paragraph}>{p.openIntro}</p>
+        <div className={s.cardGrid}>
+          <div className={`${s.card} ${s.cRose}`}>
+            <h3>{p.open11Title}</h3>
+            <p>{p.open11Body}</p>
+          </div>
+          <div className={`${s.card} ${s.cRose}`}>
+            <h3>{p.open4Title}</h3>
+            <p>{p.open4Body}</p>
+          </div>
+        </div>
+      </section>
+
+      <section className={s.section} id="runs">
+        <p className={s.sectionLabel}>{p.runsLabel}</p>
+        <p className={s.paragraph}>{p.runsIntro}</p>
+        <div className={s.cardGrid}>
+          <div className={`${s.card} ${s.cBrass}`}>
+            <h3>{p.open8Title}</h3>
+            <p>{p.open8Body}</p>
+          </div>
+          <div className={`${s.card} ${s.cBrass}`}>
+            <h3>{p.open9Title}</h3>
+            <p>{p.open9Body}</p>
+          </div>
+          <div className={`${s.card} ${s.cBrass}`}>
+            <h3>{p.open14Title}</h3>
+            <p>{p.open14Body}</p>
+          </div>
+          <div className={`${s.card} ${s.cBrass}`}>
+            <h3>{p.open15Title}</h3>
+            <p>{p.open15Body}</p>
+          </div>
+          <div className={`${s.card} ${s.cBrass}`}>
+            <h3>{p.open16Title}</h3>
+            <p>{p.open16Body}</p>
+          </div>
+          <div className={`${s.card} ${s.cBrass}`}>
+            <h3>{p.open17Title}</h3>
+            <p>{p.open17Body}</p>
+          </div>
+        </div>
+      </section>
+
+      <section className={s.section} id="checks">
+        <p className={s.sectionLabel}>{p.checksLabel}</p>
+        <div className={s.cardGrid}>
+          <div className={`${s.card} ${s.cBrass}`}>
+            <h3>{p.open10Title}</h3>
+            <p>{p.open10Body}</p>
+          </div>
+          <div className={`${s.card} ${s.cBrass}`}>
+            <h3>{p.open12Title}</h3>
+            <p>{p.open12Body}</p>
+          </div>
         </div>
       </section>
 
