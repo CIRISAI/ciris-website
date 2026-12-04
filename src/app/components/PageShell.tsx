@@ -29,6 +29,7 @@ export default function PageShell({
   kicker,
   title,
   lede,
+  belowTitle,
   graphicId,
   backHref,
   backLabel,
@@ -41,6 +42,8 @@ export default function PageShell({
   kicker: string;
   title: string;
   lede?: string;
+  /** Rendered directly under the title, before the lede. */
+  belowTitle?: React.ReactNode;
   graphicId?: string;
   backHref?: string;
   backLabel?: string;
@@ -69,6 +72,7 @@ export default function PageShell({
         <header className={content.head}>
           <p className={content.kicker}>{kicker}</p>
           <h1 className={content.h1}>{title}</h1>
+          {belowTitle}
           {lede && <p className={content.lede}>{lede}</p>}
           {graphicId && (
             <div className={content.heroArt} aria-hidden="true">

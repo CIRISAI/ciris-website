@@ -6,6 +6,7 @@
 // docs/frame/index.html in CIRISHolon.
 
 import type { Dictionary } from "@/i18n/dictionaries";
+import HolonPlayer from "@/app/components/HolonPlayer";
 import PageShell from "@/app/components/PageShell";
 import { contentStyles as s } from "@/app/components/v2/ContentShell";
 import table from "@/app/components/compare-v2.module.css";
@@ -13,6 +14,7 @@ import table from "@/app/components/compare-v2.module.css";
 const IO = "https://cirisai.github.io/CIRISHolon";
 const ANNOUNCEMENT = `${IO}/frame/`;
 const LADDER = `${IO}/ladder/`;
+const BREAK = `${IO}/frame/break.html`;
 const REPO = "https://github.com/CIRISAI/CIRISHolon";
 const BLOB = `${REPO}/blob/main`;
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
@@ -153,11 +155,35 @@ export default function HolonV2({ t, locale }: { t: Dictionary; locale: string }
       accent="violet"
       kicker={p.kicker}
       title={p.title}
-      lede={p.lede}
+      belowTitle={
+        <p className={s.lede}>
+          <a href={BREAK} {...ext}>
+            <b>{p.physicistLine}</b>
+          </a>
+        </p>
+      }
       backHref="/"
       backLabel={t.pathsCommon.back}
       mtBanner={t.common.mtBanner}
     >
+      {/* Top of the page (Eric, 4 December, mirroring CIRISHolon #209): the live model
+          first, runnable in place, with a plain link as the fallback; then the lede. */}
+      <section className={s.section} id="model">
+        <HolonPlayer src={LADDER} still="/holon/walk.png" alt={p.pictureAlt} label={p.playLabel} />
+        <div className={s.ctaRow} style={{ marginTop: 16 }}>
+          <a href={LADDER} className={`${s.btn} ${s.btnP}`} {...ext}>
+            ▶ {p.playOpen}
+          </a>
+          <a href={ANNOUNCEMENT} className={`${s.btn} ${s.btnS}`} {...ext}>
+            {p.readLabel}
+          </a>
+        </div>
+        <p className={s.footnote}>
+          {p.playSub} <a href={LADDER} {...ext}>cirisai.github.io/CIRISHolon/ladder</a>
+        </p>
+        <p className={s.lede}>{p.lede}</p>
+      </section>
+
       {/* The page starts with the walk (Eric, 4 December): what the grid is, what a beat is,
           and that the geometry forces the speed of light. The diagram sits with it. */}
       <section className={s.section} id="walk">
@@ -201,53 +227,6 @@ export default function HolonV2({ t, locale }: { t: Dictionary; locale: string }
             )}
           </div>
         ))}
-      </section>
-
-      {/* The live engine: a still it drew, with a play mark, opening the simulation. */}
-      <section className={s.section}>
-        <a
-          href={LADDER}
-          {...ext}
-          style={{ position: "relative", display: "block", borderRadius: 12, overflow: "hidden" }}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/holon/walk.png"
-            alt={p.pictureAlt}
-            width={1200}
-            height={630}
-            style={{ display: "block", width: "100%", height: "auto" }}
-          />
-          <span
-            aria-hidden="true"
-            style={{
-              position: "absolute",
-              inset: 0,
-              margin: "auto",
-              width: 72,
-              height: 72,
-              borderRadius: "50%",
-              background: "rgba(124, 92, 230, 0.92)",
-              color: "#fff",
-              display: "grid",
-              placeItems: "center",
-              fontSize: 30,
-              paddingLeft: 5,
-              boxShadow: "0 6px 24px rgba(0,0,0,0.35)",
-            }}
-          >
-            ▶
-          </span>
-        </a>
-        <div className={s.ctaRow} style={{ marginTop: 16 }}>
-          <a href={LADDER} className={`${s.btn} ${s.btnP}`} {...ext}>
-            ▶ {p.playLabel}
-          </a>
-          <a href={ANNOUNCEMENT} className={`${s.btn} ${s.btnS}`} {...ext}>
-            {p.readLabel}
-          </a>
-        </div>
-        <p className={s.footnote}>{p.playSub}</p>
       </section>
 
       {/* Stated first, as on the source page: why it is published, and that it is unproven. */}
