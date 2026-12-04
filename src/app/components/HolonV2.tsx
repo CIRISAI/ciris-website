@@ -169,7 +169,7 @@ export default function HolonV2({ t, locale }: { t: Dictionary; locale: string }
       {/* Top of the page (Eric, 4 December, mirroring CIRISHolon #209): the live model
           first, runnable in place, with a plain link as the fallback; then the lede. */}
       <section className={s.section} id="model">
-        <HolonPlayer src={LADDER} still="/holon/walk.png" alt={p.pictureAlt} label={p.playLabel} />
+        <HolonPlayer src={LADDER} still="/holon/braid.png" alt={p.pictureAlt} label={p.playLabel} />
         <div className={s.ctaRow} style={{ marginTop: 16 }}>
           <a href={LADDER} className={`${s.btn} ${s.btnP}`} {...ext}>
             ▶ {p.playOpen}
