@@ -64,6 +64,15 @@ const OPEN_MORE = [
   ["open12Title", "open12Body"],
   ["open14Title", "open14Body"],
   ["open15Title", "open15Body"],
+  ["open16Title", "open16Body"],
+  ["open17Title", "open17Body"],
+] as const;
+
+const KINDS = [
+  ["kinds1Title", "kinds1Body"],
+  ["kinds2Title", "kinds2Body"],
+  ["kinds3Title", "kinds3Body"],
+  ["kinds4Title", "kinds4Body"],
 ] as const;
 
 // The straight line keeps the source's emphasis: **bold** and *italic* marks in the
@@ -92,6 +101,64 @@ const LINE = [
   { n: 11, title: "line11Title", body: "line11Body", campaigns: "line11Campaigns" },
   { n: 12, title: "line12Title", body: "line12Body", campaign: "line12Campaign" },
 ] as const;
+
+// One frame (travel, then read) and one beat (three frames, the directions turned one
+// place each). Drawn to the page's description; it adds no claim.
+function FrameBeatDiagram({ p }: { p: Dictionary["holonPage"] }) {
+  const accent = "rgb(124, 92, 230)";
+  const turns = [
+    ["x", "y", "z"],
+    ["y", "z", "x"],
+    ["z", "x", "y"],
+  ];
+  return (
+    <figure style={{ margin: "8px 0 24px" }}>
+      <svg
+        viewBox="0 0 640 170"
+        role="img"
+        aria-label={p.diagramCaption}
+        style={{ width: "100%", height: "auto", display: "block", color: "currentColor" }}
+      >
+        <defs>
+          <marker id="holon-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M0,0 L10,5 L0,10 z" fill={accent} />
+          </marker>
+        </defs>
+        {/* One frame */}
+        <text x="20" y="28" fontSize="15" fontWeight="700" fill="currentColor">{p.diagramFrame}</text>
+        {[0, 1, 2].map((i) => (
+          <rect key={i} x={20 + i * 70} y={70} width={60} height={60} rx={6} fill="none" stroke="currentColor" strokeOpacity={0.35} />
+        ))}
+        <circle cx={50} cy={100} r={9} fill={accent} />
+        <line x1={62} y1={100} x2={100} y2={100} stroke={accent} strokeWidth={3} markerEnd="url(#holon-arrow)" />
+        <circle cx={120} cy={100} r={14} fill="none" stroke={accent} strokeWidth={3} />
+        <circle cx={120} cy={100} r={5} fill={accent} />
+        <text x="86" y="62" fontSize="13" textAnchor="middle" fill="currentColor">1. {p.diagramTravel}</text>
+        <text x="120" y="152" fontSize="13" textAnchor="middle" fill="currentColor">2. {p.diagramRead}</text>
+        {/* One beat */}
+        <text x="270" y="28" fontSize="15" fontWeight="700" fill="currentColor">{p.diagramBeat}</text>
+        {turns.map((order, i) => (
+          <g key={i} transform={`translate(${270 + i * 122}, 50)`}>
+            <rect width={108} height={104} rx={8} fill="none" stroke="currentColor" strokeOpacity={0.35} />
+            <text x={54} y={22} fontSize="12" textAnchor="middle" fill="currentColor" fillOpacity={0.7}>
+              {i + 1}
+            </text>
+            {order.map((axis, j) => (
+              <g key={axis}>
+                <rect x={14 + j * 28} y={38} width={24} height={44} rx={4} fill={j === 0 ? accent : "none"} fillOpacity={j === 0 ? 0.85 : 0} stroke={accent} strokeWidth={1.5} />
+                <text x={26 + j * 28} y={66} fontSize="14" fontWeight="700" textAnchor="middle" fill={j === 0 ? "#fff" : "currentColor"}>
+                  {axis}
+                </text>
+              </g>
+            ))}
+            {i < 2 && <line x1={110} y1={52} x2={120} y2={52} stroke="currentColor" strokeOpacity={0.5} strokeWidth={2} markerEnd="url(#holon-arrow)" />}
+          </g>
+        ))}
+      </svg>
+      <figcaption className={s.footnote}>{p.diagramCaption}</figcaption>
+    </figure>
+  );
+}
 
 export default function HolonV2({ t, locale }: { t: Dictionary; locale: string }) {
   const p = t.holonPage;
@@ -146,6 +213,7 @@ export default function HolonV2({ t, locale }: { t: Dictionary; locale: string }
                 <em>{p.lineCampaigns}</em> {rich(p[step.campaigns])}
               </p>
             )}
+            {step.n === 2 && <FrameBeatDiagram p={p} />}
           </div>
         ))}
       </section>
@@ -301,6 +369,20 @@ export default function HolonV2({ t, locale }: { t: Dictionary; locale: string }
         <p className={s.paragraph}>{p.updateP2}</p>
         <p className={s.paragraph}>{p.updateP3}</p>
         <p className={s.paragraph}>{p.updateP4}</p>
+      </section>
+
+      {/* Four kinds of result, so each number is read for what it is. */}
+      <section className={s.section} id="kinds">
+        <p className={s.sectionLabel}>{p.kindsLabel}</p>
+        <p className={s.paragraph}>{p.kindsIntro}</p>
+        <div className={`${s.cardGrid} ${s.cardGridTwo}`}>
+          {KINDS.map(([title, body]) => (
+            <div key={title} className={`${s.card} ${s.cViolet}`}>
+              <h3>{p[title]}</h3>
+              <p>{p[body]}</p>
+            </div>
+          ))}
+        </div>
       </section>
 
       {/* The model's known gaps, stated on the page (from the corrected source page). */}
