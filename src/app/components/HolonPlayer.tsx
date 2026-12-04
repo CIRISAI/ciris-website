@@ -26,7 +26,6 @@ export default function HolonPlayer({
         src={src}
         title={label}
         allow="fullscreen"
-        allowFullScreen
         style={{
           display: "block",
           width: "100%",
