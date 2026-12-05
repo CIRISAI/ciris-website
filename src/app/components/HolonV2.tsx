@@ -157,6 +157,7 @@ export default function HolonV2({ t, locale }: { t: Dictionary; locale: string }
       title={p.title}
       belowTitle={
         <p className={s.lede}>
+          {p.disclosureLine}{" "}
           <a href={BREAK} {...ext}>
             <b>{p.physicistLine}</b>
           </a>

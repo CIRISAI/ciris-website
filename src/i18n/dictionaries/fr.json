@@ -4207,10 +4207,12 @@
     "stanceBody": "Nous nous en remettons au jugement des grands philosophes et des grands responsables religieux. Ils ne trouvent aucune preuve que l'IA d'aujourd'hui soit consciente, et plusieurs estiment que personne ne devrait chercher à la rendre consciente. Nous sommes d'accord. Nous tenons que l'IA d'aujourd'hui n'est pas consciente, et qu'il serait moralement mal de concevoir une IA dans le but de la rendre consciente. Ce n'est d'ailleurs pas nécessaire : l'IA d'aujourd'hui, avec de bons outils et un bon modèle du monde, peut déjà accomplir chaque tâche éthique que nous lui confions. Les agents CIRIS sont des assistants tenus par des personnes. Ce ne sont pas des personnes, et rien dans CIRIS ne les traite comme telles."
   },
   "holonPage": {
-    "ogTitle": "La trame : la matière et l'horizon à partir d'un seul nombre",
-    "ogDescription": "Holon, un projet CIRIS, teste une idée : l'univers avance par minuscules pas appelés trames. Un seul comptage de trames donne à la fois où la matière a été créée et jusqu'où grandira l'horizon de l'univers. Une contribution à la recherche d'une théorie de grande unification, écrite avant son exécution.",
+    "ogTitle": "Break this number: 0.0205",
+    "ogDescription": "AI-assisted research by a non-physicist, stated openly. One claim, one number you can check: on a stepped grid, a particle that interacts slows by 0.0205 per unit of coupling, the same in all three directions. The page says how to break it.",
+    "ogKicker": "AI-assisted · by a non-physicist",
     "kicker": "Holon · 2 December 2026 · updated 4 December 2026",
     "title": "La trame : la matière et l'horizon à partir d'un seul nombre",
+    "disclosureLine": "AI-assisted research by a non-physicist, stated openly.",
     "physicistLine": "Physicist? The claim, the number and how it fails are on one page.",
     "lede": "Holon teste une idée. L’univers avance par minuscules pas, appelés trames. À chaque trame, les choses se déplacent puis sont lues. L’ordre de ces deux étapes laisse une marque qui peut se calculer. Nous avons d’abord écrit ce que nous attendions. Puis nous avons exécuté le modèle.",
     "playLabel": "Explorer la théorie dans votre navigateur",
@@ -4374,7 +4376,7 @@
     "creditLine": "Rédigé et vérifié par Claude Fable 5.2, ainsi que par d'autres modèles, sous la direction d'Eric Moore.",
     "repoLabel": "Moteur et registre",
     "bannerStrong": "La trame : la matière et l'horizon à partir d'un seul nombre.",
-    "bannerBody": "Une contribution à la recherche d'une théorie de grande unification, écrite avant son exécution.",
+    "bannerBody": "AI-assisted research by a non-physicist. One number, and how to break it.",
     "bannerCta": "Lire l'annonce",
     "updateLabel": "What changed since 2 December",
     "updateP2": "The number has settled to five figures: 0.0204696, 0.0205132, 0.0205138 as the calculation is refined, and at the finest level the three directions agree to seven figures. The next runs take it one level further in the sums and repeat it on a second, independent instrument.",

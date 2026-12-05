@@ -4207,10 +4207,12 @@
     "noteCta": "ሕገ መንግስቱን ያንብቡ →"
   },
   "holonPage": {
-    "ogTitle": "ማዕቀፉ፡ ቁስ እና አድማስ ከአንድ ቁጥር",
-    "ogDescription": "ሆሎን፣ የ CIRIS ፕሮጀክት፣ አንድ ሃሳብ ይፈትሻል፡ አጽናፈ ዓለሙ በፍሬሞች በሚባሉ ጥቃቅን እርምጃዎች ወደፊት ይጓዛል። አንድ የፍሬሞች ቆጠራ ቁስ የት እንደተፈጠረ እና የአጽናፈ ዓለሙ አድማስ ምን ያህል እንደሚያድግ ሁለቱንም ይሰጣል። ለታላቅ የተዋሃደ ንድፈ ሃሳብ ፍለጋ አስተዋጽኦ፣ ከመሮጡ በፊት ተጽፎ የተቀመጠ።",
+    "ogTitle": "Break this number: 0.0205",
+    "ogDescription": "AI-assisted research by a non-physicist, stated openly. One claim, one number you can check: on a stepped grid, a particle that interacts slows by 0.0205 per unit of coupling, the same in all three directions. The page says how to break it.",
+    "ogKicker": "AI-assisted · by a non-physicist",
     "kicker": "Holon · 2 December 2026 · updated 4 December 2026",
     "title": "ማዕቀፉ፡ ቁስ እና አድማስ ከአንድ ቁጥር",
+    "disclosureLine": "AI-assisted research by a non-physicist, stated openly.",
     "physicistLine": "Physicist? The claim, the number and how it fails are on one page.",
     "lede": "ሆሎን አንድ ሃሳብ ይፈትሻል። ዩኒቨርሱ ወደፊት በጥቃቅን እርምጃዎች ይሄዳል፣ ማዕቀፎች ይባላሉ። በእያንዳንዱ ማዕቀፍ ውስጥ ነገሮች ይጓዛሉ ከዚያም ይነበባሉ። የሁለቱ እርምጃዎች ቅደም ተከተል በስሌት ሊወጣ የሚችል ምልክት ይተዋል። መጀመሪያ የምንጠብቀውን ጻፍን። ከዚያም ሞዴሉን አስኬድን።",
     "playLabel": "ንድፈ ሐሳቡን በአሳሽዎ ውስጥ ያስሱ",
@@ -4374,7 +4376,7 @@
     "creditLine": "በክሎድ ፌብል 5.2 ከሌሎች ሞዴሎች ጋር ተዘጋጅቶ ተፈትኗል። በኤሪክ ሙር ተመርቷል።",
     "repoLabel": "አንጂን እና መዝገብ",
     "bannerStrong": "ማዕቀፉ፡ ቁስ እና አድማስ ከአንድ ቁጥር።",
-    "bannerBody": "ለታላቅ የተዋሃደ ንድፈ ሃሳብ ፍለጋ አስተዋጽኦ፣ ከመሮጡ በፊት ተጽፎ የተቀመጠ።",
+    "bannerBody": "AI-assisted research by a non-physicist. One number, and how to break it.",
     "bannerCta": "ማስታወቂያውን ያንብቡ",
     "updateLabel": "What changed since 2 December",
     "updateP2": "The number has settled to five figures: 0.0204696, 0.0205132, 0.0205138 as the calculation is refined, and at the finest level the three directions agree to seven figures. The next runs take it one level further in the sums and repeat it on a second, independent instrument.",
