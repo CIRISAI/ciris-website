@@ -4207,10 +4207,12 @@
     "noteCta": "阅读宪法 →"
   },
   "holonPage": {
-    "ogTitle": "框架：物质与视界来自同一个数字",
-    "ogDescription": "Holon 是 CIRIS 的一个项目，检验一个想法：宇宙以称为帧的微小步伐向前演进。对帧的一次计数同时给出物质产生之处和宇宙视界将增长到的尺度。这是对寻找大统一理论的探索的一份贡献，在运行之前就已写下。",
+    "ogTitle": "Break this number: 0.0205",
+    "ogDescription": "AI-assisted research by a non-physicist, stated openly. One claim, one number you can check: on a stepped grid, a particle that interacts slows by 0.0205 per unit of coupling, the same in all three directions. The page says how to break it.",
+    "ogKicker": "AI-assisted · by a non-physicist",
     "kicker": "Holon · 2 December 2026 · updated 4 December 2026",
     "title": "框架：物质与视界来自同一个数字",
+    "disclosureLine": "AI-assisted research by a non-physicist, stated openly.",
     "physicistLine": "Physicist? The claim, the number and how it fails are on one page.",
     "lede": "Holon 检验一个想法。宇宙以微小的步伐向前走，这些步伐叫作帧。在每一帧中，事物先传播，然后被读取。这两个步骤的先后顺序留下一个可以算出来的印记。我们先写下预期，再去运行模型。",
     "playLabel": "在浏览器中探索该理论",
@@ -4374,7 +4376,7 @@
     "creditLine": "由 Claude Fable 5.2 及其他模型起草和核查，由 Eric Moore 指导。",
     "repoLabel": "引擎与记录",
     "bannerStrong": "框架：物质与视界来自同一个数字。",
-    "bannerBody": "这是对寻找大统一理论的探索的一份贡献，在运行之前就已写下。",
+    "bannerBody": "AI-assisted research by a non-physicist. One number, and how to break it.",
     "bannerCta": "阅读公告",
     "updateLabel": "What changed since 2 December",
     "updateP2": "The number has settled to five figures: 0.0204696, 0.0205132, 0.0205138 as the calculation is refined, and at the finest level the three directions agree to seven figures. The next runs take it one level further in the sums and repeat it on a second, independent instrument.",
