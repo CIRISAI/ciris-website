@@ -40,7 +40,7 @@ export const ogImages = (basePath: string, locale: string, alt: string) => [
 // Pages whose social title and description live in the dictionary, so the
 // localization lane owns them like any other string. MARKETING_OG stays the
 // fallback until a locale is filled.
-const DICT_OG: Record<string, "homeHero" | "safety" | "scoring" | "values" | "web4Page" | "cewposPage" | "architecturePage" | "plainPage" | "aiWelfarePage" | "holonPage"> = {
+const DICT_OG: Record<string, "homeHero" | "safety" | "scoring" | "values" | "web4Page" | "cewposPage" | "architecturePage" | "plainPage" | "aiWelfarePage" | "holonPage" | "cryptoAgility"> = {
   "/": "homeHero",
   "/safety": "safety",
   "/ciris-scoring": "scoring",
@@ -51,6 +51,7 @@ const DICT_OG: Record<string, "homeHero" | "safety" | "scoring" | "values" | "we
   "/holon": "holonPage",
   "/cewpos": "cewposPage",
   "/architecture": "architecturePage",
+  "/crypto-agility": "cryptoAgility",
 };
 
 function dictOg(basePath: string, locale: string): { title: string; description: string } | undefined {

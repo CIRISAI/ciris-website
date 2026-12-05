@@ -26,6 +26,7 @@ export const NEW_LOOK_ROUTES: ReadonlySet<string> = new Set([
   "/constitution",
   "/constitutional-mesh",
   "/contextual-integrity",
+  "/crypto-agility",
   "/crowdsourcing-alignment",
   "/epistemic-web",
   "/federation",

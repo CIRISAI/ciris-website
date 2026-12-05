@@ -52,6 +52,7 @@ export const AUDIENCES: Audience[] = [
       { key: "integrations", href: "/integrations" },
       { key: "compliance", href: "/compliance" },
       { key: "killSwitch", href: "/security/post-quantum-kill-switch" },
+      { key: "cryptoAgility", href: "/crypto-agility" },
       { key: "compare", href: "/compare" },
       { key: "repositories", href: "https://github.com/CIRISAI" },
     ],
