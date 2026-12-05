@@ -119,6 +119,7 @@ export const LOCALIZED_ROUTES: ReadonlySet<string> = new Set([
   "/compliance/owasp-agentic-top-10",
   "/compliance/eu-ai-act",
   "/security/post-quantum-kill-switch",
+  "/crypto-agility",
   "/web4",
   "/plain-answers",
   "/cewpos",
