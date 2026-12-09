@@ -144,11 +144,27 @@ export default function InstallV2({ t, locale }: { t: Dictionary; locale: string
           <a href={R.macIntel.url} className={`${s.btn} ${s.btnS}`}>
             {i.desktopMacIntel} · {R.macIntel.size}
           </a>
+          <a href={R.linuxX64.url} className={`${s.btn} ${s.btnS}`}>
+            {i.desktopLinuxX64} · {R.linuxX64.size}
+          </a>
+          <a href={R.linuxArm.url} className={`${s.btn} ${s.btnS}`}>
+            {i.desktopLinuxArm} · {R.linuxArm.size}
+          </a>
         </div>
         <div className={`${s.card} ${s.cBrass}`} style={{ marginTop: 12 }}>
           <h3>{i.desktopUnsignedTitle}</h3>
           <p>{i.desktopUnsignedWin}</p>
           <p>{i.desktopUnsignedMac}</p>
+          <p>{i.desktopLinuxNote}</p>
+        </div>
+        <div className={s.card} style={{ marginTop: 12 }}>
+          <h3>{i.apkTitle}</h3>
+          <p>{i.apkBody}</p>
+          <div className={s.ctaRow}>
+            <a href={R.apk.url} className={`${s.btn} ${s.btnS}`}>
+              {i.apkBtn} · {R.apk.size}
+            </a>
+          </div>
         </div>
         <p className={s.footnote}>
           {i.desktopMore}{" "}
