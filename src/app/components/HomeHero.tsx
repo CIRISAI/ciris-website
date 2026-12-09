@@ -2,7 +2,7 @@
 // visitor can steer with the pointer, and glowing fish that gather into the
 // CIRIS signet, drift apart and gather again; Franco's design, CIRISAI/
 // ciris-website PR 38, engine in ./ocean), then the redesign's sections in
-// order: what it already does, the missing layer and the idea under
+// order: new in 3.0, the missing layer and the idea under
 // everything, the receipt, go deeper, use it today. Header and footer by
 // audience come from RdShell. Copy: rd.home.* and homeHero.{kicker,h1,sub}.
 
@@ -12,7 +12,7 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import { localizeHref } from "@/i18n/config";
 import StoreBadges from "./graphics/StoreBadges";
 import RdShell from "./redesign/RdShell";
-import { CALLS_AND_VOTES_CONFIRMED_SHIPPING, StatusChip } from "./redesign/StatusChip";
+import { StatusChip } from "./redesign/StatusChip";
 import HeroWater from "./HeroWater";
 import s from "./redesign/rd.module.css";
 import h from "./home.module.css";
@@ -25,6 +25,16 @@ const DEEPER = [
   { key: "s4", href: "/cewpos" },
 ] as const;
 
+/** The "New in CIRIS 3.0" cards (agent 3.0.4, ciris-server 0.6.7); copy is rd.home.new. */
+const NEW_IN_3: { key: "s1" | "s2" | "s3" | "s4" | "s5" | "s6"; href?: string; href2?: string }[] = [
+  { key: "s1", href: "/install" },
+  { key: "s2" },
+  { key: "s3" },
+  { key: "s4", href: "/crypto-agility" },
+  { key: "s5" },
+  { key: "s6", href: "https://cirisai.github.io/RATCHET/explorer/?view=runs", href2: "/standards" },
+];
+
 const INSTALL_COMMAND = "pip install ciris-agent";
 
 export default function HomeHero({ t, locale }: { t: Dictionary; locale: string }) {
@@ -32,11 +42,6 @@ export default function HomeHero({ t, locale }: { t: Dictionary; locale: string 
   const c = t.rd.home;
   const chips = t.rd.chips;
   const lh = (href: string) => localizeHref(href, locale);
-  const callsChip = CALLS_AND_VOTES_CONFIRMED_SHIPPING ? (
-    <StatusChip kind="shipping" label={chips.inApp} />
-  ) : (
-    <StatusChip kind="inDev" label={chips.inDev} />
-  );
 
   return (
     <RdShell t={shellCopy(t)} locale={locale} overlayHeader>
@@ -65,33 +70,32 @@ export default function HomeHero({ t, locale }: { t: Dictionary; locale: string 
           {c.doesTitle}
         </h2>
         <div className={s.grid3}>
-          <article className={s.card}>
-            <div className={s.cardHead}>
-              <span className={`${s.cardLabel} ${s.mono}`}>{c.callsLabel}</span>
-              {callsChip}
-            </div>
-            <h3 className={s.cardTitle}>{c.callsTitle}</h3>
-            <p className={s.cardBody}>{c.callsBody}</p>
-          </article>
-          <article className={s.card}>
-            <div className={s.cardHead}>
-              <span className={`${s.cardLabel} ${s.mono}`}>{c.votesLabel}</span>
-              {callsChip}
-            </div>
-            <h3 className={s.cardTitle}>{c.votesTitle}</h3>
-            <p className={s.cardBody}>{c.votesBody}</p>
-          </article>
-          <article className={s.card}>
-            <div className={s.cardHead}>
-              <span className={`${s.cardLabel} ${s.mono}`}>{c.scaleLabel}</span>
-              <StatusChip kind="modelled" label={chips.modelled} />
-            </div>
-            <h3 className={s.cardTitle}>{c.scaleTitle}</h3>
-            <p className={s.cardBody}>{c.scaleBody}</p>
-            <a href="https://cirisai.github.io/CEWP/" className={s.more}>
-              {c.scaleCta}
-            </a>
-          </article>
+          {NEW_IN_3.map(({ key, href, href2 }) => {
+            const n = c.new[key] as { label: string; title: string; body: string; cta?: string; cta2?: string };
+            return (
+              <article key={key} className={s.card}>
+                <div className={s.cardHead}>
+                  <span className={`${s.cardLabel} ${s.mono}`}>{n.label}</span>
+                  <StatusChip kind="shipping" label={chips.inApp} />
+                </div>
+                <h3 className={s.cardTitle}>{n.title}</h3>
+                <p className={s.cardBody}>{n.body}</p>
+                {href && n.cta && (
+                  <a href={href.startsWith("/") ? lh(href) : href} className={s.more}>
+                    {n.cta}
+                  </a>
+                )}
+                {href2 && n.cta2 && (
+                  <>
+                    {" "}
+                    <a href={href2.startsWith("/") ? lh(href2) : href2} className={s.more}>
+                      {n.cta2}
+                    </a>
+                  </>
+                )}
+              </article>
+            );
+          })}
         </div>
       </section>
 

@@ -3357,7 +3357,7 @@
     "ctaInstall": "App ကို တပ်ဆင်ပါ",
     "kicker": "OPEN SOURCE · ကိုယ်တိုင် HOST လုပ်နိုင်သော · FEDERATED BY DESIGN",
     "h1": "သင့်ကို လှုပ်ရှားစေသည့်အရာကို ရွေးချယ်ပါ",
-    "sub": "တာဝန်ခံနိုင်သော အေးဂျင့်များ၊ လက်မှတ်ထိုးထားသော အသိပညာနှင့် မျှဝေထားသော စည်းမျဉ်းများဖြင့် အုပ်ချုပ်သော federated ကွန်ရက်။ ၎င်းသည် လူများ လက်ရှိရှိပြီးသား စက်ပစ္စည်းများပေါ်တွင် လုပ်ဆောင်သည်။",
+    "sub": "A secure and private coordination platform for people and the AIs they are responsible for. One app for chat, calls and files, with an AI agent of your own if you want one.",
     "navConstitution": "ဖွဲ့စည်းပုံ",
     "navValues": "တန်ဖိုးများ",
     "navMesh": "ဖွဲ့စည်းပုံဆိုင်ရာ မက်ရှ်ကွန်ရက်",
@@ -3612,8 +3612,44 @@
     "home": {
       "ctaHow": "ဘယ်လို အလုပ်လုပ်သလဲ ကြည့်ပါ",
       "ctaToday": "ယနေ့ စတင်သုံးပါ",
-      "doesKicker": "data center မလိုအပ်ပါ",
-      "doesTitle": "လူများ လက်ရှိပိုင်ဆိုင်ထားသော စက်ပစ္စည်းများပေါ်တွင် ခေါ်ဆိုမှု၊ မဲပေးမှုနှင့် အတိုင်းအတာကြီးမှု။",
+      "doesKicker": "New in CIRIS 3.0",
+      "doesTitle": "Secure, private and safe, on the devices people already own.",
+      "new": {
+        "s1": {
+          "label": "The app",
+          "title": "One app, five platforms.",
+          "body": "Android, iOS, Windows, macOS and Linux. Private chat, calls and file sharing with the people you choose, in circles from just you to everyone. Installing it runs your own node.",
+          "cta": "Get the app →"
+        },
+        "s2": {
+          "label": "Calls",
+          "title": "Video calls, person to person.",
+          "body": "Calls connect one device straight to another, even when both people are behind home routers. No company sits in the middle, and calls are encrypted with post-quantum keys."
+        },
+        "s3": {
+          "label": "Your agent",
+          "title": "The AI is optional.",
+          "body": "Set up the app with or without an AI assistant. If you add one, it runs on your own node, answers to you, and hands a question to a person when it should not decide alone."
+        },
+        "s4": {
+          "label": "Signatures",
+          "title": "Post-quantum signatures on everything.",
+          "body": "Everything your node signs carries two signatures at once: ML-DSA-65, made to resist future quantum computers, and the classic Ed25519. Both are checked every time.",
+          "cta": "Crypto agility →"
+        },
+        "s5": {
+          "label": "Your stop button",
+          "title": "You can always stop your agent.",
+          "body": "As the owner, you sign a stop. Your agent stops acting and stays stopped, even after a restart, until you clear it."
+        },
+        "s6": {
+          "label": "Reasoning on the record",
+          "title": "Every step, signed and replayable.",
+          "body": "Before your agent acts, two evaluators read the request, one drafter proposes an action, and three checks can stop it. Each step is signed into a trace, in a format published as an IETF draft. RATCHET replays the agent's test runs in public.",
+          "cta": "See the test runs →",
+          "cta2": "Our IETF drafts →"
+        }
+      },
       "callsLabel": "ခေါ်ဆိုမှုများနှင့် တိုက်ရိုက်ဗီဒီယို",
       "callsTitle": "ကြားတွင် ကုမ္ပဏီမရှိသော ကိုယ်ရေးကိုယ်တာ ခေါ်ဆိုမှုများ။",
       "callsBody": "လူထောင်ပေါင်းများစွာအတွက် group ခေါ်ဆိုမှုများနှင့် တိုက်ရိုက်ဗီဒီယိုများသည် လူတစ်ဦးမှ တစ်ဦးသို့ တိုက်ရိုက်သွားပြီး ကြည့်ရှုသူများက ထုတ်လွှင့်မှုကို တစ်ဆင့်ပေးပို့သည်။ ခေါ်ဆိုမှုများကို အနာဂတ်ကွန်ပျူတာများကို ခုခံနိုင်ရန် post-quantum key များဖြင့် စာဝှက်ထားသည်။",
@@ -3706,13 +3742,13 @@
       },
       "todayTitle": "ယနေ့ အသုံးပြုပါ။",
       "appTitle": "CIRIS အက်ပ်",
-      "appBody": "ဖုန်း၊ desktop သို့မဟုတ် browser ဖြင့်၊ ဘာသာစကား 29 မျိုးဖြင့်။ သင့်စက်သည် node တစ်ခု ဖြစ်လာသည်။",
+      "appBody": "Android, iOS, Windows, macOS and Linux, in 29 languages. Your device becomes your own node.",
       "scoutTitle": "Scout နှင့် စကားပြောပါ",
       "scoutBody": "host လုပ်ထားသော CIRIS အေးဂျင့်။ ၎င်းကို မေးခွန်းတစ်ခုမေးပြီး ၎င်းလုပ်ခဲ့သော အဆင့်တိုင်းကို ဖတ်ပါ။",
       "scoutCta": "Scout ကို စမ်းကြည့်ပါ →",
       "ownTitle": "ကိုယ်တိုင် host လုပ်ပါ",
       "ownBody": "အေးဂျင့် သို့မဟုတ် node ကို ကိုယ်တိုင် host လုပ်ပါ။ AGPL-3.0၊ ကိုယ်ပိုင် model key ယူလာပါ။",
-      "legendShipping": "အက်ပ်၊ အေးဂျင့်၊ node",
+      "legendShipping": "app, calls, agent, node",
       "legendInDev": "CEWPOS",
       "legendResearch": "ပုံစံတကျ မော်ဒယ်များနှင့် ပွင့်လင်းတောင်းဆိုချက်များ၊ တစ်ခုချင်း ခြေရာခံ"
     }

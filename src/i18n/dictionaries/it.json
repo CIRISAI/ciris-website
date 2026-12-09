@@ -3357,7 +3357,7 @@
     "ctaInstall": "Installa l'app",
     "h1": "Scegli ciò che ti muove",
     "kicker": "OPEN SOURCE · AUTO-OSPITABILE · FEDERATO PER PROGETTO",
-    "sub": "Agenti responsabili, conoscenza firmata e una rete federata governata da regole condivise. Funziona sui dispositivi che le persone hanno già.",
+    "sub": "A secure and private coordination platform for people and the AIs they are responsible for. One app for chat, calls and files, with an AI agent of your own if you want one.",
     "navConstitution": "Costituzione",
     "navValues": "Valori",
     "navMesh": "La mesh costituzionale",
@@ -3612,8 +3612,44 @@
     "home": {
       "ctaHow": "Scopri come funziona",
       "ctaToday": "Usalo oggi",
-      "doesKicker": "Nessun centro dati richiesto",
-      "doesTitle": "Chiamate, voti e scala, sui dispositivi che le persone già possiedono.",
+      "doesKicker": "New in CIRIS 3.0",
+      "doesTitle": "Secure, private and safe, on the devices people already own.",
+      "new": {
+        "s1": {
+          "label": "The app",
+          "title": "One app, five platforms.",
+          "body": "Android, iOS, Windows, macOS and Linux. Private chat, calls and file sharing with the people you choose, in circles from just you to everyone. Installing it runs your own node.",
+          "cta": "Get the app →"
+        },
+        "s2": {
+          "label": "Calls",
+          "title": "Video calls, person to person.",
+          "body": "Calls connect one device straight to another, even when both people are behind home routers. No company sits in the middle, and calls are encrypted with post-quantum keys."
+        },
+        "s3": {
+          "label": "Your agent",
+          "title": "The AI is optional.",
+          "body": "Set up the app with or without an AI assistant. If you add one, it runs on your own node, answers to you, and hands a question to a person when it should not decide alone."
+        },
+        "s4": {
+          "label": "Signatures",
+          "title": "Post-quantum signatures on everything.",
+          "body": "Everything your node signs carries two signatures at once: ML-DSA-65, made to resist future quantum computers, and the classic Ed25519. Both are checked every time.",
+          "cta": "Crypto agility →"
+        },
+        "s5": {
+          "label": "Your stop button",
+          "title": "You can always stop your agent.",
+          "body": "As the owner, you sign a stop. Your agent stops acting and stays stopped, even after a restart, until you clear it."
+        },
+        "s6": {
+          "label": "Reasoning on the record",
+          "title": "Every step, signed and replayable.",
+          "body": "Before your agent acts, two evaluators read the request, one drafter proposes an action, and three checks can stop it. Each step is signed into a trace, in a format published as an IETF draft. RATCHET replays the agent's test runs in public.",
+          "cta": "See the test runs →",
+          "cta2": "Our IETF drafts →"
+        }
+      },
       "callsLabel": "Chiamate e video in diretta",
       "callsTitle": "Chiamate private, senza nessuna azienda in mezzo.",
       "callsBody": "Le chiamate di gruppo e i video in diretta per migliaia di persone vanno direttamente da persona a persona, e gli spettatori inoltrano il flusso. Le chiamate sono criptate con chiavi post-quantistiche, fatte per resistere ai computer del futuro.",
@@ -3706,13 +3742,13 @@
       },
       "todayTitle": "Usalo oggi.",
       "appTitle": "L'app CIRIS",
-      "appBody": "Telefono, desktop o browser, in 29 lingue. Il tuo dispositivo diventa un nodo.",
+      "appBody": "Android, iOS, Windows, macOS and Linux, in 29 languages. Your device becomes your own node.",
       "scoutTitle": "Parla con Scout",
       "scoutBody": "Un agente CIRIS ospitato. Chiedigli qualcosa, poi leggi ogni passaggio che ha fatto.",
       "scoutCta": "Prova Scout →",
       "ownTitle": "Ospitalo tu stesso",
       "ownBody": "Ospita tu stesso l'agente o un nodo. AGPL-3.0, porta la tua chiave del modello.",
-      "legendShipping": "app, agente, nodo",
+      "legendShipping": "app, calls, agent, node",
       "legendInDev": "CEWPOS",
       "legendResearch": "modelli formali e affermazioni aperte, tracciati uno per uno"
     }

@@ -3357,7 +3357,7 @@
     "ctaInstall": "Fi Sórí Ẹrọ",
     "kicker": "ORÍSUN ṢÍSÍ · Ó ṢEÉ GBALẸ̀ FÚNRA RẸ · APAPỌ̀ LÁTINÚ ÌPÌLẸ̀",
     "h1": "Yan ohun tó ń ru ọkàn rẹ sókè",
-    "sub": "Àwọn aṣojú tí a lè ṣírò, ìmọ̀ tí a fọwọ́ sí, àti àwọ̀n apapọ̀ tí àwọn òfin tí a jọ ń lò ń darí. Ó ń ṣiṣẹ́ lórí àwọn ẹ̀rọ tí àwọn ènìyàn ní tẹ́lẹ̀.",
+    "sub": "A secure and private coordination platform for people and the AIs they are responsible for. One app for chat, calls and files, with an AI agent of your own if you want one.",
     "navConstitution": "Ofin-Ipilẹ",
     "navValues": "Àwọn Ìlànà",
     "navMesh": "Àwọ̀n Ofin-Ipilẹ",
@@ -3612,8 +3612,44 @@
     "home": {
       "ctaHow": "Wo bí ó ṣe ń ṣiṣẹ́",
       "ctaToday": "Lo ó lónìí",
-      "doesKicker": "Kò nílò ilé-iṣẹ́ dátà",
-      "doesTitle": "Àwọn ìpè, ìdìbò àti ìgbòkè, lórí àwọn ẹ̀rọ tí ènìyàn ní tẹ́lẹ̀.",
+      "doesKicker": "New in CIRIS 3.0",
+      "doesTitle": "Secure, private and safe, on the devices people already own.",
+      "new": {
+        "s1": {
+          "label": "The app",
+          "title": "One app, five platforms.",
+          "body": "Android, iOS, Windows, macOS and Linux. Private chat, calls and file sharing with the people you choose, in circles from just you to everyone. Installing it runs your own node.",
+          "cta": "Get the app →"
+        },
+        "s2": {
+          "label": "Calls",
+          "title": "Video calls, person to person.",
+          "body": "Calls connect one device straight to another, even when both people are behind home routers. No company sits in the middle, and calls are encrypted with post-quantum keys."
+        },
+        "s3": {
+          "label": "Your agent",
+          "title": "The AI is optional.",
+          "body": "Set up the app with or without an AI assistant. If you add one, it runs on your own node, answers to you, and hands a question to a person when it should not decide alone."
+        },
+        "s4": {
+          "label": "Signatures",
+          "title": "Post-quantum signatures on everything.",
+          "body": "Everything your node signs carries two signatures at once: ML-DSA-65, made to resist future quantum computers, and the classic Ed25519. Both are checked every time.",
+          "cta": "Crypto agility →"
+        },
+        "s5": {
+          "label": "Your stop button",
+          "title": "You can always stop your agent.",
+          "body": "As the owner, you sign a stop. Your agent stops acting and stays stopped, even after a restart, until you clear it."
+        },
+        "s6": {
+          "label": "Reasoning on the record",
+          "title": "Every step, signed and replayable.",
+          "body": "Before your agent acts, two evaluators read the request, one drafter proposes an action, and three checks can stop it. Each step is signed into a trace, in a format published as an IETF draft. RATCHET replays the agent's test runs in public.",
+          "cta": "See the test runs →",
+          "cta2": "Our IETF drafts →"
+        }
+      },
       "callsLabel": "Àwọn ìpè & fídíò àyè",
       "callsTitle": "Àwọn ìpè ìkọ̀kọ̀, láìsí ilé-iṣẹ́ kankan ní àárín.",
       "callsBody": "Àwọn ìpè ẹgbẹ́ àti fídíò àyè fún ẹgbẹẹgbẹ̀rún ènìyàn lọ tààrà láti ènìyàn sí ènìyàn, àwọn olùwò sì ń gbé ìsan náà lọ. A fi kọ́kọ́rọ̀ post-quantum tí a fọwọ́ sí ṣe ìkọ̀kọ̀ àwọn ìpè, a kọ́ wọn láti koju kọ̀ǹpútà ọ̀la.",
@@ -3706,13 +3742,13 @@
       },
       "todayTitle": "Lo ó lónìí.",
       "appTitle": "App CIRIS",
-      "appBody": "Fóònù, kọ̀ǹpútà tàbí aṣàwákiri, ní 29 èdè. Ẹ̀rọ rẹ di nódù.",
+      "appBody": "Android, iOS, Windows, macOS and Linux, in 29 languages. Your device becomes your own node.",
       "scoutTitle": "Bá Scout sọ̀rọ̀",
       "scoutBody": "Aṣojú CIRIS tí a ṣe àlejò. Bi i ní nǹkan, kí o sì kà gbogbo ìgbésẹ̀ tí ó gbà.",
       "scoutCta": "Dán Scout wò →",
       "ownTitle": "Ṣe àlejò fúnrararẹ",
       "ownBody": "Ṣe àlejò aṣojú tàbí nódù fúnrararẹ. AGPL-3.0, mú kọ́kọ́rọ̀ àwòṣe tirẹ wá.",
-      "legendShipping": "app, aṣojú, nódù",
+      "legendShipping": "app, calls, agent, node",
       "legendInDev": "CEWPOS",
       "legendResearch": "àwọn àwòṣe ìmọ̀ àti àwọn ẹ̀sùn ṣíṣí, a ń tọ́pasẹ̀ wọn lẹ́yọ̀ọ̀kan"
     }

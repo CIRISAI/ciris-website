@@ -3357,7 +3357,7 @@
     "ctaInstall": "యాప్‌ను ఇన్‌స్టాల్ చేయండి",
     "kicker": "ఓపెన్ సోర్స్ · సెల్ఫ్-హోస్ట్ చేయగల · రూపకల్పనతోనే సమాఖ్య",
     "h1": "మిమ్మల్ని కదిలించేదాన్ని ఎంచుకోండి",
-    "sub": "ఉమ్మడి నియమాలతో పాలించబడే జవాబుదారీ ఏజెంట్లు, సంతకం చేసిన జ్ఞానం మరియు సమాఖ్య నెట్‌వర్క్. ప్రజల వద్ద ఇప్పటికే ఉన్న పరికరాలపై ఇది నడుస్తుంది.",
+    "sub": "A secure and private coordination platform for people and the AIs they are responsible for. One app for chat, calls and files, with an AI agent of your own if you want one.",
     "navConstitution": "రాజ్యాంగం",
     "navValues": "విలువలు",
     "navMesh": "రాజ్యాంగ మెష్",
@@ -3612,8 +3612,44 @@
     "home": {
       "ctaHow": "ఇది ఎలా పనిచేస్తుందో చూడండి",
       "ctaToday": "ఈరోజే వాడండి",
-      "doesKicker": "డేటా సెంటర్ అవసరం లేదు",
-      "doesTitle": "ప్రజల వద్ద ఇప్పటికే ఉన్న పరికరాలపైనే కాల్స్, ఓట్లు, స్కేల్.",
+      "doesKicker": "New in CIRIS 3.0",
+      "doesTitle": "Secure, private and safe, on the devices people already own.",
+      "new": {
+        "s1": {
+          "label": "The app",
+          "title": "One app, five platforms.",
+          "body": "Android, iOS, Windows, macOS and Linux. Private chat, calls and file sharing with the people you choose, in circles from just you to everyone. Installing it runs your own node.",
+          "cta": "Get the app →"
+        },
+        "s2": {
+          "label": "Calls",
+          "title": "Video calls, person to person.",
+          "body": "Calls connect one device straight to another, even when both people are behind home routers. No company sits in the middle, and calls are encrypted with post-quantum keys."
+        },
+        "s3": {
+          "label": "Your agent",
+          "title": "The AI is optional.",
+          "body": "Set up the app with or without an AI assistant. If you add one, it runs on your own node, answers to you, and hands a question to a person when it should not decide alone."
+        },
+        "s4": {
+          "label": "Signatures",
+          "title": "Post-quantum signatures on everything.",
+          "body": "Everything your node signs carries two signatures at once: ML-DSA-65, made to resist future quantum computers, and the classic Ed25519. Both are checked every time.",
+          "cta": "Crypto agility →"
+        },
+        "s5": {
+          "label": "Your stop button",
+          "title": "You can always stop your agent.",
+          "body": "As the owner, you sign a stop. Your agent stops acting and stays stopped, even after a restart, until you clear it."
+        },
+        "s6": {
+          "label": "Reasoning on the record",
+          "title": "Every step, signed and replayable.",
+          "body": "Before your agent acts, two evaluators read the request, one drafter proposes an action, and three checks can stop it. Each step is signed into a trace, in a format published as an IETF draft. RATCHET replays the agent's test runs in public.",
+          "cta": "See the test runs →",
+          "cta2": "Our IETF drafts →"
+        }
+      },
       "callsLabel": "కాల్స్ & లైవ్ వీడియో",
       "callsTitle": "మధ్యలో ఏ కంపెనీ లేకుండా ప్రైవేట్ కాల్స్.",
       "callsBody": "వేలాది మందికి గ్రూప్ కాల్స్, లైవ్ వీడియో నేరుగా వ్యక్తి నుండి వ్యక్తికి వెళ్తాయి, వీక్షకులు స్ట్రీమ్‌ను ముందుకు పంపుతారు. కాల్స్ పోస్ట్-క్వాంటం కీలతో గుప్తీకరించబడతాయి, భవిష్యత్ కంప్యూటర్లను తట్టుకునేలా తయారు చేయబడ్డాయి.",
@@ -3706,13 +3742,13 @@
       },
       "todayTitle": "ఈరోజే వాడండి.",
       "appTitle": "CIRIS యాప్",
-      "appBody": "ఫోన్, డెస్క్‌టాప్ లేదా బ్రౌజర్‌లో, 29 భాషల్లో. మీ పరికరమే ఒక నోడ్ అవుతుంది.",
+      "appBody": "Android, iOS, Windows, macOS and Linux, in 29 languages. Your device becomes your own node.",
       "scoutTitle": "Scoutతో మాట్లాడండి",
       "scoutBody": "హోస్ట్ చేయబడిన CIRIS ఏజెంట్. దాన్ని ఏదైనా అడగండి, ఆపై అది తీసుకున్న ప్రతి అడుగు చదవండి.",
       "scoutCta": "Scoutను ప్రయత్నించండి →",
       "ownTitle": "మీరే హోస్ట్ చేయండి",
       "ownBody": "ఏజెంట్‌ను లేదా నోడ్‌ను మీరే హోస్ట్ చేయండి. AGPL-3.0, మీ స్వంత మోడల్ కీ తీసుకురండి.",
-      "legendShipping": "యాప్, ఏజెంట్, నోడ్",
+      "legendShipping": "app, calls, agent, node",
       "legendInDev": "CEWPOS",
       "legendResearch": "ఫార్మల్ మోడల్స్, ఓపెన్ క్లెయిమ్‌లు, ఒక్కొక్కటిగా ట్రాక్ చేయబడతాయి"
     }
