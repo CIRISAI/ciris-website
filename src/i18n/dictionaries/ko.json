@@ -3361,7 +3361,7 @@
     "ctaInstall": "앱 설치하기",
     "kicker": "오픈 소스 · 자체 호스팅 가능 · 설계부터 연합형",
     "h1": "당신을 움직이는 것을 선택해 보세요",
-    "sub": "책임을 지는 에이전트, 서명된 지식, 그리고 공유된 규칙으로 운영되는 연합 네트워크입니다. 이미 보유하고 계신 기기에서 실행됩니다.",
+    "sub": "A secure and private coordination platform for people and the AIs they are responsible for. One app for chat, calls and files, with an AI agent of your own if you want one.",
     "navConstitution": "헌장",
     "navValues": "가치",
     "navMesh": "헌법 메시",
@@ -3612,8 +3612,44 @@
     "home": {
       "ctaHow": "작동 방식 보기",
       "ctaToday": "오늘 사용하기",
-      "doesKicker": "데이터 센터 불필요",
-      "doesTitle": "이미 보유하신 기기에서 통화, 투표와 확장을 제공합니다.",
+      "doesKicker": "New in CIRIS 3.0",
+      "doesTitle": "Secure, private and safe, on the devices people already own.",
+      "new": {
+        "s1": {
+          "label": "The app",
+          "title": "One app, five platforms.",
+          "body": "Android, iOS, Windows, macOS and Linux. Private chat, calls and file sharing with the people you choose, in circles from just you to everyone. Installing it runs your own node.",
+          "cta": "Get the app →"
+        },
+        "s2": {
+          "label": "Calls",
+          "title": "Video calls, person to person.",
+          "body": "Calls connect one device straight to another, even when both people are behind home routers. No company sits in the middle, and calls are encrypted with post-quantum keys."
+        },
+        "s3": {
+          "label": "Your agent",
+          "title": "The AI is optional.",
+          "body": "Set up the app with or without an AI assistant. If you add one, it runs on your own node, answers to you, and hands a question to a person when it should not decide alone."
+        },
+        "s4": {
+          "label": "Signatures",
+          "title": "Post-quantum signatures on everything.",
+          "body": "Everything your node signs carries two signatures at once: ML-DSA-65, made to resist future quantum computers, and the classic Ed25519. Both are checked every time.",
+          "cta": "Crypto agility →"
+        },
+        "s5": {
+          "label": "Your stop button",
+          "title": "You can always stop your agent.",
+          "body": "As the owner, you sign a stop. Your agent stops acting and stays stopped, even after a restart, until you clear it."
+        },
+        "s6": {
+          "label": "Reasoning on the record",
+          "title": "Every step, signed and replayable.",
+          "body": "Before your agent acts, two evaluators read the request, one drafter proposes an action, and three checks can stop it. Each step is signed into a trace, in a format published as an IETF draft. RATCHET replays the agent's test runs in public.",
+          "cta": "See the test runs →",
+          "cta2": "Our IETF drafts →"
+        }
+      },
       "callsLabel": "통화 및 실시간 영상",
       "callsTitle": "중간에 기업 없는 비공개 통화.",
       "callsBody": "수천 명을 위한 그룹 통화와 실시간 영상이 사람에서 사람으로 직접 전달되며, 시청자가 스트림을 함께 전달합니다. 통화는 포스트 퀀텀 키로 암호화되어 미래의 컴퓨터에도 견딜 수 있도록 만들어졌습니다.",
@@ -3706,13 +3742,13 @@
       },
       "todayTitle": "오늘 사용해 보세요.",
       "appTitle": "CIRIS 앱",
-      "appBody": "휴대전화, 데스크톱 또는 브라우저에서 29개 언어로 이용하실 수 있습니다. 귀하의 기기가 노드가 됩니다.",
+      "appBody": "Android, iOS, Windows, macOS and Linux, in 29 languages. Your device becomes your own node.",
       "scoutTitle": "Scout와 대화하기",
       "scoutBody": "호스팅되는 CIRIS 에이전트입니다. 질문하신 뒤 에이전트가 거친 모든 단계를 읽어 보세요.",
       "scoutCta": "Scout 사용해 보기 →",
       "ownTitle": "직접 호스팅하기",
       "ownBody": "에이전트 또는 노드를 직접 호스팅하세요. AGPL-3.0, 자신의 모델 키를 사용하십시오.",
-      "legendShipping": "앱, 에이전트, 노드",
+      "legendShipping": "app, calls, agent, node",
       "legendInDev": "CEWPOS",
       "legendResearch": "형식 모델과 공개 주장, 하나씩 추적됨"
     }

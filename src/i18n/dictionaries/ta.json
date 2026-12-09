@@ -3357,7 +3357,7 @@
     "ctaInstall": "ஆப்பை நிறுவுங்கள்",
     "kicker": "திறந்த மூலம் · சுய-ஹோஸ்டிங் · வடிவமைப்பிலேயே கூட்டாட்சி",
     "h1": "உங்களை நெகிழச் செய்வதைத் தேர்ந்தெடுங்கள்",
-    "sub": "பொறுப்புக்கூறும் முகவர்கள், கையொப்பமிடப்பட்ட அறிவு, மற்றும் பகிரப்பட்ட விதிகளால் நிர்வகிக்கப்படும் கூட்டாட்சி வலையமைப்பு. இது மக்களிடம் ஏற்கனவே உள்ள சாதனங்களில் இயங்குகிறது.",
+    "sub": "A secure and private coordination platform for people and the AIs they are responsible for. One app for chat, calls and files, with an AI agent of your own if you want one.",
     "navConstitution": "அரசியலமைப்பு",
     "navValues": "மதிப்புகள்",
     "navMesh": "அரசியலமைப்பு மெஷ்",
@@ -3612,8 +3612,44 @@
     "home": {
       "ctaHow": "இது எப்படி வேலை செய்கிறது என்று பாருங்கள்",
       "ctaToday": "இன்றே பயன்படுத்துங்கள்",
-      "doesKicker": "டேட்டா சென்டர் தேவையில்லை",
-      "doesTitle": "மக்களிடம் ஏற்கனவே உள்ள சாதனங்களில் அழைப்புகள், வாக்குகள், அளவு.",
+      "doesKicker": "New in CIRIS 3.0",
+      "doesTitle": "Secure, private and safe, on the devices people already own.",
+      "new": {
+        "s1": {
+          "label": "The app",
+          "title": "One app, five platforms.",
+          "body": "Android, iOS, Windows, macOS and Linux. Private chat, calls and file sharing with the people you choose, in circles from just you to everyone. Installing it runs your own node.",
+          "cta": "Get the app →"
+        },
+        "s2": {
+          "label": "Calls",
+          "title": "Video calls, person to person.",
+          "body": "Calls connect one device straight to another, even when both people are behind home routers. No company sits in the middle, and calls are encrypted with post-quantum keys."
+        },
+        "s3": {
+          "label": "Your agent",
+          "title": "The AI is optional.",
+          "body": "Set up the app with or without an AI assistant. If you add one, it runs on your own node, answers to you, and hands a question to a person when it should not decide alone."
+        },
+        "s4": {
+          "label": "Signatures",
+          "title": "Post-quantum signatures on everything.",
+          "body": "Everything your node signs carries two signatures at once: ML-DSA-65, made to resist future quantum computers, and the classic Ed25519. Both are checked every time.",
+          "cta": "Crypto agility →"
+        },
+        "s5": {
+          "label": "Your stop button",
+          "title": "You can always stop your agent.",
+          "body": "As the owner, you sign a stop. Your agent stops acting and stays stopped, even after a restart, until you clear it."
+        },
+        "s6": {
+          "label": "Reasoning on the record",
+          "title": "Every step, signed and replayable.",
+          "body": "Before your agent acts, two evaluators read the request, one drafter proposes an action, and three checks can stop it. Each step is signed into a trace, in a format published as an IETF draft. RATCHET replays the agent's test runs in public.",
+          "cta": "See the test runs →",
+          "cta2": "Our IETF drafts →"
+        }
+      },
       "callsLabel": "அழைப்புகள் & நேரலை வீடியோ",
       "callsTitle": "நடுவில் எந்த நிறுவனமும் இல்லாத தனியார் அழைப்புகள்.",
       "callsBody": "ஆயிரக்கணக்கானோருக்கான குழு அழைப்புகளும் நேரலை வீடியோவும் நபருக்கு நபர் நேரடியாகச் செல்லும், பார்வையாளர்கள் ஒளிபரப்பை மேலே அனுப்புவார்கள். அழைப்புகள் போஸ்ட்-குவாண்டம் கீ-களால் குறியாக்கம் செய்யப்படுகின்றன, எதிர்கால கணினிகளை எதிர்க்க உருவாக்கப்பட்டவை.",
@@ -3706,13 +3742,13 @@
       },
       "todayTitle": "இன்றே பயன்படுத்துங்கள்.",
       "appTitle": "CIRIS செயலி",
-      "appBody": "தொலைபேசி, கணினி அல்லது உலாவி, 29 மொழிகளில். உங்கள் சாதனம் ஒரு முனையாகிறது.",
+      "appBody": "Android, iOS, Windows, macOS and Linux, in 29 languages. Your device becomes your own node.",
       "scoutTitle": "Scout-உடன் பேசுங்கள்",
       "scoutBody": "ஹோஸ்ட் செய்யப்பட்ட CIRIS முகவர். ஏதாவது கேளுங்கள், அது எடுத்த ஒவ்வொரு படியையும் படியுங்கள்.",
       "scoutCta": "Scout-ஐ முயலுங்கள் →",
       "ownTitle": "நீங்களே ஹோஸ்ட் செய்யுங்கள்",
       "ownBody": "முகவரையோ முனையையோ நீங்களே ஹோஸ்ட் செய்யுங்கள். AGPL-3.0, உங்கள் சொந்த மாடல் கீ-யைக் கொண்டு வாருங்கள்.",
-      "legendShipping": "செயலி, முகவர், முனை",
+      "legendShipping": "app, calls, agent, node",
       "legendInDev": "CEWPOS",
       "legendResearch": "முறையான மாதிரிகள் மற்றும் திறந்த கூற்றுகள், ஒவ்வொன்றாகக் கண்காணிக்கப்படும்"
     }

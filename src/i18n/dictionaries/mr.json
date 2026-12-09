@@ -3357,7 +3357,7 @@
     "ctaInstall": "ॲप स्थापित करा",
     "kicker": "ओपन सोर्स · स्वतः-होस्टेड · रचनेनेच फेडरेटेड",
     "h1": "तुम्हाला जे भावते ते निवडा",
-    "sub": "उत्तरदायी एजंट, स्वाक्षरी केलेले ज्ञान, आणि सामायिक नियमांनी शासित फेडरेटेड नेटवर्क. ते लोकांकडे आधीच असलेल्या डिव्हाइसवर चालते.",
+    "sub": "A secure and private coordination platform for people and the AIs they are responsible for. One app for chat, calls and files, with an AI agent of your own if you want one.",
     "navConstitution": "राज्यघटना",
     "navValues": "मूल्ये",
     "navMesh": "घटनात्मक मेश",
@@ -3612,8 +3612,44 @@
     "home": {
       "ctaHow": "ते कसे कार्य करते ते पहा",
       "ctaToday": "आजच वापरा",
-      "doesKicker": "डेटा सेंटरची गरज नाही",
-      "doesTitle": "लोकांकडे आधीच असलेल्या डिव्हाइसवर कॉल, मतदान आणि स्केल.",
+      "doesKicker": "New in CIRIS 3.0",
+      "doesTitle": "Secure, private and safe, on the devices people already own.",
+      "new": {
+        "s1": {
+          "label": "The app",
+          "title": "One app, five platforms.",
+          "body": "Android, iOS, Windows, macOS and Linux. Private chat, calls and file sharing with the people you choose, in circles from just you to everyone. Installing it runs your own node.",
+          "cta": "Get the app →"
+        },
+        "s2": {
+          "label": "Calls",
+          "title": "Video calls, person to person.",
+          "body": "Calls connect one device straight to another, even when both people are behind home routers. No company sits in the middle, and calls are encrypted with post-quantum keys."
+        },
+        "s3": {
+          "label": "Your agent",
+          "title": "The AI is optional.",
+          "body": "Set up the app with or without an AI assistant. If you add one, it runs on your own node, answers to you, and hands a question to a person when it should not decide alone."
+        },
+        "s4": {
+          "label": "Signatures",
+          "title": "Post-quantum signatures on everything.",
+          "body": "Everything your node signs carries two signatures at once: ML-DSA-65, made to resist future quantum computers, and the classic Ed25519. Both are checked every time.",
+          "cta": "Crypto agility →"
+        },
+        "s5": {
+          "label": "Your stop button",
+          "title": "You can always stop your agent.",
+          "body": "As the owner, you sign a stop. Your agent stops acting and stays stopped, even after a restart, until you clear it."
+        },
+        "s6": {
+          "label": "Reasoning on the record",
+          "title": "Every step, signed and replayable.",
+          "body": "Before your agent acts, two evaluators read the request, one drafter proposes an action, and three checks can stop it. Each step is signed into a trace, in a format published as an IETF draft. RATCHET replays the agent's test runs in public.",
+          "cta": "See the test runs →",
+          "cta2": "Our IETF drafts →"
+        }
+      },
       "callsLabel": "कॉल आणि थेट व्हिडिओ",
       "callsTitle": "खाजगी कॉल, मध्ये कोणतीही कंपनी नाही.",
       "callsBody": "हजारो लोकांसाठी समूह कॉल आणि थेट व्हिडिओ थेट व्यक्तीकडून व्यक्तीकडे जातात, आणि प्रेक्षक प्रवाह पुढे पाठवतात. कॉल post-quantum कींनी एन्क्रिप्ट केलेले असतात, भविष्यातील संगणकांना तोंड देण्यासाठी बनवलेले.",
@@ -3706,13 +3742,13 @@
       },
       "todayTitle": "आजच वापरा.",
       "appTitle": "CIRIS अ‍ॅप",
-      "appBody": "फोन, डेस्कटॉप किंवा ब्राउझर, 29 भाषांमध्ये. तुमचे डिव्हाइस एक नोड बनते.",
+      "appBody": "Android, iOS, Windows, macOS and Linux, in 29 languages. Your device becomes your own node.",
       "scoutTitle": "Scout शी बोला",
       "scoutBody": "एक होस्ट केलेला CIRIS एजंट. त्याला काहीतरी विचारा, मग त्याने घेतलेले प्रत्येक पाऊल वाचा.",
       "scoutCta": "Scout वापरून पहा →",
       "ownTitle": "ते स्वतः होस्ट करा",
       "ownBody": "एजंट किंवा नोड स्वतः होस्ट करा. AGPL-3.0, तुमची स्वतःची मॉडेल की आणा.",
-      "legendShipping": "अ‍ॅप, एजंट, नोड",
+      "legendShipping": "app, calls, agent, node",
       "legendInDev": "CEWPOS",
       "legendResearch": "औपचारिक प्रतिमाने आणि खुले दावे, एकेक करून मागोवा घेतलेले"
     }

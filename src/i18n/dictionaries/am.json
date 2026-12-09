@@ -3358,7 +3358,7 @@
     "ctaInstall": "መተግበሪያውን ይጫኑ",
     "kicker": "ክፍት ምንጭ · ራስ-አስተናጋጅ · በንድፍ ፌደሬትድ",
     "h1": "የሚያነቃቃዎትን ይምረጡ",
-    "sub": "ተጠያቂ ወኪሎች፣ የተፈረመ እውቀት፣ እና በጋራ ሕጎች የሚመራ ፌደሬትድ መረብ። ሰዎች አሁን ባሏቸው መሣሪያዎች ላይ ይሠራል።",
+    "sub": "A secure and private coordination platform for people and the AIs they are responsible for. One app for chat, calls and files, with an AI agent of your own if you want one.",
     "navConstitution": "ሕገ መንግሥት",
     "navValues": "እሴቶች",
     "navMesh": "ሕገ መንግስታዊው መረብ",
@@ -3613,8 +3613,44 @@
     "home": {
       "ctaHow": "እንዴት እንደሚሠራ ይመልከቱ",
       "ctaToday": "ዛሬ ይጠቀሙበት",
-      "doesKicker": "ምንም ዳታ ሴንተር አያስፈልግም",
-      "doesTitle": "ጥሪዎች፣ ድምጾች እና ስኬል፣ ሰዎች አሁን ባሏቸው መሣሪያዎች ላይ።",
+      "doesKicker": "New in CIRIS 3.0",
+      "doesTitle": "Secure, private and safe, on the devices people already own.",
+      "new": {
+        "s1": {
+          "label": "The app",
+          "title": "One app, five platforms.",
+          "body": "Android, iOS, Windows, macOS and Linux. Private chat, calls and file sharing with the people you choose, in circles from just you to everyone. Installing it runs your own node.",
+          "cta": "Get the app →"
+        },
+        "s2": {
+          "label": "Calls",
+          "title": "Video calls, person to person.",
+          "body": "Calls connect one device straight to another, even when both people are behind home routers. No company sits in the middle, and calls are encrypted with post-quantum keys."
+        },
+        "s3": {
+          "label": "Your agent",
+          "title": "The AI is optional.",
+          "body": "Set up the app with or without an AI assistant. If you add one, it runs on your own node, answers to you, and hands a question to a person when it should not decide alone."
+        },
+        "s4": {
+          "label": "Signatures",
+          "title": "Post-quantum signatures on everything.",
+          "body": "Everything your node signs carries two signatures at once: ML-DSA-65, made to resist future quantum computers, and the classic Ed25519. Both are checked every time.",
+          "cta": "Crypto agility →"
+        },
+        "s5": {
+          "label": "Your stop button",
+          "title": "You can always stop your agent.",
+          "body": "As the owner, you sign a stop. Your agent stops acting and stays stopped, even after a restart, until you clear it."
+        },
+        "s6": {
+          "label": "Reasoning on the record",
+          "title": "Every step, signed and replayable.",
+          "body": "Before your agent acts, two evaluators read the request, one drafter proposes an action, and three checks can stop it. Each step is signed into a trace, in a format published as an IETF draft. RATCHET replays the agent's test runs in public.",
+          "cta": "See the test runs →",
+          "cta2": "Our IETF drafts →"
+        }
+      },
       "callsLabel": "ጥሪዎች እና ቀጥታ ቪዲዮ",
       "callsTitle": "መሃል ላይ ኩባንያ ሳይኖር የግል ጥሪዎች።",
       "callsBody": "የቡድን ጥሪዎች እና ለሺዎች የሚደርስ ቀጥታ ቪዲዮ ከሰው ወደ ሰው በቀጥታ ይሄዳሉ፣ ተመልካቾችም ስርጭቱን ያስተላልፋሉ። ጥሪዎች በድህረ-ኳንተም ቁልፎች የተመሰጠሩ ናቸው፣ የወደፊት ኮምፒውተሮችን ለመቋቋም የተሠሩ።",
@@ -3707,13 +3743,13 @@
       },
       "todayTitle": "ዛሬ ይጠቀሙበት።",
       "appTitle": "የCIRIS መተግበሪያ",
-      "appBody": "ስልክ፣ ዴስክቶፕ ወይም ብራውዘር፣ በ29 ቋንቋዎች። መሣሪያዎ ኖድ ይሆናል።",
+      "appBody": "Android, iOS, Windows, macOS and Linux, in 29 languages. Your device becomes your own node.",
       "scoutTitle": "ከScout ጋር ይነጋገሩ",
       "scoutBody": "የተስተናገደ CIRIS ወኪል። አንድ ነገር ይጠይቁት፣ ከዚያ የወሰደውን እያንዳንዱን እርምጃ ያንብቡ።",
       "scoutCta": "Scoutን ይሞክሩ →",
       "ownTitle": "ራስዎ ያስተናግዱት",
       "ownBody": "ወኪሉን ወይም ኖድን ራስዎ ያስተናግዱ። AGPL-3.0፣ የራስዎን ሞዴል ቁልፍ ይዘው ይምጡ።",
-      "legendShipping": "መተግበሪያ፣ ወኪል፣ ኖድ",
+      "legendShipping": "app, calls, agent, node",
       "legendInDev": "CEWPOS",
       "legendResearch": "ፎርማል ሞዴሎች እና ክፍት አባባሎች፣ አንድ በአንድ የተከታተሉ"
     }
