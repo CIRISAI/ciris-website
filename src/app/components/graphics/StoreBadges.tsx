@@ -12,6 +12,8 @@ export type StoreLabels = {
   appleBottom: string;
   googleTop: string;
   googleBottom: string;
+  /** Small line under the badges, e.g. while an iOS version is in App Store review. */
+  iosNote?: string;
 };
 
 export default function StoreBadges({
@@ -22,6 +24,7 @@ export default function StoreBadges({
   className?: string;
 }) {
   return (
+    <div>
     <div className={`${styles.row} ${className ?? ""}`}>
       <a
         className={styles.badge}
@@ -63,6 +66,10 @@ export default function StoreBadges({
           <span className={styles.bottom}>{labels.googleBottom}</span>
         </span>
       </a>
+    </div>
+      {labels.iosNote && (
+        <p style={{ margin: "8px 0 0", fontSize: 12, lineHeight: 1.4, opacity: 0.7 }}>{labels.iosNote}</p>
+      )}
     </div>
   );
 }
