@@ -10,7 +10,7 @@ export const DESKTOP_RELEASE = {
   macIntel: { url: `${BASE}/CIRIS-3.0.4-macos-x86_64.dmg`, size: "534 MB" },
   linuxX64: { url: `${BASE}/CIRIS-3.0.4-linux-x86_64.tar.gz`, size: "459 MB" },
   linuxArm: { url: `${BASE}/CIRIS-3.0.4-linux-aarch64.tar.gz`, size: "211 MB" },
-  // Debug-signed build (ai.ciris.mobile.debug): installs beside the Play app. Google Play stays the main route.
-  apk: { url: `${BASE}/CIRIS-3.0.4-stable-debug.apk`, size: "242 MB" },
+  // Signed release build (ai.ciris.mobile) for sideloading. Google Play stays the main route.
+  apk: { url: `${BASE}/CIRIS-3.0.4-stable-release.apk`, size: "227 MB" },
   checksums: `${BASE}/CIRIS-3.0.4-installers.SHA256SUMS`,
 } as const;
