@@ -568,7 +568,7 @@
     "desktopLinuxArm": "Linux (ARM64)",
     "desktopLinuxNote": "Linux: unpack the file, then follow the short steps inside the folder.",
     "apkTitle": "Android, direct download",
-    "apkBody": "Most people should use Google Play. If you can't, this is the same app as a file you install yourself. Android will ask you to allow installs from unknown sources. It is a test build, so it installs next to the Google Play app instead of replacing it.",
+    "apkBody": "Most people should use Google Play. If you can't, this is the same app as a file you install yourself. Android will ask you to allow installs from unknown sources. The file is signed with the CIRIS release key, and its checksum is on the release page.",
     "apkBtn": "Android APK",
     "desktopUnsignedTitle": "These installers are not signed yet",
     "desktopUnsignedWin": "Windows: if SmartScreen says the app is unrecognized, choose More info, then Run anyway.",
