@@ -28,6 +28,7 @@ export const NEW_LOOK_ROUTES: ReadonlySet<string> = new Set([
   "/contextual-integrity",
   "/crypto-agility",
   "/standards",
+  "/coordination",
   "/crowdsourcing-alignment",
   "/epistemic-web",
   "/federation",

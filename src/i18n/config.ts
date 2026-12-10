@@ -121,6 +121,7 @@ export const LOCALIZED_ROUTES: ReadonlySet<string> = new Set([
   "/security/post-quantum-kill-switch",
   "/crypto-agility",
   "/standards",
+  "/coordination",
   "/web4",
   "/plain-answers",
   "/cewpos",
