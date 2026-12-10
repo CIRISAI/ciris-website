@@ -64,12 +64,14 @@ const BUYS: [Key, Key][] = [
 const OWED: Key[] = ["o1", "o2", "o3", "o4", "o5", "o6"];
 const OSSICLE = "https://github.com/CIRISAI/CIRISOssicle";
 const EDGE = "https://github.com/CIRISAI/CIRISEdge";
+// Relay steering: leviculum v0.33.0+ciris.1 (relay_routes, connect_via, via_relay).
+const LEVICULUM = "https://github.com/CIRISAI/leviculum";
 // The two conditions the lock cannot meet with code alone. Each names the CIRIS
 // work that starts on it and what that work has not shown. Ossicle's rates are
 // its own notes (CIRISArray README 120 kbps; strain_gauge.py 465 kbps raw).
-const HARD: { title: Key; why: Key; have: Key; open: Key; link: Key; href: string }[] = [
+const HARD: { title: Key; why: Key; have: Key; open: Key; link: Key; href: string; link2?: Key; href2?: string }[] = [
   { title: "hp1Title", why: "hp1Why", have: "hp1Have", open: "hp1Open", link: "hp1Link", href: OSSICLE },
-  { title: "hp2Title", why: "hp2Why", have: "hp2Have", open: "hp2Open", link: "hp2Link", href: EDGE },
+  { title: "hp2Title", why: "hp2Why", have: "hp2Have", open: "hp2Open", link: "hp2Link", href: LEVICULUM, link2: "hp2Link2", href2: EDGE },
 ];
 const COMPARE: [Key, Key, string?][] = [
   ["cmp1Title", "cmp1Body"],
@@ -210,6 +212,14 @@ export default function CoordinationV2({ t, locale }: { t: Dictionary; locale: s
                 <a href={x.href} {...A}>
                   {p[x.link]}
                 </a>
+                {x.link2 && x.href2 && (
+                  <>
+                    {" · "}
+                    <a href={x.href2} {...A}>
+                      {p[x.link2]}
+                    </a>
+                  </>
+                )}
               </p>
             </div>
           ))}
