@@ -25,6 +25,13 @@ node workers/apple-auth/test.mjs
 
 ## Deploy
 
+Live since 2026-12-10 as the Worker `ciris-auth`, deployed from the Cloudflare dashboard with this
+`worker.mjs`: Workers Logs off, workers.dev address off, custom domain `auth.ciris.ai`. Checked
+end to end in Chrome 152 on Linux: a form POST from a public https page reached a node-style listener
+on 127.0.0.1 through the 307, with its whole body.
+
+To redeploy from the repo:
+
 This needs a Cloudflare login with access to the ciris.ai zone. The bridge's token does
 not cover it.
 

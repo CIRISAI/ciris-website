@@ -32,7 +32,7 @@ function plain(status, text, extra = {}) {
   });
 }
 
-export function portFromState(state) {
+function portFromState(state) {
   if (typeof state !== "string") return null;
   const m = STATE_RE.exec(state);
   if (!m) return null;

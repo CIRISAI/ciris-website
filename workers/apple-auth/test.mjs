@@ -1,4 +1,4 @@
-import w, { portFromState } from "./worker.mjs";
+import w from "./worker.mjs";
 const N = "AbCdEfGhIjKlMnOpQrStUvWxYz0123456789-_AbCdE"; // 43 chars
 const post = (body, path = "/apple/callback", type = "application/x-www-form-urlencoded") =>
   w.fetch(new Request("https://auth.ciris.ai" + path, { method: "POST", headers: { "Content-Type": type }, body }));
@@ -14,5 +14,6 @@ r = await w.fetch(new Request("https://auth.ciris.ai/apple/callback")); ok(r.sta
 r = await post(`state=8080.${N}`, "/other"); ok(r.status === 404, "path");
 r = await post(`{"state":"8080.${N}"}`, "/apple/callback", "application/json"); ok(r.status === 415, "json");
 r = await post("state=" + `8080.${N}` + "&pad=" + "x".repeat(70000)); ok(r.status === 413, "size");
-ok(portFromState(`65535.${N}`) === 65535 && portFromState(`1024.${N}`) === 1024 && portFromState(`1023.${N}`) === null, "bounds");
+for (const [s, want] of [[`65535.${N}`, 307], [`1024.${N}`, 307], [`1023.${N}`, 400]])
+  { r = await post("state=" + s); ok(r.status === want, "bounds " + s); }
 console.log(fails ? `${fails} failed` : "all passed");
