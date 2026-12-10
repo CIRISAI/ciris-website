@@ -61,7 +61,16 @@ const BUYS: [Key, Key][] = [
   ["c3Title", "c3Body"],
   ["c4Title", "c4Body"],
 ];
-const OWED: Key[] = ["o1", "o2", "o3", "o4", "o5"];
+const OWED: Key[] = ["o1", "o2", "o3", "o4", "o5", "o6"];
+const OSSICLE = "https://github.com/CIRISAI/CIRISOssicle";
+const EDGE = "https://github.com/CIRISAI/CIRISEdge";
+// The two conditions the lock cannot meet with code alone. Each names the CIRIS
+// work that starts on it and what that work has not shown. Ossicle's rates are
+// its own notes (CIRISArray README 120 kbps; strain_gauge.py 465 kbps raw).
+const HARD: { title: Key; why: Key; have: Key; open: Key; link: Key; href: string }[] = [
+  { title: "hp1Title", why: "hp1Why", have: "hp1Have", open: "hp1Open", link: "hp1Link", href: OSSICLE },
+  { title: "hp2Title", why: "hp2Why", have: "hp2Have", open: "hp2Open", link: "hp2Link", href: EDGE },
+];
 const COMPARE: [Key, Key, string?][] = [
   ["cmp1Title", "cmp1Body"],
   ["cmp2Title", "cmp2Body"],
@@ -181,7 +190,33 @@ export default function CoordinationV2({ t, locale }: { t: Dictionary; locale: s
         </div>
       </section>
 
-      {/* 5 · Next to other work */}
+      {/* 5 · The two hard problems: random bytes and separate roads */}
+      <section className={s.section}>
+        <p className={s.sectionLabel}>{p.hpLabel}</p>
+        <h2 className={s.h2}>{p.hpH2}</h2>
+        <p className={s.paragraph}>{p.hpP1}</p>
+        <div style={grid}>
+          {HARD.map((x) => (
+            <div key={x.title} className={`${s.card} ${s.cBrass}`}>
+              <h3>{p[x.title]}</h3>
+              <p>{p[x.why]}</p>
+              <p>
+                <b>{p.hpHave}</b> {p[x.have]}
+              </p>
+              <p>
+                <b>{p.hpOpen}</b> {p[x.open]}
+              </p>
+              <p>
+                <a href={x.href} {...A}>
+                  {p[x.link]}
+                </a>
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 6 · Next to other work */}
       <section className={s.section}>
         <p className={s.sectionLabel}>{p.s5label}</p>
         <h2 className={s.h2}>{p.s5h2}</h2>
@@ -204,7 +239,7 @@ export default function CoordinationV2({ t, locale }: { t: Dictionary; locale: s
         </div>
       </section>
 
-      {/* 6 · The one limits section */}
+      {/* 7 · The one limits section */}
       <section className={s.section}>
         <p className={s.sectionLabel}>{p.s6label}</p>
         <h2 className={s.h2}>{p.s6h2}</h2>
