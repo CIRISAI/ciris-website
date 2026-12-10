@@ -3215,6 +3215,11 @@
     "kicker": "Coordination · Record, meaning, privacy",
     "title": "Coordination without a coordinator",
     "lede": "Most group apps put a company in the middle. It keeps the files, puts the messages in order, counts the votes and decides who is in the room. CIRIS 3.0 does those jobs on people's own devices. The work is split into three small parts: a record, a meaning and privacy. Each part says what it relies on and what it has not shown yet.",
+    "claimLabel": "Our claim",
+    "claimH2": "The most workable near-term path to privacy that does not rest on hard math",
+    "claimP1": "We believe this is the most workable path, in the near term and at scale, to private communication that does not depend on any problem being hard to solve. Today's encryption is safe only as long as certain math problems stay hard, and nobody can prove they will. This path needs no such bet. It rests instead on facts about the world that a person can judge: whether the random bytes were truly random, and whether anyone saw every road.",
+    "claimP2": "It runs on phones and networks people already have. It adds nothing quantum and no special hardware, and needs no company in the middle. The rest of this page shows what is built, what is proved, and what is still owed. It is a claim we are making, and we have not proved it.",
+    "claimMesh": "The full claim, and how to attack it →",
     "s1label": "The three parts",
     "s1h2": "Record, meaning, privacy",
     "s1p1": "Many systems tie these three jobs into one large protocol. CIRIS keeps them apart, so each one is small enough to check on its own.",
@@ -3307,7 +3312,8 @@
     "btnKernel": "CIRISKernel on GitHub",
     "btnLock": "CIRISLock on GitHub",
     "btnStandards": "Our IETF drafts",
-    "btnCrypto": "Crypto agility"
+    "btnCrypto": "Crypto agility",
+    "btnMesh": "The constitutional mesh"
   },
   "owasp": {
     "kicker": "OWASP एजेंटिक सुरक्षा मैपिंग",

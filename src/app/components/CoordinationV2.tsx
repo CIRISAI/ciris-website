@@ -97,6 +97,19 @@ export default function CoordinationV2({ t, locale }: { t: Dictionary; locale: s
       backLabel={t.pathsCommon.back}
       mtBanner={locale !== DEFAULT_LOCALE ? t.common.mtBanner : undefined}
     >
+      {/* 0 · The claim, first. A stated belief, never a proof. */}
+      <section className={s.section}>
+        <p className={s.sectionLabel}>{p.claimLabel}</p>
+        <div className={s.callout}>
+          <h2 className={s.h2}>{p.claimH2}</h2>
+          <p className={s.paragraph}>{p.claimP1}</p>
+          <p className={s.paragraph}>{p.claimP2}</p>
+          <p className={s.paragraph}>
+            <Link href={lh("/constitutional-mesh")}>{p.claimMesh}</Link>
+          </p>
+        </div>
+      </section>
+
       {/* 1 · The three parts */}
       <section className={s.section}>
         <p className={s.sectionLabel}>{p.s1label}</p>
@@ -267,6 +280,9 @@ export default function CoordinationV2({ t, locale }: { t: Dictionary; locale: s
           <a href={LOCK} {...A} className={`${s.btn} ${s.btnS}`}>
             {p.btnLock}
           </a>
+          <Link href={lh("/constitutional-mesh")} className={`${s.btn} ${s.btnS}`}>
+            {p.btnMesh}
+          </Link>
           <Link href={lh("/standards")} className={`${s.btn} ${s.btnS}`}>
             {p.btnStandards}
           </Link>
