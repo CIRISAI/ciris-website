@@ -31,6 +31,17 @@ const PAPERS: { cite: string; href: string }[] = [
   { cite: "H. M. Lee, S. Raby, M. Ratz, G. G. Ross, R. Schieren, K. Schmidt-Hoberg, P. K. S. Vaudrevange, Phys. Lett. B 694, 491 (2011), arXiv:1009.0905", href: "https://arxiv.org/abs/1009.0905" },
 ];
 
+// The paper, archived at Zenodo on 19 December 2026 (CIRISHolon papers/one_walk, the git tag
+// one-walk). Its title and identifiers are language-neutral and stay here, like PAPERS; the
+// label and the line are in the holonPage dictionary. The DOI names all versions; the record
+// is this version's.
+const PAPER = {
+  title: "One walk: the object, its constants, and what they are named",
+  doi: "https://doi.org/10.5281/zenodo.25430562",
+  record: "https://zenodo.org/records/25430729",
+  orcid: "https://orcid.org/0009-0005-2860-3676",
+} as const;
+
 // Further watching, as on the source page; titles stay as the videos' own.
 const VIDEOS = [
   { title: "Can leptogenesis explain why there’s something instead of nothing?", by: "Fermilab", href: "https://www.youtube.com/watch?v=PsqEcGMjEfo", gloss: "watch1Gloss" },
@@ -197,6 +208,32 @@ export default function HolonV2({ t, locale }: { t: Dictionary; locale: string }
           <FrameBeatDiagram p={p} />
           <p className={s.paragraph}>{rich(p.walkP3)}</p>
         </div>
+      </section>
+
+      {/* The paper the walk is written up in: its title to the DOI, the Zenodo record and the
+          ORCID iD. After the walk, so the page still starts with it. */}
+      <section className={s.section} id="paper">
+        <p className={s.sectionLabel}>{p.paperLabel}</p>
+        <p className={s.paragraph}>
+          <a href={PAPER.doi} {...ext}>
+            <b>{PAPER.title}</b>
+          </a>
+        </p>
+        <p className={s.paragraph}>{p.paperBody}</p>
+        <p className={s.footnote}>
+          DOI{" "}
+          <a href={PAPER.doi} {...ext}>
+            {PAPER.doi}
+          </a>
+          {" · "}Zenodo{" "}
+          <a href={PAPER.record} {...ext}>
+            {PAPER.record}
+          </a>
+          {" · "}ORCID iD{" "}
+          <a href={PAPER.orcid} {...ext}>
+            {PAPER.orcid}
+          </a>
+        </p>
       </section>
 
       {/* The straight line, after the walk: the chain from observables first, detail after. */}
