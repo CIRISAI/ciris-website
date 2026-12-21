@@ -4438,6 +4438,8 @@
     "walkP1": "Picture a grid of tiny cells. Time moves in ticks, called frames. In each frame a pattern can move to the next cell, and no further. That fastest pace, one cell per frame, is the speed of light. We call this stepping *the walk*.",
     "walkP2": "One frame cannot move in all three directions of space at once, so it takes them in turn. Three frames, one for each turn, make a *beat*. Each frame is five steps, so a beat is fifteen steps. Over a whole beat the three directions come out alike.",
     "walkP3": "**The geometry of the walk forces what we observe.** The speed of light comes first: one top speed, the same in every direction, for light and for matter. A particle that interacts runs slow by one number, 0.0205 for each unit of its coupling. That number is the same in all three directions to seven figures, it does not grow with the size of the grid, and one stated setting cancels it. The partner particles add 0.0104, the same in all three directions. The number is computed from the walk, not adjusted to match any measurement; the setting is the one price, and it is stated.",
+    "paperLabel": "The paper",
+    "paperBody": "The walk in one article, archived on Zenodo on 19 December 2026: every proof checked in Lean 4, and each prediction with the measurement that decides it and the result that kills it.",
     "whyTitle": "Чому ми це публікуємо",
     "whyP1": "Ми не фізики з університету. Ця робота виконана невеликою командою, яка керувала моделями ШІ, і ніхто ззовні її не перевіряв.",
     "whyP2": "We do not claim it is right. It was published with thirteen open questions, the hardest of them the speed of light on a fixed grid. That one is now locked down. Each of the thirteen is answered below.",
