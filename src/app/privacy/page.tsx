@@ -137,8 +137,9 @@ export default function PrivacyPage() {
                   and connects to CIRIS server nodes to join the network.
                 </p>
                 <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
-                  Setup starts on &quot;Visible to the network&quot;. If you keep it, other nodes can see your public ID, which
-                  includes the name you enter in setup, and that this device is yours, so people can find you. Choose
+                  Setup starts on &quot;Visible to the network&quot;. If you keep it, other nodes can see your public key and
+                  that this device is yours, so people who have your key can reach you. Your name is not public: only the
+                  operators of CIRIS&apos;s main servers and people who already have your key can see it. Choose
                   &quot;Only people I add&quot; in setup if you don&apos;t want that.
                 </p>
                 <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
