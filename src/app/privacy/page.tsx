@@ -128,6 +128,27 @@ export default function PrivacyPage() {
               </div>
               <div className="rounded-lg border-2 border-green-500 bg-green-50 p-4 dark:border-green-600 dark:bg-green-900/20">
                 <h3 className="mb-2 font-semibold text-gray-900 dark:text-white">
+                  CIRIS for Windows, macOS and Linux
+                </h3>
+                <p className="text-sm text-gray-600 dark:text-gray-400">
+                  Your chats, memory and keys stay on your computer. What you write goes to the AI provider you choose,
+                  or through CIRISProxy if you sign in to use the hosted CIRIS model. CIRIS billing then also checks your
+                  account and credits. The app contacts the CIRIS registry to check that its own files and key are genuine,
+                  and connects to CIRIS server nodes to join the network.
+                </p>
+                <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
+                  Setup starts on &quot;Visible to the network&quot;. If you keep it, other nodes can see your public ID, which
+                  includes the name you enter in setup, and that this device is yours, so people can find you. Choose
+                  &quot;Only people I add&quot; in setup if you don&apos;t want that.
+                </p>
+                <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
+                  Messages, calls and files you share go to the people you share them with. If you turn on H.264 video for
+                  calls, the app downloads Cisco&apos;s video library from Cisco. Reasoning records are shared with CIRIS only if
+                  you turn that on, and you can turn it off again under Data &amp; Privacy.
+                </p>
+              </div>
+              <div className="rounded-lg border-2 border-green-500 bg-green-50 p-4 dark:border-green-600 dark:bg-green-900/20">
+                <h3 className="mb-2 font-semibold text-gray-900 dark:text-white">
                   CIRISProxy LLM Service (proxy.ciris.ai)
                 </h3>
                 <p className="text-sm text-gray-600 dark:text-gray-400">
