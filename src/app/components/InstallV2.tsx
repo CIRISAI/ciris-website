@@ -157,6 +157,17 @@ export default function InstallV2({ t, locale }: { t: Dictionary; locale: string
           <p>{i.desktopUnsignedMac}</p>
           <p>{i.desktopLinuxNote}</p>
         </div>
+        {/* English on every locale: SignPath asks for this wording. */}
+        <div className={s.card} style={{ marginTop: 12 }} lang="en" dir="ltr">
+          <h3>Code signing policy</h3>
+          <p>
+            The Windows installer is not signed yet. CIRIS is applying to the SignPath Foundation. Once accepted: free
+            code signing provided by <a href="https://about.signpath.io" style={{ textDecoration: "underline" }}>SignPath.io</a>, certificate by{" "}
+            <a href="https://signpath.org" style={{ textDecoration: "underline" }}>SignPath Foundation</a>. Read the{" "}
+            <a href="https://github.com/CIRISAI/CIRISAgent#code-signing-policy" style={{ textDecoration: "underline" }}>full policy</a> and the{" "}
+            <a href="/privacy/" style={{ textDecoration: "underline" }}>privacy policy</a>.
+          </p>
+        </div>
         <div className={s.card} style={{ marginTop: 12 }}>
           <h3>{i.apkTitle}</h3>
           <p>{i.apkBody}</p>

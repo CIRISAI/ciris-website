@@ -301,6 +301,10 @@ export default function RdShell({
             <span>
               {getCopyrightNotice()} · {rd.footer.license}
             </span>
+            {/* SignPath asks for this link, in these words, on the home page and the download page. */}
+            <a href="https://github.com/CIRISAI/CIRISAgent#code-signing-policy" lang="en">
+              Code signing policy
+            </a>
             <a href="https://github.com/CIRISAI">github.com/CIRISAI</a>
           </div>
         </footer>
