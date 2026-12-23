@@ -12,7 +12,6 @@ import { contentStyles as s } from "@/app/components/v2/ContentShell";
 import h from "@/app/components/holon.module.css";
 
 const IO = "https://cirisai.github.io/CIRISHolon";
-const ANNOUNCEMENT = `${IO}/frame/`;
 const LADDER = `${IO}/ladder/`;
 const REPO = "https://github.com/CIRISAI/CIRISHolon";
 const ASKULLY = "https://askully.org/posts/ASK-2612.00021/";
@@ -449,12 +448,6 @@ export default function HolonV2({ t, locale }: { t: Dictionary; locale: string }
 
       <section className={s.cta}>
         <p className={h.caption}>{p.creditLine}</p>
-        <p className={h.caption}>
-          {p.earlierNote}{" "}
-          <a href={ANNOUNCEMENT} {...ext}>
-            {p.earlierLink}
-          </a>
-        </p>
       </section>
     </PageShell>
   );
