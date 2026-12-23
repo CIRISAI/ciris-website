@@ -139,11 +139,17 @@ export default function PrivacyPage() {
                 <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
                   Setup starts on &quot;Visible to the network&quot;. If you keep it, other nodes can see your public key and
                   that this device is yours, so people who have your key can reach you. Your name is not public: only
-                  people who already have your key can see it. Choose
-                  &quot;Only people I add&quot; in setup if you don&apos;t want that.
+                  people who have your key, or who are in a chat or group with you, can see it. Choose
+                  &quot;Only people I add&quot; in setup if you don&apos;t want to be visible.
                 </p>
                 <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
-                  Messages, calls and files you share go to the people you share them with. If you turn on H.264 video for
+                  CIRIS can ask your router to open a port, so calls and files connect directly. It asks you first. If you
+                  say yes, strangers on the internet can find the port and learn this device&apos;s public ID, and possibly
+                  yours, but can&apos;t read your messages or files. You can turn it off again.
+                </p>
+                <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
+                  Messages, calls and files you share go to the people you share them with. People you connect with can
+                  see your internet address. If you turn on H.264 video for
                   calls, the app downloads Cisco&apos;s video library from Cisco. Reasoning records are shared with CIRIS only if
                   you turn that on, and you can turn it off again under Data &amp; Privacy.
                 </p>
