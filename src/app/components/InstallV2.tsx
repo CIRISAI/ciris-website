@@ -139,10 +139,10 @@ export default function InstallV2({ t, locale }: { t: Dictionary; locale: string
             {i.desktopWin} · {R.windows.size}
           </a>
           <a href={R.macArm.url} className={`${s.btn} ${s.btnS}`}>
-            {i.desktopMacArm} · {R.macArm.size}
+            {i.desktopMacArm} · {R.macArm.version} · {R.macArm.size}
           </a>
           <a href={R.macIntel.url} className={`${s.btn} ${s.btnS}`}>
-            {i.desktopMacIntel} · {R.macIntel.size}
+            {i.desktopMacIntel} · {R.macIntel.version} · {R.macIntel.size}
           </a>
           <a href={R.linuxX64.url} className={`${s.btn} ${s.btnS}`}>
             {i.desktopLinuxX64} · {R.linuxX64.size}
