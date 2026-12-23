@@ -35,36 +35,37 @@ import { DEFAULT_LOCALE } from "./config";
 
 export type Dictionary = typeof en;
 
-const DICTIONARIES: Record<string, Dictionary> = {
+// Typed unknown: a locale may lack keys en.json has until the translation lane fills them.
+const DICTIONARIES: Record<string, unknown> = {
   en,
-  es: es as Dictionary,
-  am: am as Dictionary,
-  ha: ha as Dictionary,
-  yo: yo as Dictionary,
-  sw: sw as Dictionary,
-  ta: ta as Dictionary,
-  te: te as Dictionary,
-  mr: mr as Dictionary,
-  pa: pa as Dictionary,
-  my: my as Dictionary,
-  bn: bn as Dictionary,
-  hi: hi as Dictionary,
-  vi: vi as Dictionary,
-  id: id as Dictionary,
-  th: th as Dictionary,
-  tr: tr as Dictionary,
-  uk: uk as Dictionary,
-  ru: ru as Dictionary,
-  ko: ko as Dictionary,
-  ja: ja as Dictionary,
-  zh: zh as Dictionary,
-  de: de as Dictionary,
-  fr: fr as Dictionary,
-  it: it as Dictionary,
-  pt: pt as Dictionary,
-  ar: ar as Dictionary,
-  fa: fa as Dictionary,
-  ur: ur as Dictionary,
+  es,
+  am,
+  ha,
+  yo,
+  sw,
+  ta,
+  te,
+  mr,
+  pa,
+  my,
+  bn,
+  hi,
+  vi,
+  id,
+  th,
+  tr,
+  uk,
+  ru,
+  ko,
+  ja,
+  zh,
+  de,
+  fr,
+  it,
+  pt,
+  ar,
+  fa,
+  ur,
 };
 
 /**
@@ -88,10 +89,10 @@ const MERGED = new Map<string, Dictionary>();
 
 export function getDictionary(locale: string): Dictionary {
   const local = DICTIONARIES[locale];
-  if (!local || locale === DEFAULT_LOCALE) return DICTIONARIES[DEFAULT_LOCALE];
+  if (!local || locale === DEFAULT_LOCALE) return en;
   let d = MERGED.get(locale);
   if (!d) {
-    d = withEnglish(DICTIONARIES[DEFAULT_LOCALE], local);
+    d = withEnglish<Dictionary>(en, local);
     MERGED.set(locale, d);
   }
   return d;
