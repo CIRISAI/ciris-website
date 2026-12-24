@@ -270,7 +270,7 @@ export default function Example({ locale: localeProp }: { locale?: string } = {}
             </div>
           </div>
         </div>
-        <div className="mt-16 flex justify-center gap-8 border-t border-gray-900/10 pt-8 sm:mt-20 lg:mt-24">
+        <div className="mt-16 flex flex-wrap justify-center gap-8 border-t border-gray-900/10 pt-8 sm:mt-20 lg:mt-24">
           <p className="text-sm/6">{getCopyrightNoticeShort()}</p>
           <a href={localizeHref("/privacy", locale)} className="text-sm/6 hover:text-gray-800 underline">
             {f.privacyPolicy}
