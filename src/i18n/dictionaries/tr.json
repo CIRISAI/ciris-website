@@ -91,17 +91,12 @@
     "header": {
       "headline": "Nasıl Çalışır",
       "subheadline": "H3ERE Motoru",
-      "description": "Hyper3 Etik Özyinelemeli Motor aracılığıyla çalışma zamanı vicdanı. Her karar, hesap verebilirlik odaklı 11 adımdan geçer.",
       "buttonText": "Kaynağa Bak",
       "linkText": "Tezi Oku"
     },
     "whatIsCiris": {
       "heading": "CIRIS Nedir?",
       "body": "CIRIS, herhangi bir LLM'i (OpenAI, Anthropic, yerel modeller) çalışma zamanı vicdanıyla saran <strong>açık kaynaklı bir yapay zeka ajan çerçevesidir</strong>. Ajanın değerlendirdiği her eylem, yürütülmeden önce birden fazla doğrulama katmanından geçer.",
-      "stat1Value": "12",
-      "stat1Label": "Karar başına hat adımı",
-      "stat2Value": "+1",
-      "stat2Label": "Sezgi kontrolü (IDMA)",
       "stat3Value": "100%",
       "stat3Label": "Denetlenebilir kararlar",
       "useCasesBody": "<strong>Kullanım alanları:</strong> Topluluk moderasyonu, kişisel asistanlar, uyumluluk otomasyonu, araştırma değerlendirmesi, müşteri hizmetleri. Yapay zekanın kendi muhakemesini açıklayabilmesi ve sınır durumlarda insanlara başvurabilmesi gereken her yer.",
@@ -118,96 +113,6 @@
       "rule2Body": "Her bileşen tutarlı kurallara uyar. Doğrulama mantığında özel durum veya istisna yoktur.",
       "rule3Title": "İstisna Yok",
       "rule3Body": "Acil geçersiz kılma veya ayrıcalıklı kod yolu yoktur. Tüm işlemler belirlenmiş kurallara göre yürütülür."
-    },
-    "pipeline": {
-      "heading": "H3ERE Hattı",
-      "lead": "Her görev 8 aşamadan (özyinelemeli doğrulama dahil 12 adımdan) geçer. Hat, <code class=\"bg-gray-200 dark:bg-gray-700 px-1 rounded\">ThoughtProcessor</code>'ı oluşturan mixin sınıfları olarak uygulanmaktadır. <span class=\"text-green-600 font-medium\">4. Adım (IDMA)</span> sezgi kontrolüdür.",
-      "imgAlt": "H3ERE Hattı Görselleştirmesi: görev girişinden DMA analizine, vicdan doğrulamasına ve eylem yürütmeye uzanan akışı gösterir",
-      "conditionalLabel": "(koşullu)",
-      "steps": [
-        {
-          "name": "START_ROUND",
-          "desc": "İşlem turunu başlat"
-        },
-        {
-          "name": "GATHER_CONTEXT",
-          "desc": "Analiz için kapsamlı bağlam oluştur"
-        },
-        {
-          "name": "PERFORM_DMAS",
-          "desc": "3 paralel Karar Alma Algoritması çalıştır"
-        },
-        {
-          "name": "PERFORM_IDMA",
-          "desc": "Sezgi kontrolü: kaynaklar gerçekten bağımsız mı?"
-        },
-        {
-          "name": "PERFORM_ASPDMA",
-          "desc": "DMA sonuçlarından LLM destekli eylem seçimi"
-        },
-        {
-          "name": "CONSCIENCE_EXECUTION",
-          "desc": "4 fakülte aracılığıyla etik doğrulama"
-        },
-        {
-          "name": "RECURSIVE_ASPDMA",
-          "desc": "(Vicdan başarısız olursa) Eylem seçimini yeniden çalıştır"
-        },
-        {
-          "name": "RECURSIVE_CONSCIENCE",
-          "desc": "(Gerekirse) Rafine eylemi yeniden doğrula"
-        },
-        {
-          "name": "FINALIZE_ACTION",
-          "desc": "Olası geçersiz kılmalarla birlikte nihai eylemi belirle"
-        },
-        {
-          "name": "PERFORM_ACTION",
-          "desc": "Uygun işleyiciye gönder"
-        },
-        {
-          "name": "ACTION_COMPLETE",
-          "desc": "Yürütmeyi tamamlandı olarak işaretle"
-        },
-        {
-          "name": "ROUND_COMPLETE",
-          "desc": "Temizle ve sonraki döngüye hazırlan"
-        }
-      ]
-    },
-    "dmas": {
-      "heading": "Karar Alma Algoritmaları (DMA'lar)",
-      "lead": "Beş DMA çok perspektifli analiz sağlar. Üçü paralel çalışır (etik, sağduyu, alan). Ardından <strong class=\"text-green-600\">IDMA sezgiyi kontrol eder</strong>. Son olarak Eylem Seçimi yanıtı belirler.",
-      "principleTitle": "İlke DMA'sı",
-      "principleBody": "Etik sonuçları altı temel ilkeye göre değerlendirir. Zararlı istekleri, manipülasyonu ve önyargıyı kontrol eder. Erken DEFER veya REJECT tetikleyebilir.",
-      "commonSenseTitle": "Sağduyu DMA'sı",
-      "commonSenseBody": "Düşüncenin makullüğünü fiziksel dünya anlayışı, tipik etkileşimler ve kaynak kısıtlamalarına göre değerlendirir. Bir <code class=\"bg-gray-100 dark:bg-gray-700 px-1 rounded text-xs\">plausibility_score</code> döndürür.",
-      "domainTitle": "Alan Özel DMA'sı",
-      "domainBody": "Alana özgü kurallar, hedefler ve bilgiyle uyumu değerlendirir. Ajan şablonuna göre yapılandırılır. <code class=\"bg-gray-100 dark:bg-gray-700 px-1 rounded text-xs\">domain_alignment</code> döndürür.",
-      "idmaTitle": "Sezgi DMA'sı (IDMA)",
-      "idmaLink": "Çalışma zamanında etkin boyutsallık →",
-      "idmaBody": "DMA sonuçlarının gerçekten bağımsız mı yoksa gizlice ilişkili mi olduğunu denetler. Yankı odası örüntülerini izler. Korelasyon çok yüksekse kararı dikkatli inceleme için işaretler. Bu, Tip 3 Yapay Zekayı ayırt eden &quot;sezgi&quot;dir.",
-      "actionSelectionTitle": "Eylem Seçimi DMA'sı",
-      "actionSelectionBody": "10 mevcut eylem arasından LLM destekli seçim yapar. Toplu DMA sonuçlarını (IDMA güven değerlendirmesi dahil) girdi olarak alır. Vicdan başarısız olursa özyinelemeli yeniden denemeyi destekler."
-    },
-    "conscience": {
-      "heading": "Altı Vicdan Kontrolü",
-      "lead": "İki atlama kontrolü her eylemde çalışır. Dört etik fakülte muaf olmayan eylemlerde çalışır. Herhangi bir kontrol başarısız olursa eylem geçersiz kılınır.",
-      "bypassHeading": "Atlama Kontrolleri (TÜM eylemlerde çalışır)",
-      "bypass1Title": "Güncellenmiş Durum",
-      "bypass1Body": "Yeni bilgi geldi mi? Devam etmeden önce güncellenen bağlamı dahil etmek için PONDER tetiklenir.",
-      "bypass2Title": "Düşünce Derinliği",
-      "bypass2Body": "Muhakeme maksimum derinliği aştı mı? Sonsuz döngüleri önlemek ve insanlara iletmek için DEFER tetiklenir.",
-      "facultiesHeading": "Etik Fakülteler (muaf olmayan eylemlerde çalışır)",
-      "faculty1Title": "Entropi",
-      "faculty1Body": "Eylem uygun bilgi belirsizliğini koruyor mu? Aşırı kendinden emin iddiaları engeller.",
-      "faculty2Title": "Tutarlılık",
-      "faculty2Body": "Eylem önceki taahhütler ve gerekçelerle iç tutarlılığı koruyor mu?",
-      "faculty3Title": "Optimizasyon Vetosu",
-      "faculty3Body": "Eylem insan değerlerini koruyor mu? Verimliliği insan değerlerinin önüne geçirebilecek eylemleri veto eder.",
-      "faculty4Title": "Bilgiye Saygı",
-      "faculty4Body": "Eylem uygun belirsizliği yansıtıyor mu? Aşırı güveni yansıma için işaretler.",
-      "exemptNote": "<strong>Etik fakültelerden muaf:</strong> RECALL, TASK_COMPLETE, OBSERVE, DEFER, REJECT (edilgen veya açıkça güvenli)"
     },
     "actions": {
       "heading": "10 İşleyici Eylemi",
@@ -399,10 +304,7 @@
       "auditTitle": "Tahrifata Karşı Denetim",
       "auditBody": "Ed25519 imzalarıyla karma zinciri doğrulaması. Her giriş önceki karmayı içerir. Zincir bütünlüğü <code class=\"bg-gray-100 dark:bg-gray-700 px-1 rounded text-xs\">verify_chain_integrity</code> ile doğrulanabilir.",
       "airTitle": "AIR Sistemi",
-      "airBody": "Yapay Etkileşim Hatırlatıcısı, 30 dakika kesintisiz kullanımdan VEYA 30 dakika içinde 20 mesajdan sonra tetiklenir. Yalnızca API. Kullanıcılara yapay zeka niteliğini hatırlatır.",
-      "traceHeading": "Örnek İmzalı İz",
-      "traceLink": "Tam izi keşfet →",
-      "traceBody": "Her karar, 6 bileşenin tamamını içeren değiştirilemez, Ed25519 imzalı bir iz üretir. Datum&apos;un uyanış ritüelinden gerçek verileri görmek için aşağıdaki herhangi bir bileşene tıklayın:"
+      "airBody": "Yapay Etkileşim Hatırlatıcısı, 30 dakika kesintisiz kullanımdan VEYA 30 dakika içinde 20 mesajdan sonra tetiklenir. Yalnızca API. Kullanıcılara yapay zeka niteliğini hatırlatır."
     },
     "benchmarking": {
       "heading": "HE-300 Tutarlılık Kıyaslaması",

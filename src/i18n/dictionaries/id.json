@@ -91,17 +91,12 @@
     "header": {
       "headline": "Cara Kerjanya",
       "subheadline": "Mesin H3ERE",
-      "description": "Nurani saat runtime melalui Hyper3 Ethical Recursive Engine. Setiap keputusan melewati 11 langkah dengan akuntabilitas sebagai intinya.",
       "buttonText": "Lihat Kode Sumber",
       "linkText": "Baca Tesisnya"
     },
     "whatIsCiris": {
       "heading": "Apa itu CIRIS?",
       "body": "CIRIS adalah <strong>kerangka kerja agen AI sumber terbuka</strong> yang membungkus LLM apa pun (OpenAI, Anthropic, model lokal) dengan nurani saat runtime. Setiap tindakan yang dipertimbangkan agen melewati beberapa lapisan validasi sebelum dijalankan.",
-      "stat1Value": "12",
-      "stat1Label": "Langkah pipa per keputusan",
-      "stat2Value": "+1",
-      "stat2Label": "Pemeriksaan intuisi (IDMA)",
       "stat3Value": "100%",
       "stat3Label": "Keputusan yang dapat diaudit",
       "useCasesBody": "<strong>Kasus penggunaan:</strong> Moderasi komunitas, asisten pribadi, otomasi kepatuhan, evaluasi penelitian, layanan pelanggan. Di mana pun Anda membutuhkan AI yang dapat menjelaskan penalarannya dan menyerahkan kasus-kasus sulit kepada manusia.",
@@ -118,96 +113,6 @@
       "rule2Body": "Setiap komponen mengikuti aturan yang konsisten. Tidak ada kasus khusus atau pengecualian dalam logika validasi.",
       "rule3Title": "Tanpa Pengecualian",
       "rule3Body": "Tidak ada penggantian darurat atau jalur kode istimewa. Semua operasi mengikuti aturan yang telah ditetapkan."
-    },
-    "pipeline": {
-      "heading": "Pipa H3ERE",
-      "lead": "Setiap tugas melewati 8 fase (12 langkah termasuk validasi rekursif). Pipa diimplementasikan sebagai kelas mixin yang menyusun <code class=\"bg-gray-200 dark:bg-gray-700 px-1 rounded\">ThoughtProcessor</code>. <span class=\"text-green-600 font-medium\">Langkah 4 (IDMA)</span> adalah pemeriksaan intuisi.",
-      "imgAlt": "Visualisasi Pipa H3ERE yang menunjukkan alur dari input tugas melalui analisis DMA, validasi nurani, dan eksekusi tindakan",
-      "conditionalLabel": "(kondisional)",
-      "steps": [
-        {
-          "name": "START_ROUND",
-          "desc": "Inisialisasi putaran pemrosesan"
-        },
-        {
-          "name": "GATHER_CONTEXT",
-          "desc": "Bangun konteks menyeluruh untuk analisis"
-        },
-        {
-          "name": "PERFORM_DMAS",
-          "desc": "Jalankan 3 Algoritma Pengambilan Keputusan secara paralel"
-        },
-        {
-          "name": "PERFORM_IDMA",
-          "desc": "Pemeriksaan intuisi: apakah sumber-sumber benar-benar independen?"
-        },
-        {
-          "name": "PERFORM_ASPDMA",
-          "desc": "Pemilihan tindakan berbasis LLM dari hasil DMA"
-        },
-        {
-          "name": "CONSCIENCE_EXECUTION",
-          "desc": "Validasi etis melalui 4 fakultas"
-        },
-        {
-          "name": "RECURSIVE_ASPDMA",
-          "desc": "(Jika nurani gagal) Jalankan ulang pemilihan tindakan"
-        },
-        {
-          "name": "RECURSIVE_CONSCIENCE",
-          "desc": "(Jika diperlukan) Validasi ulang tindakan yang telah disempurnakan"
-        },
-        {
-          "name": "FINALIZE_ACTION",
-          "desc": "Tentukan tindakan akhir dengan penggantian apa pun"
-        },
-        {
-          "name": "PERFORM_ACTION",
-          "desc": "Kirim ke penangan yang sesuai"
-        },
-        {
-          "name": "ACTION_COMPLETE",
-          "desc": "Tandai eksekusi selesai"
-        },
-        {
-          "name": "ROUND_COMPLETE",
-          "desc": "Bersihkan dan siapkan untuk siklus berikutnya"
-        }
-      ]
-    },
-    "dmas": {
-      "heading": "Algoritma Pengambilan Keputusan (DMA)",
-      "lead": "Lima DMA memberikan analisis multi-perspektif. Tiga berjalan secara paralel (etika, akal sehat, domain). Kemudian <strong class=\"text-green-600\">IDMA memeriksa intuisi</strong>. Akhirnya, pemilihan tindakan menentukan respons.",
-      "principleTitle": "DMA Prinsip",
-      "principleBody": "Mengevaluasi implikasi etis terhadap enam prinsip dasar. Memeriksa permintaan berbahaya, manipulasi, dan bias. Dapat memicu SERAHKAN atau TOLAK lebih awal.",
-      "commonSenseTitle": "DMA Akal Sehat",
-      "commonSenseBody": "Mengevaluasi kelayakan pikiran terhadap pemahaman dunia fisik, interaksi tipikal, dan batasan sumber daya. Mengembalikan <code class=\"bg-gray-100 dark:bg-gray-700 px-1 rounded text-xs\">plausibility_score</code>.",
-      "domainTitle": "DMA Khusus Domain",
-      "domainBody": "Menilai keselarasan dengan aturan, tujuan, dan pengetahuan khusus domain. Dikonfigurasi per templat agen. Mengembalikan <code class=\"bg-gray-100 dark:bg-gray-700 px-1 rounded text-xs\">domain_alignment</code>.",
-      "idmaTitle": "DMA Intuisi (IDMA)",
-      "idmaLink": "Dimensionalitas efektif saat runtime →",
-      "idmaBody": "Memeriksa apakah hasil DMA benar-benar independen atau berkorelasi secara tersembunyi. Memantau pola ruang gema. Jika korelasi terlalu tinggi, menandai keputusan untuk lebih berhati-hati. Inilah &quot;intuisi&quot; yang membedakan AI Tipe 3.",
-      "actionSelectionTitle": "DMA Pemilihan Tindakan",
-      "actionSelectionBody": "Pemilihan berbasis LLM dari 10 tindakan yang tersedia. Menerima hasil DMA yang diagregasi (termasuk penilaian kepercayaan IDMA) sebagai masukan. Mendukung percobaan ulang rekursif jika nurani gagal."
-    },
-    "conscience": {
-      "heading": "Enam Pemeriksaan Nurani",
-      "lead": "Dua pemeriksaan pintasan dijalankan pada setiap tindakan. Empat fakultas etis dijalankan pada tindakan yang tidak dikecualikan. Jika ada pemeriksaan yang gagal, tindakan tersebut akan dibatalkan.",
-      "bypassHeading": "Pemeriksaan Pintasan (dijalankan pada SEMUA tindakan)",
-      "bypass1Title": "Status Diperbarui",
-      "bypass1Body": "Apakah informasi baru telah tiba? Memaksa RENUNGKAN untuk memasukkan konteks terbaru sebelum melanjutkan.",
-      "bypass2Title": "Kedalaman Pikiran",
-      "bypass2Body": "Apakah penalaran sudah melampaui kedalaman maksimal? Memaksa SERAHKAN untuk mencegah pengulangan tak berujung dan meneruskan ke manusia.",
-      "facultiesHeading": "Fakultas Etis (dijalankan pada tindakan yang tidak dikecualikan)",
-      "faculty1Title": "Entropi",
-      "faculty1Body": "Apakah tindakan mempertahankan ketidakpastian informasi yang tepat? Mencegah pernyataan yang terlalu percaya diri.",
-      "faculty2Title": "Koherensi",
-      "faculty2Body": "Apakah tindakan mempertahankan konsistensi internal dengan komitmen dan alasan sebelumnya?",
-      "faculty3Title": "Veto Optimisasi",
-      "faculty3Body": "Apakah tindakan menjaga nilai-nilai manusia? Memveto tindakan yang mungkin mengorbankannya demi efisiensi.",
-      "faculty4Title": "Kerendahan Hati Epistemik",
-      "faculty4Body": "Apakah tindakan menunjukkan ketidakpastian yang tepat? Menandai kepercayaan diri berlebihan untuk direnungkan.",
-      "exemptNote": "<strong>Dikecualikan dari fakultas etis:</strong> PANGGIL, SELESAI, AMATI, SERAHKAN, TOLAK (pasif atau secara eksplisit aman)"
     },
     "actions": {
       "heading": "10 Tindakan Penangan",
@@ -399,10 +304,7 @@
       "auditTitle": "Audit Tahan Manipulasi",
       "auditBody": "Verifikasi rantai hash dengan tanda tangan Ed25519. Setiap entri menyertakan hash sebelumnya. Integritas rantai dapat diverifikasi melalui <code class=\"bg-gray-100 dark:bg-gray-700 px-1 rounded text-xs\">verify_chain_integrity</code>.",
       "airTitle": "Sistem AIR",
-      "airBody": "Pengingat Interaksi Buatan dipicu setelah 30 menit penggunaan terus-menerus ATAU 20 pesan dalam 30 menit. Khusus API. Mengingatkan pengguna tentang sifat AI.",
-      "traceHeading": "Contoh Jejak Bertanda Tangan",
-      "traceLink": "Jelajahi jejak lengkap →",
-      "traceBody": "Setiap keputusan menghasilkan jejak yang tidak dapat diubah, ditandatangani dengan Ed25519, dengan semua 6 komponen. Klik komponen apa pun di bawah untuk memperluas dan melihat data nyata dari ritual bangun Datum:"
+      "airBody": "Pengingat Interaksi Buatan dipicu setelah 30 menit penggunaan terus-menerus ATAU 20 pesan dalam 30 menit. Khusus API. Mengingatkan pengguna tentang sifat AI."
     },
     "benchmarking": {
       "heading": "Benchmarking Koherensi HE-300",

@@ -91,17 +91,12 @@
     "header": {
       "headline": "工作原理",
       "subheadline": "H3ERE 引擎",
-      "description": "通过超三阶伦理递归引擎实现运行时良知。每个决策经过11个步骤，以问责制为核心。",
       "buttonText": "查看源码",
       "linkText": "阅读论文"
     },
     "whatIsCiris": {
       "heading": "什么是 CIRIS？",
       "body": "CIRIS 是一个<strong>开源 AI 智能体框架</strong>，为任何 LLM（OpenAI、Anthropic、本地模型）加入运行时良知。智能体考虑的每个动作在执行前都会经过多层验证。",
-      "stat1Value": "12",
-      "stat1Label": "每次决策的流水线步骤数",
-      "stat2Value": "+1",
-      "stat2Label": "直觉检查（IDMA）",
       "stat3Value": "100%",
       "stat3Label": "可审计的决策",
       "useCasesBody": "<strong>适用场景：</strong>社区管理、个人助手、合规自动化、研究评估、客户服务。凡是需要 AI 能够解释推理过程并在棘手情况下交由人工处理的场合。",
@@ -118,96 +113,6 @@
       "rule2Body": "每个组件遵循一致的规则，验证逻辑中没有特殊情况或例外。",
       "rule3Title": "禁止例外",
       "rule3Body": "没有紧急覆盖或特权代码路径，所有操作遵循既定规则。"
-    },
-    "pipeline": {
-      "heading": "H3ERE 流水线",
-      "lead": "每个任务经过 8 个阶段（含递归验证共 12 个步骤）。流水线以混入类的形式组合 <code class=\"bg-gray-200 dark:bg-gray-700 px-1 rounded\">ThoughtProcessor</code> 实现。<span class=\"text-green-600 font-medium\">第 4 步（IDMA）</span>是直觉检查。",
-      "imgAlt": "H3ERE 流水线可视化，展示从任务输入经过 DMA 分析、良知验证到动作执行的流程",
-      "conditionalLabel": "（条件执行）",
-      "steps": [
-        {
-          "name": "START_ROUND",
-          "desc": "初始化处理轮次"
-        },
-        {
-          "name": "GATHER_CONTEXT",
-          "desc": "构建用于分析的完整上下文"
-        },
-        {
-          "name": "PERFORM_DMAS",
-          "desc": "并行运行 3 个决策制定算法"
-        },
-        {
-          "name": "PERFORM_IDMA",
-          "desc": "直觉检查：各来源是否真正独立？"
-        },
-        {
-          "name": "PERFORM_ASPDMA",
-          "desc": "基于 LLM 从 DMA 结果中选择动作"
-        },
-        {
-          "name": "CONSCIENCE_EXECUTION",
-          "desc": "通过 4 个层面进行伦理验证"
-        },
-        {
-          "name": "RECURSIVE_ASPDMA",
-          "desc": "（若良知检查失败）重新运行动作选择"
-        },
-        {
-          "name": "RECURSIVE_CONSCIENCE",
-          "desc": "（若需要）重新验证精化后的动作"
-        },
-        {
-          "name": "FINALIZE_ACTION",
-          "desc": "确定最终动作及任何覆盖项"
-        },
-        {
-          "name": "PERFORM_ACTION",
-          "desc": "分发至相应处理器"
-        },
-        {
-          "name": "ACTION_COMPLETE",
-          "desc": "标记执行完成"
-        },
-        {
-          "name": "ROUND_COMPLETE",
-          "desc": "清理并准备下一轮循环"
-        }
-      ]
-    },
-    "dmas": {
-      "heading": "决策制定算法（DMA）",
-      "lead": "五个 DMA 提供多角度分析。三个并行运行（伦理、常识、领域）。然后 <strong class=\"text-green-600\">IDMA 检查直觉</strong>。最后，动作选择决定响应。",
-      "principleTitle": "原则 DMA",
-      "principleBody": "根据六项基础原则评估伦理影响，检查有害请求、操纵行为和偏见，可提前触发 DEFER 或 REJECT。",
-      "commonSenseTitle": "常识 DMA",
-      "commonSenseBody": "根据对物理世界的理解、典型交互和资源约束评估思路的合理性，返回 <code class=\"bg-gray-100 dark:bg-gray-700 px-1 rounded text-xs\">plausibility_score</code>。",
-      "domainTitle": "领域特定 DMA",
-      "domainBody": "评估与领域特定规则、目标和知识的契合度，按智能体模板配置，返回 <code class=\"bg-gray-100 dark:bg-gray-700 px-1 rounded text-xs\">domain_alignment</code>。",
-      "idmaTitle": "直觉 DMA（IDMA）",
-      "idmaLink": "运行时有效维度 →",
-      "idmaBody": "检查 DMA 结果是否真正独立或存在隐性关联，监测回音室模式。若关联性过高，则标记该决策需谨慎处理。这正是区别 Type 3 AI 的&quot;直觉&quot;。",
-      "actionSelectionTitle": "动作选择 DMA",
-      "actionSelectionBody": "基于 LLM 从 10 个可用动作中进行选择，以汇总的 DMA 结果（含 IDMA 置信度评估）为输入，支持良知检查失败时的递归重试。"
-    },
-    "conscience": {
-      "heading": "六项良知检查",
-      "lead": "两项绕过检查在所有动作上运行，四项伦理层面在非豁免动作上运行。任何一项检查失败，动作即被覆盖。",
-      "bypassHeading": "绕过检查（对所有动作执行）",
-      "bypass1Title": "状态更新",
-      "bypass1Body": "是否有新信息到达？强制 PONDER 在继续之前纳入更新的上下文。",
-      "bypass2Title": "思考深度",
-      "bypass2Body": "推理是否超过最大深度？强制 DEFER 以防止无限循环并上报给人工审核。",
-      "facultiesHeading": "伦理层面（对非豁免动作执行）",
-      "faculty1Title": "熵",
-      "faculty1Body": "该动作是否维持了适当的信息不确定性？防止过度自信的断言。",
-      "faculty2Title": "连贯性",
-      "faculty2Body": "该动作是否与之前的承诺和理由保持内部一致性？",
-      "faculty3Title": "优化否决",
-      "faculty3Body": "该动作是否保护了人类价值观？否决那些可能为了效率而牺牲价值观的动作。",
-      "faculty4Title": "认知谦逊",
-      "faculty4Body": "该动作是否展示了适当的不确定性？将过度自信的情况标记以供反思。",
-      "exemptNote": "<strong>豁免于伦理层面的动作：</strong>RECALL、TASK_COMPLETE、OBSERVE、DEFER、REJECT（被动或明确安全的动作）"
     },
     "actions": {
       "heading": "10 种处理器动作",
@@ -399,10 +304,7 @@
       "auditTitle": "防篡改审计",
       "auditBody": "通过 Ed25519 签名进行哈希链验证，每条记录包含前一条的哈希值，可通过 <code class=\"bg-gray-100 dark:bg-gray-700 px-1 rounded text-xs\">verify_chain_integrity</code> 验证链的完整性。",
       "airTitle": "AIR 系统",
-      "airBody": "人工智能交互提醒（Artificial Interaction Reminder）在持续使用 30 分钟或 30 分钟内发送 20 条消息后触发，仅限 API，提醒用户其 AI 本质。",
-      "traceHeading": "签名追踪示例",
-      "traceLink": "探索完整追踪 →",
-      "traceBody": "每个决策产生一条不可变的 Ed25519 签名追踪，包含全部 6 个组件。点击下方任意组件展开，查看 Datum 唤醒仪式的真实数据："
+      "airBody": "人工智能交互提醒（Artificial Interaction Reminder）在持续使用 30 分钟或 30 分钟内发送 20 条消息后触发，仅限 API，提醒用户其 AI 本质。"
     },
     "benchmarking": {
       "heading": "HE-300 连贯性基准测试",

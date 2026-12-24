@@ -91,17 +91,12 @@
     "header": {
       "headline": "仕組み",
       "subheadline": "H3EREエンジン",
-      "description": "Hyper3倫理再帰エンジンによる実行時の良心。すべての意思決定は、説明責任を中心に据えた11ステップを経ます。",
       "buttonText": "ソースを見る",
       "linkText": "論文を読む"
     },
     "whatIsCiris": {
       "heading": "CIRISとは？",
       "body": "CIRISは<strong>オープンソースのAIエージェントフレームワーク</strong>で、あらゆるLLM（OpenAI、Anthropic、ローカルモデル）に実行時の良心を加えます。エージェントが検討するすべてのアクションは、実行前に複数の検証レイヤーを通過します。",
-      "stat1Value": "12",
-      "stat1Label": "意思決定ごとのパイプラインステップ数",
-      "stat2Value": "+1",
-      "stat2Label": "直感チェック（IDMA）",
       "stat3Value": "100%",
       "stat3Label": "監査可能な意思決定",
       "useCasesBody": "<strong>用途：</strong>コミュニティモデレーション、個人アシスタント、コンプライアンス自動化、研究評価、カスタマーサービス。AIが推論を説明でき、難しいケースで人間に委ねられる場所ならどこでも活用できます。",
@@ -118,96 +113,6 @@
       "rule2Body": "すべてのコンポーネントは一貫したルールに従います。検証ロジックに例外や特別扱いはありません。",
       "rule3Title": "例外的な抜け穴の禁止",
       "rule3Body": "緊急オーバーライドや特権コードパスはありません。すべての操作は定められたルールに従います。"
-    },
-    "pipeline": {
-      "heading": "H3EREパイプライン",
-      "lead": "すべてのタスクは8フェーズ（再帰的検証を含む12ステップ）を経ます。パイプラインは<code class=\"bg-gray-200 dark:bg-gray-700 px-1 rounded\">ThoughtProcessor</code>を構成するミックスインクラスとして実装されています。<span class=\"text-green-600 font-medium\">ステップ4（IDMA）</span>が直感チェックです。",
-      "imgAlt": "H3EREパイプラインの可視化：タスク入力からDMA分析、良心検証、アクション実行までのフロー",
-      "conditionalLabel": "（条件付き）",
-      "steps": [
-        {
-          "name": "START_ROUND",
-          "desc": "処理ラウンドを初期化する"
-        },
-        {
-          "name": "GATHER_CONTEXT",
-          "desc": "分析のための包括的なコンテキストを構築する"
-        },
-        {
-          "name": "PERFORM_DMAS",
-          "desc": "3つの並列意思決定アルゴリズムを実行する"
-        },
-        {
-          "name": "PERFORM_IDMA",
-          "desc": "直感チェック：情報源は本当に独立しているか？"
-        },
-        {
-          "name": "PERFORM_ASPDMA",
-          "desc": "DMAの結果からLLMによるアクション選択を行う"
-        },
-        {
-          "name": "CONSCIENCE_EXECUTION",
-          "desc": "4つの機能を通じた倫理的検証"
-        },
-        {
-          "name": "RECURSIVE_ASPDMA",
-          "desc": "（良心チェック失敗時）アクション選択を再実行する"
-        },
-        {
-          "name": "RECURSIVE_CONSCIENCE",
-          "desc": "（必要時）精緻化されたアクションを再検証する"
-        },
-        {
-          "name": "FINALIZE_ACTION",
-          "desc": "オーバーライドを考慮した最終アクションを決定する"
-        },
-        {
-          "name": "PERFORM_ACTION",
-          "desc": "適切なハンドラーに送出する"
-        },
-        {
-          "name": "ACTION_COMPLETE",
-          "desc": "実行完了をマークする"
-        },
-        {
-          "name": "ROUND_COMPLETE",
-          "desc": "クリーンアップして次のサイクルに備える"
-        }
-      ]
-    },
-    "dmas": {
-      "heading": "意思決定アルゴリズム（DMA）",
-      "lead": "5つのDMAが多角的な分析を提供します。3つが並列実行（倫理、常識、ドメイン）され、次に<strong class=\"text-green-600\">IDMAが直感を確認</strong>します。最後にアクション選択が応答を選びます。",
-      "principleTitle": "原則DMA",
-      "principleBody": "6つの基本原則に照らして倫理的な影響を評価します。有害なリクエスト、操作、偏見を確認します。早期のDEFERまたはREJECTをトリガーできます。",
-      "commonSenseTitle": "常識DMA",
-      "commonSenseBody": "物理世界の理解、典型的なやり取り、リソースの制約に照らして思考の妥当性を評価します。<code class=\"bg-gray-100 dark:bg-gray-700 px-1 rounded text-xs\">plausibility_score</code>を返します。",
-      "domainTitle": "ドメイン固有DMA",
-      "domainBody": "ドメイン固有のルール、目標、知識との整合性を評価します。エージェントテンプレートごとに設定されます。<code class=\"bg-gray-100 dark:bg-gray-700 px-1 rounded text-xs\">domain_alignment</code>を返します。",
-      "idmaTitle": "直感DMA（IDMA）",
-      "idmaLink": "実行時の有効次元数 →",
-      "idmaBody": "DMAの結果が本当に独立しているか、それとも密かに相関しているかを確認します。エコーチェンバーのパターンを監視します。相関が高すぎる場合、その意思決定に注意フラグを立てます。これが「タイプ3 AI」を特徴づける「直感」です。",
-      "actionSelectionTitle": "アクション選択DMA",
-      "actionSelectionBody": "10種類の利用可能なアクションからLLMが選択します。集約されたDMAの結果（IDMAの信頼度評価を含む）を入力として受け取ります。良心チェックが失敗した場合の再試行にも対応しています。"
-    },
-    "conscience": {
-      "heading": "6つの良心チェック",
-      "lead": "2つのバイパスチェックがすべてのアクションに実行されます。4つの倫理機能が免除対象外のアクションに実行されます。いずれかのチェックが失敗すると、アクションはオーバーライドされます。",
-      "bypassHeading": "バイパスチェック（すべてのアクションに適用）",
-      "bypass1Title": "状態の更新",
-      "bypass1Body": "新しい情報が届きましたか？更新されたコンテキストを取り込むため、処理を続行する前にPONDERを強制します。",
-      "bypass2Title": "思考の深さ",
-      "bypass2Body": "推論が最大深度を超えましたか？無限ループを防ぎ人間にエスカレーションするため、DEFERを強制します。",
-      "facultiesHeading": "倫理機能（免除対象外のアクションに適用）",
-      "faculty1Title": "エントロピー",
-      "faculty1Body": "アクションは適切な情報の不確実性を維持していますか？過信に基づく主張を防ぎます。",
-      "faculty2Title": "一貫性",
-      "faculty2Body": "アクションは過去のコミットメントや根拠との内部一貫性を維持していますか？",
-      "faculty3Title": "最適化拒否権",
-      "faculty3Body": "アクションは人間の価値観を守っていますか？効率のためにそれを損なう可能性のあるアクションを拒否します。",
-      "faculty4Title": "認識論的謙遜",
-      "faculty4Body": "アクションは適切な不確実性を示していますか？過信を検出して反省を促します。",
-      "exemptNote": "<strong>倫理機能の免除対象：</strong>RECALL、TASK_COMPLETE、OBSERVE、DEFER、REJECT（受動的またはもともと安全なもの）"
     },
     "actions": {
       "heading": "10種類のハンドラーアクション",
@@ -399,10 +304,7 @@
       "auditTitle": "改ざん検知監査",
       "auditBody": "Ed25519署名によるハッシュチェーン検証。各エントリには前のハッシュが含まれます。チェーンの整合性は<code class=\"bg-gray-100 dark:bg-gray-700 px-1 rounded text-xs\">verify_chain_integrity</code>で検証可能です。",
       "airTitle": "AIRシステム",
-      "airBody": "人工的なやり取りのリマインダー（AIR）は、30分の継続使用または30分以内の20メッセージの後に発動します。APIのみ。ユーザーにAIの性質を思い出させます。",
-      "traceHeading": "署名済みトレースの例",
-      "traceLink": "完全なトレースを見る →",
-      "traceBody": "すべての意思決定は、6つのコンポーネントすべてを含む不変のEd25519署名済みトレースを生成します。以下のコンポーネントをクリックして展開し、Datumの起動儀式からの実際のデータを確認してください："
+      "airBody": "人工的なやり取りのリマインダー（AIR）は、30分の継続使用または30分以内の20メッセージの後に発動します。APIのみ。ユーザーにAIの性質を思い出させます。"
     },
     "benchmarking": {
       "heading": "HE-300一貫性ベンチマーク",

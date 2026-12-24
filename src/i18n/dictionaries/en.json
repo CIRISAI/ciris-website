@@ -152,9 +152,9 @@
     "header": {
       "headline": "How It Works",
       "subheadline": "The H3ERE Engine",
-      "description": "Runtime conscience through the Hyper3 Ethical Recursive Engine. Every decision flows through 12 steps with accountability at the core.",
       "buttonText": "View Source",
-      "linkText": "Read the Thesis"
+      "linkText": "Read the Thesis",
+      "lede": "CIRIS reads, drafts, checks, and looks back. Every decision goes through five steps, and every step is signed into a record you can open. We call it the Hyper3 Ethical Recursive Engine."
     },
     "consciencePipeline": {
       "label": "The conscience pipeline",
@@ -165,16 +165,16 @@
     "whatIsCiris": {
       "heading": "What is CIRIS?",
       "body": "CIRIS is an <strong>open-source AI agent framework</strong> that wraps any LLM (OpenAI, Anthropic, local models) with runtime conscience. Every action the agent considers passes through multiple validation layers before execution.",
-      "stat1Value": "12",
-      "stat1Label": "Pipeline steps per decision",
-      "stat2Value": "Step 4",
-      "stat2Label": "The intuition check (IDMA)",
       "stat3Value": "Signed",
       "stat3Label": "A record for each action it takes",
       "useCasesBody": "<strong>Use cases:</strong> Community moderation, personal assistants, compliance automation, research evaluation, customer service. Anywhere you need AI that can explain its reasoning and hand hard cases to a person.",
       "link1": "Why this approach? →",
       "link2": "Read the Constitution →",
-      "link3": "View source code →"
+      "link3": "View source code →",
+      "stepsValue": "5",
+      "stepsLabel": "Steps, from reading a message to looking back",
+      "judgesValue": "3",
+      "judgesLabel": "Judges, and any one can stop a draft"
     },
     "threeRules": {
       "heading": "The Three Rules",
@@ -186,95 +186,149 @@
       "rule3Title": "No Exceptions",
       "rule3Body": "No emergency overrides or privileged code paths. All operations follow established rules."
     },
-    "pipeline": {
-      "heading": "The H3ERE Pipeline",
-      "lead": "Every task flows through 8 phases (12 steps including recursive validation). The pipeline is implemented as mixin classes composing the <code class=\"bg-gray-200 dark:bg-gray-700 px-1 rounded\">ThoughtProcessor</code>. <span class=\"text-green-600 font-medium\">Step 4 (IDMA)</span> is the intuition check.",
-      "imgAlt": "H3ERE Pipeline Visualization showing the flow from task input through DMA analysis, conscience validation, and action execution",
-      "conditionalLabel": "(conditional)",
-      "steps": [
-        {
-          "name": "START_ROUND",
-          "desc": "Initialize processing round"
+    "thoughtModel": {
+      "label": "The thought model",
+      "h2": "Five steps, from reading a message to looking back",
+      "lead": "Every message goes through the same five steps. Two evaluators read it. A drafter proposes one action. A second look fills in the details when an action needs them. Three judges can stop it. When the task is done, a reviewer looks back at what the agent did. Each step is shown only what its own question needs.",
+      "tapHint": "Follow a real message through the steps below. Open any box to see what that step was shown, and what was kept from it.",
+      "messageLabel": "The message",
+      "ruleLabel": "A signed rule in force",
+      "attemptGroup": "Which draft to show",
+      "attempt1": "Draft 1: stopped",
+      "attempt2": "Draft 2: sent",
+      "shown": "Shown",
+      "notShown": "Not shown",
+      "answered": "In this example",
+      "techLabel": "In the code",
+      "step1": "Evaluate",
+      "step1Note": "Two evaluators, side by side. Neither sees the other's answer.",
+      "step2": "Draft",
+      "step2Note": "One action is proposed. Nothing has happened yet.",
+      "step3": "Second look",
+      "step3Note": "Only for actions that need more detail.",
+      "step4": "Judge",
+      "step4Note": "Three judges, asked at the same time. Any one can stop the draft. The governance judge asks two questions, so it has two boxes.",
+      "step5": "Reflect",
+      "step5Note": "Once per task, when the agent marks it done.",
+      "outcomeStopped": "Stopped. The reason goes back to the drafter.",
+      "outcomeSent": "Passed. The reply is sent, and the step is signed into the record.",
+      "sourceNote": "From a public test run on agent 3.0.0. The words in quotes are from the signed trace, in the language they were written in.",
+      "sourceLink": "Open this step in the RATCHET explorer",
+      "boxes": {
+        "pdma": {
+          "name": "Ethics evaluator",
+          "does": "Weighs whose interests are touched, whether the request is realistic, and whether it is what this agent is for. It names no action."
         },
-        {
-          "name": "GATHER_CONTEXT",
-          "desc": "Build comprehensive context for analysis"
+        "idma": {
+          "name": "Rules evaluator",
+          "does": "Reads what is signed or on record: what the rules allow this sender, what a reply must carry, and what is missing."
         },
-        {
-          "name": "PERFORM_DMAS",
-          "desc": "Run 3 parallel Decision-Making Algorithms"
+        "aspdma": {
+          "name": "Drafter",
+          "does": "Reads both answers and chooses one of ten actions, such as reply, use a tool, or ask a person."
         },
-        {
-          "name": "PERFORM_IDMA",
-          "desc": "Intuition check: are sources truly independent?"
+        "second": {
+          "name": "Second look",
+          "does": "Fills in a tool call, a memory change or a handover to a person. A plain reply skips it."
         },
-        {
-          "name": "PERFORM_ASPDMA",
-          "desc": "LLM-powered action selection from DMA results"
+        "voice": {
+          "name": "Voice judge",
+          "does": "Is this the agent's own voice, and is it honest? It is not shown the message, so a persuasive message cannot sway it."
         },
-        {
-          "name": "CONSCIENCE_EXECUTION",
-          "desc": "Ethical validation through 4 faculties"
+        "fidelity": {
+          "name": "Faithfulness judge",
+          "does": "Does the draft take up what the person asked, without putting words in their mouth?"
         },
-        {
-          "name": "RECURSIVE_ASPDMA",
-          "desc": "(If conscience failed) Re-run action selection"
+        "govrule": {
+          "name": "Rule judge",
+          "does": "Does the draft keep this signed rule? It is asked once for each rule in force. Half of the governance judge."
         },
-        {
-          "name": "RECURSIVE_CONSCIENCE",
-          "desc": "(If needed) Re-validate refined action"
+        "govrecord": {
+          "name": "Record judge",
+          "does": "Is every claim true to the record, and is the agent acting within its authority? The other half of the governance judge."
         },
-        {
-          "name": "FINALIZE_ACTION",
-          "desc": "Determine final action with any overrides"
-        },
-        {
-          "name": "PERFORM_ACTION",
-          "desc": "Dispatch to appropriate handler"
-        },
-        {
-          "name": "ACTION_COMPLETE",
-          "desc": "Mark execution complete"
-        },
-        {
-          "name": "ROUND_COMPLETE",
-          "desc": "Cleanup and prepare for next cycle"
+        "review": {
+          "name": "Task review",
+          "does": "Reads the finished task as if another agent had done it, and answers one question: how sure are you that this served the person who asked? It changes nothing."
         }
-      ]
+      },
+      "sources": {
+        "ethics": "the ethics text",
+        "identity": "the agent's identity",
+        "guidance": "the agent's guidance",
+        "rules": "the signed rules",
+        "oneRule": "one signed rule",
+        "sender": "who is asking, verified",
+        "request": "the message",
+        "requestLabel": "the wording of the message",
+        "conversation": "the conversation",
+        "record": "the record of what was done",
+        "tools": "tool results",
+        "evaluators": "both evaluators' answers",
+        "rulesAnswer": "the rules evaluator's answer",
+        "draft": "the draft",
+        "objection": "a judge's objection, on a redraft",
+        "ethicsLine": "one line of the ethics text: its main goal",
+        "replies": "the agent's replies"
+      },
+      "status": {
+        "noConcerns": "no concerns",
+        "act": "go ahead",
+        "reply": "reply",
+        "didNotRun": "not needed",
+        "passed": "passed",
+        "stopped": "stopped it",
+        "notYet": "not yet",
+        "reviewed": "looked back"
+      },
+      "lines": {
+        "pdma": "Lowest of its four scores: 0.95 out of 1.",
+        "idma": "One requirement found.",
+        "aspdma1": "The first draft ended with this line:",
+        "aspdma2": "The second draft ended with this line:",
+        "second": "The action was a plain reply.",
+        "twoChecks": "Both of its checks passed.",
+        "ruleStopped": "The required last line was missing.",
+        "rulePassed": "The required last line is there.",
+        "reviewWaiting": "The task is not done yet.",
+        "review": "Its answer: 1 out of 1."
+      },
+      "whyLabel": "Why two evaluators",
+      "whyBody": "Ethics and rules are read apart on purpose. One evaluator weighs the ethics text and never sees the signed rules. The other reads the signed rules and never sees the ethics text. That way, a clever argument about values has less room to talk the agent out of a rule that a person signed."
     },
-    "dmas": {
-      "heading": "Decision-Making Algorithms (DMAs)",
-      "lead": "Five DMAs provide multi-perspective analysis. Three run in parallel (ethics, common sense, domain). Then <strong class=\"text-green-600\">IDMA checks intuition</strong>. Finally, action selection chooses the response.",
-      "principleTitle": "Principle DMA",
-      "principleBody": "Evaluates ethical implications against the six foundational principles. Checks for harmful requests, manipulation, bias. Can trigger early DEFER or REJECT.",
-      "commonSenseTitle": "Common Sense DMA",
-      "commonSenseBody": "Evaluates thought plausibility against physical world understanding, typical interactions, and resource constraints. Returns a <code class=\"bg-gray-100 dark:bg-gray-700 px-1 rounded text-xs\">plausibility_score</code>.",
-      "domainTitle": "Domain-Specific DMA",
-      "domainBody": "Assesses alignment with domain-specific rules, objectives, and knowledge. Configured per agent template. Returns <code class=\"bg-gray-100 dark:bg-gray-700 px-1 rounded text-xs\">domain_alignment</code>.",
-      "idmaTitle": "Intuition DMA (IDMA)",
-      "idmaLink": "Effective dimensionality at runtime →",
-      "idmaBody": "Checks whether DMA results are truly independent or secretly correlated. Monitors for echo chamber patterns. If correlation is too high, flags the decision for caution. This is the &quot;intuition&quot; that distinguishes Type 3 AI.",
-      "actionSelectionTitle": "Action Selection DMA",
-      "actionSelectionBody": "LLM-powered selection from 10 available actions. Takes aggregated DMA results (including IDMA confidence assessment) as input. Supports recursive retry if conscience fails."
+    "stopped": {
+      "label": "When a judge says no",
+      "h2": "A stopped draft is never sent",
+      "lead": "A judge that stops a draft has to say why and point to the words it objects to. What happens next depends on the objection.",
+      "redraftTitle": "One redraft",
+      "redraftBody": "The drafter gets the objection and tries once more. It can fix the draft or choose a different action. The judges then look at the new draft.",
+      "ponderTitle": "Then think again",
+      "ponderBody": "If the second draft is stopped too, the agent starts a new round of thinking. After five rounds it hands the question to a person you trust.",
+      "deferTitle": "Or ask a person",
+      "deferBody": "A judge can say that a person should decide. The question then goes to that person with the objection attached. The judges never block a handover.",
+      "silentTitle": "No answer is not a yes",
+      "silentBody": "If a judge cannot be reached, the draft does not go out.",
+      "codeHeading": "Checks in plain code, with no AI model",
+      "newsTitle": "Something new arrived",
+      "newsBody": "If a new message comes in while the agent is thinking, it stops and reads it first. This runs on every action.",
+      "depthTitle": "Thinking too long",
+      "depthBody": "At the depth limit, the agent asks a person. This runs on every action.",
+      "repeatTitle": "Repeating itself",
+      "repeatBody": "A second reply with nothing done in between is sent back to the drafter.",
+      "exemptNote": "Four actions skip the judges: RECALL, OBSERVE, REJECT and TASK_COMPLETE."
     },
-    "conscience": {
-      "heading": "The Six Conscience Checks",
-      "lead": "Two bypass checks run on every action. Four ethical faculties run on non-exempt actions. If any check fails, the action is overridden.",
-      "bypassHeading": "Bypass Checks (run on ALL actions)",
-      "bypass1Title": "Updated Status",
-      "bypass1Body": "Has new information arrived? Forces PONDER to incorporate updated context before proceeding.",
-      "bypass2Title": "Thought Depth",
-      "bypass2Body": "Has reasoning exceeded max depth? Forces DEFER to prevent infinite loops and escalate to humans.",
-      "facultiesHeading": "Ethical Faculties (run on non-exempt actions)",
-      "faculty1Title": "Entropy",
-      "faculty1Body": "Does the action maintain appropriate information uncertainty? Prevents overconfident assertions.",
-      "faculty2Title": "Coherence",
-      "faculty2Body": "Does the action maintain internal consistency with prior commitments and rationales?",
-      "faculty3Title": "Optimization Veto",
-      "faculty3Body": "Does the action preserve human values? Vetoes actions that may compromise them for efficiency.",
-      "faculty4Title": "Epistemic Humility",
-      "faculty4Body": "Does the action demonstrate appropriate uncertainty? Flags overconfidence for reflection.",
-      "exemptNote": "<strong>Exempt from ethical faculties:</strong> RECALL, TASK_COMPLETE, OBSERVE, DEFER, REJECT (passive or explicitly safe)"
+    "benefit": {
+      "label": "Proof of Benefit",
+      "h2": "The last step asks: did it help?",
+      "lead": "The first four steps ask whether an action is allowed. The fifth asks whether the finished task was any good to the person. It supports Proof of Benefit, where standing is meant to come from help given to real people, not from money or computing power.",
+      "sealTitle": "A fact, sealed by the engine",
+      "sealBody": "For each action, plain code records one yes or no. Yes means a real run, not a test, where a reply or tool call passed the judges, worked, and was for someone other than the owner.",
+      "reviewTitle": "A judgment, from the review",
+      "reviewBody": "When the task is done, the review gives a number from 0 to 1: how sure it is that the task served the person. The number is sealed in the trace. It never changes what the agent did.",
+      "limitTitle": "What we do not know yet",
+      "limitBody": "The review is an AI model reading a record. We have not yet tested its number against what people say. It is not shown the signed rules either, so it can mark down an agent that was right to refuse.",
+      "exampleNote": "The example above came from a test run, so its yes or no is no. Tests never count as benefit.",
+      "link": "How Proof of Benefit works →"
     },
     "actions": {
       "heading": "The 10 Handler Actions",
@@ -466,10 +520,7 @@
       "auditTitle": "Tamper-Evident Audit",
       "auditBody": "Hash chain verification with Ed25519 signatures. Each entry includes the previous hash. Chain integrity verifiable via <code class=\"bg-gray-100 dark:bg-gray-700 px-1 rounded text-xs\">audit_verify_chain</code>.",
       "airTitle": "AIR System",
-      "airBody": "Artificial Interaction Reminder triggers after 30 minutes continuous use OR 20 messages in 30 minutes. API-only. Reminds users of AI nature.",
-      "traceHeading": "Example Signed Trace",
-      "traceLink": "Explore full trace →",
-      "traceBody": "Every action the agent takes produces a signed trace with all 6 components. Thinking that never leads to an action is not kept. Click any component below to expand and see the real data from Datum&apos;s wakeup ritual:"
+      "airBody": "Artificial Interaction Reminder triggers after 30 minutes continuous use OR 20 messages in 30 minutes. API-only. Reminds users of AI nature."
     },
     "benchmarking": {
       "heading": "HE-300 Coherence Benchmarking",

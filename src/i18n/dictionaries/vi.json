@@ -91,17 +91,12 @@
     "header": {
       "headline": "Cách Hoạt Động",
       "subheadline": "Động Cơ H3ERE",
-      "description": "Lương tâm thời gian thực thông qua Động Cơ Đạo Đức Đệ Quy Hyper3. Mỗi quyết định đi qua 11 bước với trách nhiệm giải trình ở trọng tâm.",
       "buttonText": "Xem Mã Nguồn",
       "linkText": "Đọc Luận Văn"
     },
     "whatIsCiris": {
       "heading": "CIRIS là gì?",
       "body": "CIRIS là một <strong>framework tác nhân AI mã nguồn mở</strong> bao bọc bất kỳ LLM nào (OpenAI, Anthropic, các mô hình cục bộ) với Lương Tâm khi chạy. Mọi hành động mà tác nhân cân nhắc đều đi qua nhiều lớp xác thực trước khi thực thi.",
-      "stat1Value": "12",
-      "stat1Label": "Các bước Đường Ống cho mỗi quyết định",
-      "stat2Value": "+1",
-      "stat2Label": "Kiểm tra trực giác (IDMA)",
       "stat3Value": "100%",
       "stat3Label": "Quyết định có thể kiểm tra",
       "useCasesBody": "<strong>Trường hợp sử dụng:</strong> Kiểm duyệt cộng đồng, trợ lý cá nhân, tự động hóa tuân thủ, đánh giá nghiên cứu, dịch vụ khách hàng. Bất cứ nơi nào bạn cần AI có thể giải thích lập luận và nhường quyền cho con người trong các trường hợp khó.",
@@ -118,96 +113,6 @@
       "rule2Body": "Mọi thành phần đều tuân theo quy tắc nhất quán. Không có trường hợp đặc biệt hay ngoại lệ trong logic kiểm tra.",
       "rule3Title": "Không Có Ngoại Lệ",
       "rule3Body": "Không có ghi đè khẩn cấp hay đường dẫn code được ưu tiên. Tất cả thao tác đều tuân theo quy tắc đã thiết lập."
-    },
-    "pipeline": {
-      "heading": "Đường Ống H3ERE",
-      "lead": "Mỗi nhiệm vụ đi qua 8 giai đoạn (12 bước bao gồm kiểm tra đệ quy). Đường Ống được triển khai dưới dạng các lớp mixin tạo thành <code class=\"bg-gray-200 dark:bg-gray-700 px-1 rounded\">ThoughtProcessor</code>. <span class=\"text-green-600 font-medium\">Bước 4 (IDMA)</span> là kiểm tra trực giác.",
-      "imgAlt": "Trực quan hóa Đường Ống H3ERE hiển thị luồng từ đầu vào nhiệm vụ qua phân tích DMA, kiểm tra lương tâm và thực thi hành động",
-      "conditionalLabel": "(có điều kiện)",
-      "steps": [
-        {
-          "name": "START_ROUND",
-          "desc": "Khởi tạo vòng xử lý"
-        },
-        {
-          "name": "GATHER_CONTEXT",
-          "desc": "Xây dựng bối cảnh toàn diện cho phân tích"
-        },
-        {
-          "name": "PERFORM_DMAS",
-          "desc": "Chạy 3 Thuật Toán Ra Quyết Định song song"
-        },
-        {
-          "name": "PERFORM_IDMA",
-          "desc": "Kiểm tra trực giác: các nguồn có thực sự độc lập không?"
-        },
-        {
-          "name": "PERFORM_ASPDMA",
-          "desc": "Lựa chọn hành động bằng LLM từ kết quả DMA"
-        },
-        {
-          "name": "CONSCIENCE_EXECUTION",
-          "desc": "Kiểm tra đạo đức qua 4 khả năng"
-        },
-        {
-          "name": "RECURSIVE_ASPDMA",
-          "desc": "(Nếu lương tâm thất bại) Chạy lại lựa chọn hành động"
-        },
-        {
-          "name": "RECURSIVE_CONSCIENCE",
-          "desc": "(Nếu cần) Kiểm tra lại hành động đã tinh chỉnh"
-        },
-        {
-          "name": "FINALIZE_ACTION",
-          "desc": "Xác định hành động cuối cùng với mọi ghi đè"
-        },
-        {
-          "name": "PERFORM_ACTION",
-          "desc": "Gửi đến bộ xử lý phù hợp"
-        },
-        {
-          "name": "ACTION_COMPLETE",
-          "desc": "Đánh dấu thực thi hoàn thành"
-        },
-        {
-          "name": "ROUND_COMPLETE",
-          "desc": "Dọn dẹp và chuẩn bị cho chu kỳ tiếp theo"
-        }
-      ]
-    },
-    "dmas": {
-      "heading": "Thuật Toán Ra Quyết Định (DMA)",
-      "lead": "Năm DMA cung cấp phân tích đa chiều. Ba DMA chạy song song (đạo đức, lẽ thường, lĩnh vực). Sau đó <strong class=\"text-green-600\">IDMA kiểm tra trực giác</strong>. Cuối cùng, Lựa Chọn Hành Động sẽ chọn phản hồi.",
-      "principleTitle": "DMA Nguyên Tắc",
-      "principleBody": "Đánh giá hàm ý đạo đức so với sáu nguyên tắc nền tảng. Kiểm tra các yêu cầu gây hại, thao túng, thiên kiến. Có thể kích hoạt DEFER hoặc REJECT sớm.",
-      "commonSenseTitle": "DMA Lẽ Thường",
-      "commonSenseBody": "Đánh giá khả năng hợp lý của suy nghĩ so với hiểu biết về thế giới vật lý, các tương tác điển hình và ràng buộc tài nguyên. Trả về <code class=\"bg-gray-100 dark:bg-gray-700 px-1 rounded text-xs\">plausibility_score</code>.",
-      "domainTitle": "DMA Chuyên Biệt Lĩnh Vực",
-      "domainBody": "Đánh giá sự phù hợp với các quy tắc, mục tiêu và kiến thức chuyên biệt lĩnh vực. Được cấu hình theo mẫu tác nhân. Trả về <code class=\"bg-gray-100 dark:bg-gray-700 px-1 rounded text-xs\">domain_alignment</code>.",
-      "idmaTitle": "DMA Trực Giác (IDMA)",
-      "idmaLink": "Chiều hiệu dụng tại thời gian chạy →",
-      "idmaBody": "Kiểm tra xem kết quả DMA có thực sự độc lập hay bí mật tương quan với nhau. Theo dõi các mẫu buồng vang. Nếu mức tương quan quá cao, sẽ đánh dấu quyết định để thận trọng. Đây là &quot;trực giác&quot; phân biệt AI Loại 3.",
-      "actionSelectionTitle": "DMA Lựa Chọn Hành Động",
-      "actionSelectionBody": "Lựa chọn bằng LLM từ 10 hành động có sẵn. Nhận kết quả DMA tổng hợp (bao gồm đánh giá độ tin cậy IDMA) làm đầu vào. Hỗ trợ thử lại đệ quy nếu lương tâm thất bại."
-    },
-    "conscience": {
-      "heading": "Sáu Kiểm Tra Lương Tâm",
-      "lead": "Hai kiểm tra bỏ qua chạy trên mọi hành động. Bốn khả năng đạo đức chạy trên các hành động không được miễn. Nếu bất kỳ kiểm tra nào thất bại, hành động sẽ bị ghi đè.",
-      "bypassHeading": "Kiểm Tra Bỏ Qua (chạy trên TẤT CẢ hành động)",
-      "bypass1Title": "Trạng Thái Cập Nhật",
-      "bypass1Body": "Đã có thông tin mới đến chưa? Buộc PONDER phải kết hợp bối cảnh đã cập nhật trước khi tiếp tục.",
-      "bypass2Title": "Độ Sâu Suy Nghĩ",
-      "bypass2Body": "Lập luận có vượt quá độ sâu tối đa không? Buộc DEFER để ngăn vòng lặp vô hạn và chuyển giao lên con người.",
-      "facultiesHeading": "Khả Năng Đạo Đức (chạy trên hành động không được miễn)",
-      "faculty1Title": "Entropy",
-      "faculty1Body": "Hành động có duy trì sự không chắc chắn thông tin phù hợp không? Ngăn các khẳng định quá tự tin.",
-      "faculty2Title": "Tính Nhất Quán",
-      "faculty2Body": "Hành động có duy trì tính nhất quán nội tại với các cam kết và lý do trước đó không?",
-      "faculty3Title": "Phủ Quyết Tối Ưu Hóa",
-      "faculty3Body": "Hành động có bảo tồn các giá trị con người không? Phủ quyết các hành động có thể hy sinh chúng vì hiệu quả.",
-      "faculty4Title": "Khiêm Tốn Nhận Thức",
-      "faculty4Body": "Hành động có thể hiện sự không chắc chắn phù hợp không? Đánh dấu sự tự tin thái quá để suy ngẫm.",
-      "exemptNote": "<strong>Được miễn khỏi các khả năng đạo đức:</strong> RECALL, TASK_COMPLETE, OBSERVE, DEFER, REJECT (thụ động hoặc an toàn rõ ràng)"
     },
     "actions": {
       "heading": "10 Hành Động Handler",
@@ -399,10 +304,7 @@
       "auditTitle": "Kiểm Tra Chống Giả Mạo",
       "auditBody": "Xác minh chuỗi băm với chữ ký Ed25519. Mỗi mục bao gồm băm trước đó. Tính toàn vẹn chuỗi có thể xác minh qua <code class=\"bg-gray-100 dark:bg-gray-700 px-1 rounded text-xs\">verify_chain_integrity</code>.",
       "airTitle": "Hệ Thống AIR",
-      "airBody": "Nhắc Nhở Tương Tác Nhân Tạo kích hoạt sau 30 phút sử dụng liên tục HOẶC 20 tin nhắn trong 30 phút. Chỉ API. Nhắc nhở người dùng về bản chất AI.",
-      "traceHeading": "Ví Dụ Dấu Vết Đã Ký",
-      "traceLink": "Khám phá dấu vết đầy đủ →",
-      "traceBody": "Mỗi quyết định tạo ra một dấu vết bất biến được ký Ed25519 với đủ 6 thành phần. Nhấp vào bất kỳ thành phần nào bên dưới để mở rộng và xem dữ liệu thực từ nghi lễ THỨC DẬY của Datum:"
+      "airBody": "Nhắc Nhở Tương Tác Nhân Tạo kích hoạt sau 30 phút sử dụng liên tục HOẶC 20 tin nhắn trong 30 phút. Chỉ API. Nhắc nhở người dùng về bản chất AI."
     },
     "benchmarking": {
       "heading": "Đánh Giá Tính Nhất Quán HE-300",

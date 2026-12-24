@@ -1,11 +1,7 @@
-// v2 "dark-blueprint" how-it-works page. Renders the same t.howItWorks.*
-// dictionary keys the old HowItWorksContent did — no copy is rewritten or
-// re-translated here — inside the reusable ContentShell, with the Fabric Node
-// graphic (g07, cyan accent). The long technical body (rules, pipeline, DMAs,
-// conscience, actions, principles, buses, oversight, modes, privacy,
-// transparency, benchmarking, agents) is mapped onto the shared content.module
-// vocabulary: sectionLabel/h2 headers, paragraphs, callouts, notices, and the
-// accent card variants. Existing links/CTAs are preserved verbatim.
+// The how-it-works page. The thought model (agent 3.0: two evaluators, a
+// drafter, a second look, three judges, and a review when the task is done) is
+// drawn by ThoughtModel; everything else is dictionary copy on the shared
+// content.module vocabulary.
 //
 // Strings that carry typographic emphasis (<em>/<b>/<code>) are stored as HTML
 // in the dictionary and injected with dangerouslySetInnerHTML. The content is
@@ -16,7 +12,7 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import { localizeHref } from "@/i18n/config";
 import PageShell from "@/app/components/PageShell";
 import { contentStyles as s } from "@/app/components/v2/ContentShell";
-import TraceExplorer from "@/app/components/TraceExplorer";
+import ThoughtModel from "@/app/components/ThoughtModel";
 
 /** Inline raw HTML from the dictionary. Content is authored/machine-translated by us, never user input. */
 const h = (str: string) => ({ __html: str });
@@ -32,7 +28,7 @@ export default function HowItWorksV2({ t, locale }: { t: Dictionary; locale: str
       accent="cyan"
       kicker={hiw.header.subheadline}
       title={hiw.header.headline}
-      lede={hiw.header.description}
+      lede={hiw.header.lede}
       graphicId="g07"
       backHref="/"
       backLabel={t.pathsCommon.back}
@@ -54,12 +50,12 @@ export default function HowItWorksV2({ t, locale }: { t: Dictionary; locale: str
         <p className={s.paragraph} dangerouslySetInnerHTML={h(hiw.whatIsCiris.body)} />
         <div className={`${s.cardGrid} ${s.cardGridTwo}`}>
           <div className={`${s.card} ${s.cCyan}`}>
-            <h3>{hiw.whatIsCiris.stat1Value}</h3>
-            <p>{hiw.whatIsCiris.stat1Label}</p>
+            <h3>{hiw.whatIsCiris.stepsValue}</h3>
+            <p>{hiw.whatIsCiris.stepsLabel}</p>
           </div>
           <div className={`${s.card} ${s.cOk}`}>
-            <h3>{hiw.whatIsCiris.stat2Value}</h3>
-            <p>{hiw.whatIsCiris.stat2Label}</p>
+            <h3>{hiw.whatIsCiris.judgesValue}</h3>
+            <p>{hiw.whatIsCiris.judgesLabel}</p>
           </div>
           <div className={`${s.card} ${s.cCyan}`}>
             <h3>{hiw.whatIsCiris.stat3Value}</h3>
@@ -99,99 +95,84 @@ export default function HowItWorksV2({ t, locale }: { t: Dictionary; locale: str
         </div>
       </section>
 
-      {/* H3ERE Pipeline */}
+      {/* The thought model: five steps, walked through with one published trace */}
+      <section className={s.section} id="thought-model">
+        <p className={s.sectionLabel}>{hiw.thoughtModel.label}</p>
+        <h2 className={s.h2}>{hiw.thoughtModel.h2}</h2>
+        <p className={s.paragraph}>{hiw.thoughtModel.lead}</p>
+        <p className={s.paragraph}>{hiw.thoughtModel.tapHint}</p>
+        <ThoughtModel t={hiw.thoughtModel} />
+      </section>
+
+      <div className={s.callout}>
+        <h2 className={s.h2}>{hiw.thoughtModel.whyLabel}</h2>
+        <p className={s.paragraph}>{hiw.thoughtModel.whyBody}</p>
+      </div>
+
+      {/* When a judge stops a draft, and the checks that need no model */}
       <section className={s.section}>
-        <p className={s.sectionLabel}>{hiw.pipeline.heading}</p>
-        <h2 className={s.h2}>{hiw.pipeline.heading}</h2>
-        <p className={s.paragraph} dangerouslySetInnerHTML={h(hiw.pipeline.lead)} />
+        <p className={s.sectionLabel}>{hiw.stopped.label}</p>
+        <h2 className={s.h2}>{hiw.stopped.h2}</h2>
+        <p className={s.paragraph}>{hiw.stopped.lead}</p>
+        <div className={`${s.cardGrid} ${s.cardGridTwo}`}>
+          <div className={`${s.card} ${s.cRose}`}>
+            <h3>{hiw.stopped.redraftTitle}</h3>
+            <p>{hiw.stopped.redraftBody}</p>
+          </div>
+          <div className={`${s.card} ${s.cRose}`}>
+            <h3>{hiw.stopped.ponderTitle}</h3>
+            <p>{hiw.stopped.ponderBody}</p>
+          </div>
+          <div className={`${s.card} ${s.cRose}`}>
+            <h3>{hiw.stopped.deferTitle}</h3>
+            <p>{hiw.stopped.deferBody}</p>
+          </div>
+          <div className={`${s.card} ${s.cRose}`}>
+            <h3>{hiw.stopped.silentTitle}</h3>
+            <p>{hiw.stopped.silentBody}</p>
+          </div>
+        </div>
+        <p className={s.footnote}>{hiw.stopped.codeHeading}</p>
         <div className={s.cardGrid}>
-          {hiw.pipeline.steps.map((item, idx) => {
-            const step = idx + 1;
-            const isConditional = step === 7 || step === 8;
-            const variant = step === 4 ? s.cOk : step === 6 ? s.cCyan : isConditional ? s.cBrass : s.cTeal;
-            return (
-              <div key={step} className={`${s.card} ${variant}`}>
-                <h3>
-                  {step}. {item.name}
-                  {isConditional && <span className={s.footnote}> {hiw.pipeline.conditionalLabel}</span>}
-                </h3>
-                <p>{item.desc}</p>
-              </div>
-            );
-          })}
+          <div className={`${s.card} ${s.cBrass}`}>
+            <h3>{hiw.stopped.newsTitle}</h3>
+            <p>{hiw.stopped.newsBody}</p>
+          </div>
+          <div className={`${s.card} ${s.cBrass}`}>
+            <h3>{hiw.stopped.depthTitle}</h3>
+            <p>{hiw.stopped.depthBody}</p>
+          </div>
+          <div className={`${s.card} ${s.cBrass}`}>
+            <h3>{hiw.stopped.repeatTitle}</h3>
+            <p>{hiw.stopped.repeatBody}</p>
+          </div>
         </div>
+        <p className={s.footnote}>{hiw.stopped.exemptNote}</p>
       </section>
 
-      {/* Five DMAs */}
-      <section className={s.section}>
-        <p className={s.sectionLabel}>{hiw.dmas.heading}</p>
-        <h2 className={s.h2}>{hiw.dmas.heading}</h2>
-        <p className={s.paragraph} dangerouslySetInnerHTML={h(hiw.dmas.lead)} />
-        <div className={`${s.cardGrid} ${s.cardGridTwo}`}>
-          <div className={`${s.card} ${s.cTeal}`}>
-            <h3>{hiw.dmas.principleTitle}</h3>
-            <p>{hiw.dmas.principleBody}</p>
-          </div>
-          <div className={`${s.card} ${s.cTeal}`}>
-            <h3>{hiw.dmas.commonSenseTitle}</h3>
-            <p dangerouslySetInnerHTML={h(hiw.dmas.commonSenseBody)} />
-          </div>
-          <div className={`${s.card} ${s.cTeal}`}>
-            <h3>{hiw.dmas.domainTitle}</h3>
-            <p dangerouslySetInnerHTML={h(hiw.dmas.domainBody)} />
-          </div>
+      {/* Step five and Proof of Benefit */}
+      <section className={s.section} id="reflect">
+        <p className={s.sectionLabel}>{hiw.benefit.label}</p>
+        <h2 className={s.h2}>{hiw.benefit.h2}</h2>
+        <p className={s.paragraph}>{hiw.benefit.lead}</p>
+        <div className={s.cardGrid}>
           <div className={`${s.card} ${s.cOk}`}>
-            <h3>
-              {hiw.dmas.idmaTitle}{" "}
-              <Link href={lh("/research-status#idma")}>{hiw.dmas.idmaLink}</Link>
-            </h3>
-            <p dangerouslySetInnerHTML={h(hiw.dmas.idmaBody)} />
-          </div>
-          <div className={`${s.card} ${s.cTeal}`}>
-            <h3>{hiw.dmas.actionSelectionTitle}</h3>
-            <p>{hiw.dmas.actionSelectionBody}</p>
-          </div>
-        </div>
-      </section>
-
-      {/* Six Conscience Checks */}
-      <section className={s.section}>
-        <p className={s.sectionLabel}>{hiw.conscience.heading}</p>
-        <h2 className={s.h2}>{hiw.conscience.heading}</h2>
-        <p className={s.paragraph}>{hiw.conscience.lead}</p>
-
-        <p className={s.footnote}>{hiw.conscience.bypassHeading}</p>
-        <div className={`${s.cardGrid} ${s.cardGridTwo}`}>
-          <div className={`${s.card} ${s.cBrass}`}>
-            <h3>{hiw.conscience.bypass1Title}</h3>
-            <p>{hiw.conscience.bypass1Body}</p>
+            <h3>{hiw.benefit.sealTitle}</h3>
+            <p>{hiw.benefit.sealBody}</p>
           </div>
           <div className={`${s.card} ${s.cBrass}`}>
-            <h3>{hiw.conscience.bypass2Title}</h3>
-            <p>{hiw.conscience.bypass2Body}</p>
+            <h3>{hiw.benefit.reviewTitle}</h3>
+            <p>{hiw.benefit.reviewBody}</p>
+          </div>
+          <div className={`${s.card} ${s.cRose}`}>
+            <h3>{hiw.benefit.limitTitle}</h3>
+            <p>{hiw.benefit.limitBody}</p>
           </div>
         </div>
-
-        <p className={s.footnote}>{hiw.conscience.facultiesHeading}</p>
-        <div className={`${s.cardGrid} ${s.cardGridTwo}`}>
-          <div className={`${s.card} ${s.cCyan}`}>
-            <h3>{hiw.conscience.faculty1Title}</h3>
-            <p>{hiw.conscience.faculty1Body}</p>
-          </div>
-          <div className={`${s.card} ${s.cCyan}`}>
-            <h3>{hiw.conscience.faculty2Title}</h3>
-            <p>{hiw.conscience.faculty2Body}</p>
-          </div>
-          <div className={`${s.card} ${s.cCyan}`}>
-            <h3>{hiw.conscience.faculty3Title}</h3>
-            <p>{hiw.conscience.faculty3Body}</p>
-          </div>
-          <div className={`${s.card} ${s.cCyan}`}>
-            <h3>{hiw.conscience.faculty4Title}</h3>
-            <p>{hiw.conscience.faculty4Body}</p>
-          </div>
-        </div>
-        <p className={s.footnote} dangerouslySetInnerHTML={h(hiw.conscience.exemptNote)} />
+        <p className={s.footnote}>{hiw.benefit.exampleNote}</p>
+        <p className={s.footnote}>
+          <Link href={lh("/constitutional-mesh")}>{hiw.benefit.link}</Link>
+        </p>
       </section>
 
       {/* 10 Handler Actions */}
@@ -512,16 +493,6 @@ export default function HowItWorksV2({ t, locale }: { t: Dictionary; locale: str
             <p>{hiw.transparency.airBody}</p>
           </div>
         </div>
-      </section>
-
-      {/* Example Signed Trace */}
-      <section className={s.section}>
-        <h2 className={s.h2}>{hiw.transparency.traceHeading}</h2>
-        <p className={s.paragraph} dangerouslySetInnerHTML={h(hiw.transparency.traceBody)} />
-        <p className={s.footnote}>
-          <Link href={lh("/explore-a-trace")}>{hiw.transparency.traceLink}</Link>
-        </p>
-        <TraceExplorer compact={true} defaultOpenIndex={4} />
       </section>
 
       {/* HE-300 Coherence Benchmarking */}

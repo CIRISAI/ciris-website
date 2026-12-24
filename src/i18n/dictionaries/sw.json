@@ -91,17 +91,12 @@
     "header": {
       "headline": "Jinsi Inavyofanya Kazi",
       "subheadline": "Injini ya H3ERE",
-      "description": "Dhamiri ya wakati halisi kupitia Injini ya Kimaadili ya Kujirudia ya Hyper3. Kila uamuzi unapita hatua 11 huku uwajibikaji ukiwa msingi.",
       "buttonText": "Angalia Msimbo",
       "linkText": "Soma Tasnifu"
     },
     "whatIsCiris": {
       "heading": "CIRIS ni Nini?",
       "body": "CIRIS ni <strong>mfumo wa wazi wa wakala wa AI</strong> unaofunika LLM yoyote (OpenAI, Anthropic, mifano ya ndani) na dhamiri ya wakati halisi. Kila hatua ambayo wakala anaifikiria hupitia tabaka nyingi za uthibitishaji kabla ya utekelezaji.",
-      "stat1Value": "12",
-      "stat1Label": "Hatua za bomba kwa kila uamuzi",
-      "stat2Value": "+1",
-      "stat2Label": "Ukaguzi wa hisia (IDMA)",
       "stat3Value": "100%",
       "stat3Label": "Maamuzi yanayoweza kukaguliwa",
       "useCasesBody": "<strong>Matumizi:</strong> Usimamizi wa Jamii, wasaidizi wa kibinafsi, uendeshaji otomatiki wa uzingatiaji wa sheria, tathmini ya utafiti, huduma kwa wateja. Popote unapohitaji AI inayoweza kueleza mantiki yake na kukabidhi kesi ngumu kwa mtu.",
@@ -118,96 +113,6 @@
       "rule2Body": "Kila kipengele kinafuata kanuni thabiti. Hakuna hali maalum au vighairi katika mantiki ya uthibitishaji.",
       "rule3Title": "Hakuna Vighairi",
       "rule3Body": "Hakuna uingizaji wa dharura au njia za msimbo zenye haki maalum. Shughuli zote zinafuata kanuni zilizowekwa."
-    },
-    "pipeline": {
-      "heading": "Bomba la H3ERE",
-      "lead": "Kila kazi inapita awamu 8 (hatua 12 ikijumuisha uthibitishaji wa kujirudia). Bomba linatekelezwa kama madarasa ya mixin yanayounda <code class=\"bg-gray-200 dark:bg-gray-700 px-1 rounded\">ThoughtProcessor</code>. <span class=\"text-green-600 font-medium\">Hatua ya 4 (IDMA)</span> ni ukaguzi wa hisia.",
-      "imgAlt": "Mchoro wa Bomba la H3ERE unaoonyesha mtiririko kutoka ingizo la kazi kupitia uchambuzi wa DMA, uthibitishaji wa dhamiri, na utekelezaji wa hatua",
-      "conditionalLabel": "(ya masharti)",
-      "steps": [
-        {
-          "name": "START_ROUND",
-          "desc": "Anza raundi ya usindikaji"
-        },
-        {
-          "name": "GATHER_CONTEXT",
-          "desc": "Jenga muktadha kamili kwa uchambuzi"
-        },
-        {
-          "name": "PERFORM_DMAS",
-          "desc": "Endesha Algoriti 3 za Kufanya Maamuzi kwa wakati mmoja"
-        },
-        {
-          "name": "PERFORM_IDMA",
-          "desc": "Ukaguzi wa hisia: je, vyanzo viko huru kweli kweli?"
-        },
-        {
-          "name": "PERFORM_ASPDMA",
-          "desc": "Uchaguzi wa hatua unaotumia LLM kutoka matokeo ya DMA"
-        },
-        {
-          "name": "CONSCIENCE_EXECUTION",
-          "desc": "Uthibitishaji wa kimaadili kupitia vitivo 4"
-        },
-        {
-          "name": "RECURSIVE_ASPDMA",
-          "desc": "(Ikiwa dhamiri imeshindwa) Endesha tena uchaguzi wa hatua"
-        },
-        {
-          "name": "RECURSIVE_CONSCIENCE",
-          "desc": "(Ikiwa inahitajika) Thibitisha tena hatua iliyosafishwa"
-        },
-        {
-          "name": "FINALIZE_ACTION",
-          "desc": "Amua hatua ya mwisho pamoja na uingizaji wowote"
-        },
-        {
-          "name": "PERFORM_ACTION",
-          "desc": "Tuma kwa mshughulikaji unaofaa"
-        },
-        {
-          "name": "ACTION_COMPLETE",
-          "desc": "Weka alama ya kukamilika kwa utekelezaji"
-        },
-        {
-          "name": "ROUND_COMPLETE",
-          "desc": "Safisha na jiandae kwa mzunguko unaofuata"
-        }
-      ]
-    },
-    "dmas": {
-      "heading": "Algoriti za Kufanya Maamuzi (DMA)",
-      "lead": "DMA tano hutoa uchambuzi wa mitazamo mingi. Tatu hufanya kazi kwa wakati mmoja (maadili, akili ya kawaida, eneo). Kisha <strong class=\"text-green-600\">IDMA inakagua hisia</strong>. Hatimaye, uchaguzi wa hatua huchagua jibu.",
-      "principleTitle": "DMA ya Kanuni",
-      "principleBody": "Hutathmini athari za kimaadili dhidi ya kanuni sita za msingi. Hukagua maombi ya kudhuru, udanganyifu, upendeleo. Inaweza kusababisha DEFER au REJECT mapema.",
-      "commonSenseTitle": "DMA ya Akili ya Kawaida",
-      "commonSenseBody": "Hutathmini uwezekano wa mawazo dhidi ya uelewa wa ulimwengu wa kimwili, mwingiliano wa kawaida, na vikwazo vya rasilimali. Inarudisha <code class=\"bg-gray-100 dark:bg-gray-700 px-1 rounded text-xs\">plausibility_score</code>.",
-      "domainTitle": "DMA Mahususi ya Eneo",
-      "domainBody": "Hupima ulinganifu na kanuni maalum za eneo, malengo, na maarifa. Imesanidiwa kwa kila kiolezo cha wakala. Inarudisha <code class=\"bg-gray-100 dark:bg-gray-700 px-1 rounded text-xs\">domain_alignment</code>.",
-      "idmaTitle": "DMA ya Hisia (IDMA)",
-      "idmaLink": "Ukubwa wa ufanisi wakati wa utekelezaji →",
-      "idmaBody": "Hukagua kama matokeo ya DMA yana uhuru wa kweli au yana uhusiano wa siri. Hufuatilia mifumo ya chumba cha mwangwi. Ikiwa uhusiano ni mkubwa sana, huandika alama ya tahadhari kwa uamuzi. Hii ndiyo \"hisia\" inayotofautisha AI ya Aina ya 3.",
-      "actionSelectionTitle": "DMA ya Uchaguzi wa Hatua",
-      "actionSelectionBody": "Uchaguzi unaotumia LLM kutoka hatua 10 zinazopatikana. Huchukua matokeo ya DMA yaliyokusanywa (ikijumuisha tathmini ya ujasiri wa IDMA) kama ingizo. Inaunga mkono jaribio la kujirudia ikiwa dhamiri itashindwa."
-    },
-    "conscience": {
-      "heading": "Ukaguzi Sita wa Dhamiri",
-      "lead": "Ukaguzi miwili wa kupitisha (bypass) hufanyika kwa kila hatua. Vitivo vinne vya kimaadili hufanya kazi kwa hatua zisizo na msamaha. Ikiwa hatua itashindwa kupitisha ukaguzi wowote, hatua hiyo hubatilishwa.",
-      "bypassHeading": "Ukaguzi wa Kupita (hufanyika kwa hatua ZOTE)",
-      "bypass1Title": "Hali Iliyosasishwa",
-      "bypass1Body": "Je, habari mpya imefika? Inasababisha PONDER kujumuisha muktadha uliosasishwa kabla ya kuendelea.",
-      "bypass2Title": "Kina cha Mawazo",
-      "bypass2Body": "Je, mantiki imezidi kina cha juu? Inasababisha DEFER kuzuia vitanzi visivyo na mwisho na kupandisha suala kwa wanadamu.",
-      "facultiesHeading": "Vitivo vya Kimaadili (hufanya kazi kwa hatua zisizo na msamaha)",
-      "faculty1Title": "Entropy",
-      "faculty1Body": "Je, hatua inadumisha kutokuwa na uhakika wa habari unaofaa? Inazuia madai ya kupita kiasi.",
-      "faculty2Title": "Upatanifu",
-      "faculty2Body": "Je, hatua inadumisha uthabiti wa ndani na ahadi na sababu zilizopita?",
-      "faculty3Title": "Veto ya Uboreshaji",
-      "faculty3Body": "Je, hatua inalinda maadili ya kibinadamu? Hukataa hatua zinazoweza kuyahatarisha kwa ajili ya ufanisi.",
-      "faculty4Title": "Unyenyekevu wa Maarifa",
-      "faculty4Body": "Je, hatua inaonyesha kutokuwa na uhakika unaofaa? Huashiria ujasiri wa kupita kiasi kwa tafakari.",
-      "exemptNote": "<strong>Zenye msamaha kutoka kwa vitivo vya kimaadili:</strong> RECALL, TASK_COMPLETE, OBSERVE, DEFER, REJECT (zisizoingilia au salama waziwazi)"
     },
     "actions": {
       "heading": "Hatua 10 za Mshughulikaji",
@@ -399,10 +304,7 @@
       "auditTitle": "Ukaguzi Unaodhihirisha Mabadiliko Haramu",
       "auditBody": "Uthibitishaji wa mnyororo wa hash na saini za Ed25519. Kila ingizo linajumuisha hash iliyotangulia. Uadilifu wa mnyororo unaweza kuthibitishwa kupitia <code class=\"bg-gray-100 dark:bg-gray-700 px-1 rounded text-xs\">verify_chain_integrity</code>.",
       "airTitle": "Mfumo wa AIR",
-      "airBody": "Kikumbusho cha Mwingiliano Bandia kinasababishwa baada ya dakika 30 za matumizi yanayoendelea AU ujumbe 20 ndani ya dakika 30. API peke yake. Hukumbusha watumiaji kuhusu asili ya AI.",
-      "traceHeading": "Mfano wa Kumbukumbu Iliyosainiwa",
-      "traceLink": "Chunguza kumbukumbu kamili →",
-      "traceBody": "Kila uamuzi unazalisha kumbukumbu isiyobadilika iliyosainiwa na Ed25519 na sehemu zake zote 6. Bonyeza sehemu yoyote hapa chini ili kupanua na kuona data halisi kutoka kwa sherehe ya kuamka ya Datum:"
+      "airBody": "Kikumbusho cha Mwingiliano Bandia kinasababishwa baada ya dakika 30 za matumizi yanayoendelea AU ujumbe 20 ndani ya dakika 30. API peke yake. Hukumbusha watumiaji kuhusu asili ya AI."
     },
     "benchmarking": {
       "heading": "Upimaji wa Upatanifu wa HE-300",

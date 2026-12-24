@@ -152,17 +152,12 @@
     "header": {
       "headline": "Yadda Yake Aiki",
       "subheadline": "Injin H3ERE",
-      "description": "Lamiri a lokacin gudanarwa ta cikin Hyper3 Ethical Recursive Engine. Kowane yanke shawara yana gudana ta mataki 11 tare da lissafin ayyuka a tsakiya.",
       "buttonText": "Duba Lambar",
       "linkText": "Karanta Rubutun Bincike"
     },
     "whatIsCiris": {
       "heading": "Menene CIRIS?",
       "body": "CIRIS tsari ne na <strong>wakilin AI na buɗaɗɗen lamba</strong> wanda ke nannade kowane LLM (OpenAI, Anthropic, samfuran gida) da lamiri na aiki. Kowane aiki da wakili ke tunani akai yana wucewa ta shimfiɗu da dama na tabbatarwa kafin a aiwatar da shi.",
-      "stat1Value": "12",
-      "stat1Label": "Matakan bututun sarrafa a kowace yanke shawara",
-      "stat2Value": "+1",
-      "stat2Label": "Binciken Basira (IDMA)",
       "stat3Value": "100%",
       "stat3Label": "Yanke shawarari da za a bincika",
       "useCasesBody": "<strong>Amfani:</strong> Gudanarwar al'umma, mataimakai na sirri, sarrafa bin doka, kimanta bincike, sabis ga abokan ciniki. A ko ina da kuke buƙatar AI da zai iya bayyana hujjarsa da miƙa lamura masu wahala ga mutum.",
@@ -179,96 +174,6 @@
       "rule2Body": "Kowane ɓangare yana bin daidaitattun ka'idoji. Babu lamura na musamman ko keɓancewa a cikin tsarin tabbatarwa.",
       "rule3Title": "Babu Keɓancewa",
       "rule3Body": "Babu gaggawar sauyi ko hanyoyin lambar da aka ba su gata. Dukan ayyuka suna bin dokokin da aka kafa."
-    },
-    "pipeline": {
-      "heading": "Bututun Sarrafa H3ERE",
-      "lead": "Kowane aiki yana bi ta matakai 8 (matakai 12 tare da ingantawa mai maimaituwa). An tsara bututun sarrafa a matsayin ajujuwan mixin da ke haɗa <code class=\"bg-gray-200 dark:bg-gray-700 px-1 rounded\">ThoughtProcessor</code>. <span class=\"text-green-600 font-medium\">Mataki na 4 (IDMA)</span> shine binciken Basira.",
-      "imgAlt": "Misalin Bututun Sarrafa H3ERE yana nuna gudana daga shigar aiki ta nazarin DMA, tabbatarwa ta lamiri, da aiwatar aiki",
-      "conditionalLabel": "(sharadi)",
-      "steps": [
-        {
-          "name": "START_ROUND",
-          "desc": "Fara zagayowar sarrafa"
-        },
-        {
-          "name": "GATHER_CONTEXT",
-          "desc": "Gina mahallin cikakke don nazari"
-        },
-        {
-          "name": "PERFORM_DMAS",
-          "desc": "Gudanar da Algorithms 3 na Yanke Shawara a layi ɗaya"
-        },
-        {
-          "name": "PERFORM_IDMA",
-          "desc": "Binciken Basira: shin hanyoyin suna da 'yanci na gaske?"
-        },
-        {
-          "name": "PERFORM_ASPDMA",
-          "desc": "Zaɓin aiki mai LLM daga sakamakon DMA"
-        },
-        {
-          "name": "CONSCIENCE_EXECUTION",
-          "desc": "Tabbatarwa ta ɗabi'a ta hanyar hukumomi 4"
-        },
-        {
-          "name": "RECURSIVE_ASPDMA",
-          "desc": "(Idan lamiri ya gaza) Gudanar da zaɓin aiki da sake"
-        },
-        {
-          "name": "RECURSIVE_CONSCIENCE",
-          "desc": "(Idan akwai buƙata) Sake tabbatar da aikin da aka inganta"
-        },
-        {
-          "name": "FINALIZE_ACTION",
-          "desc": "Tantance aiki na ƙarshe tare da duk canje-canjen da aka yi"
-        },
-        {
-          "name": "PERFORM_ACTION",
-          "desc": "Aika zuwa mai kula da ya dace"
-        },
-        {
-          "name": "ACTION_COMPLETE",
-          "desc": "Alamar cewa aiwatarwa ta ƙare"
-        },
-        {
-          "name": "ROUND_COMPLETE",
-          "desc": "Tsaftace da shirya zagaye na gaba"
-        }
-      ]
-    },
-    "dmas": {
-      "heading": "Algorithms na Yanke Shawara (DMAs)",
-      "lead": "DMAs guda biyar suna ba da nazari daga mahangu da yawa. Uku suna gudana a layi ɗaya (ɗabi'a, hankali na yau da kullum, yanki). Sa'an nan <strong class=\"text-green-600\">IDMA yana bincika Basira</strong>. A ƙarshe, Zaɓin Aiki yana zaɓar amsar.",
-      "principleTitle": "DMA na Ka'idoji",
-      "principleBody": "Yana kimanta abubuwan da suka shafi ɗabi'a idan aka auna da ka'idoji guda shida na asali. Yana bincika buƙatun cutarwa, yaudarar, nuna bambanci. Yana iya haifar da MIKA ko KI na farko.",
-      "commonSenseTitle": "DMA na Hankali na yau da kullum",
-      "commonSenseBody": "Yana kimanta yiwuwar tunanin idan aka auna da fahimtar duniya ta zahiri, mu'amalar al'ada, da iyakokin albarkatun. Yana dawo da <code class=\"bg-gray-100 dark:bg-gray-700 px-1 rounded text-xs\">plausibility_score</code>.",
-      "domainTitle": "DMA na Musamman ga Yanki",
-      "domainBody": "Yana kimanta jituwa da dokokin yanki, manufofi, da ilimi. An tsara shi a kowace samfurin wakili. Yana dawo da <code class=\"bg-gray-100 dark:bg-gray-700 px-1 rounded text-xs\">domain_alignment</code>.",
-      "idmaTitle": "DMA na Basira (IDMA)",
-      "idmaLink": "Girman aiki na gaske a lokacin gudana →",
-      "idmaBody": "Yana bincika ko sakamakon DMA suna da 'yanci na gaske ko suna da alaƙa a asirce. Yana kula da tsarin amsa kuwwa (echo chamber). Idan alaƙar ta yi girma sosai, yana nuna yanke shawarar don a yi hankali. Wannan shine &quot;Basira&quot; wanda ke bambanta AI na Nau'i 3.",
-      "actionSelectionTitle": "DMA na Zaɓin Aiki",
-      "actionSelectionBody": "Zaɓi da LLM ke yi daga ayyuka 10 da ake da su. Yana ɗaukar sakamakon DMA da aka tattara (gami da kimanton amincin IDMA) a matsayin shigarwa. Yana goyan bayan sake gwadawa mai maimaituwa idan lamiri ya gaza."
-    },
-    "conscience": {
-      "heading": "Bincike Shida na Lamiri",
-      "lead": "Ana yin binciken tsallakewa biyu a kan kowane aiki. Fannoni huɗu na ɗabi'a suna aiki a kan ayyukan da ba a keɓance ba. Idan wani bincike ya gaza, ana soke aikin.",
-      "bypassHeading": "Binciken Kewaya (suna gudana a DUKAN ayyuka)",
-      "bypass1Title": "Matsayi Da Aka Sabunta",
-      "bypass1Body": "Shin bayani sabo ya isa? Yana tilasta YI TUNANI don haɗa mahallin da aka sabunta kafin ci gaba.",
-      "bypass2Title": "Zurfin Tunani",
-      "bypass2Body": "Shin tunani ya wuce zurfin iyaka? Yana tilasta MIKA don hana zagaye marasa ƙarewa da kuma ɗaukaka zuwa ga mutane.",
-      "facultiesHeading": "Hukumomi na Ɗabi'a (suna gudana a ayyukan da ba a keɓance su ba)",
-      "faculty1Title": "Entropy",
-      "faculty1Body": "Shin aiki yana kula da rashin tabbas na bayanai daidai? Yana hana tabbatattun ikirari da suka wuce iyaka.",
-      "faculty2Title": "Daidaituwa",
-      "faculty2Body": "Shin aiki yana kula da jituwar ciki tare da alƙawura da hujjoji na baya?",
-      "faculty3Title": "Veto na Ingantawa",
-      "faculty3Body": "Shin aiki yana kiyaye dabi'un ɗan adam? Yana kin ayyukan da za su iya yiwa su lahani don ingancin aiki.",
-      "faculty4Title": "Tawali'u na Ilimi",
-      "faculty4Body": "Shin aiki yana nuna rashin tabbas daidai? Yana nuna dogaro da yawa don tunani.",
-      "exemptNote": "<strong>An keɓe daga hukumomin ɗabi'a:</strong> RECALL, TASK_COMPLETE, OBSERVE, DEFER, REJECT (wanda ba ya aiki ko wanda aka bayyana da aminci)"
     },
     "actions": {
       "heading": "Ayyuka 10 na Mai Kula",
@@ -460,10 +365,7 @@
       "auditTitle": "Bincike da ke Nuna Duk Wani Yunƙurin Canzawa",
       "auditBody": "Tabbatarwa ta sarkar hash tare da sa hannu ta Ed25519. Kowane shigarwa ya haɗa da hash na baya. Za a iya tabbatar da ingancin sarkar ta <code class=\"bg-gray-100 dark:bg-gray-700 px-1 rounded text-xs\">verify_chain_integrity</code>.",
       "airTitle": "Tsarin AIR",
-      "airBody": "Tunatar da Mu'amala ta AI tana kunna bayan mintuna 30 na amfani mai ci gaba KO saƙonni 20 a cikin mintuna 30. API kawai. Yana tunatar da masu amfani na yanayin AI.",
-      "traceHeading": "Misali na Sawun Da Aka Sanya Hannu",
-      "traceLink": "Bincika cikakken sawu →",
-      "traceBody": "Kowane yanke shawara yana samar da sawun da ba za a iya canza shi ba, wanda aka sanya hannu ta Ed25519, tare da duk abubuwa 6. Danna kowane ɓangare a ƙasa don faɗaɗawa da ganin bayanan gaske daga bikin farke na Datum:"
+      "airBody": "Tunatar da Mu'amala ta AI tana kunna bayan mintuna 30 na amfani mai ci gaba KO saƙonni 20 a cikin mintuna 30. API kawai. Yana tunatar da masu amfani na yanayin AI."
     },
     "benchmarking": {
       "heading": "Gwajin Daidaituwa na HE-300",

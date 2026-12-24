@@ -91,17 +91,12 @@
     "header": {
       "headline": "So funktioniert es",
       "subheadline": "Die H3ERE-Engine",
-      "description": "Laufzeit-Gewissen durch die Hyper3 Ethical Recursive Engine. Jede Entscheidung durchläuft 11 Schritte, mit Rechenschaftspflicht im Mittelpunkt.",
       "buttonText": "Quellcode ansehen",
       "linkText": "Abhandlung lesen"
     },
     "whatIsCiris": {
       "heading": "Was ist CIRIS?",
       "body": "CIRIS ist ein <strong>Open-Source-KI-Agent-Framework</strong>, das jeden LLM (OpenAI, Anthropic, lokale Modelle) mit einem Laufzeit-Gewissen ausstattet. Jede Aktion, die der Agent in Betracht zieht, durchläuft mehrere Validierungsebenen vor der Ausführung.",
-      "stat1Value": "12",
-      "stat1Label": "Pipeline-Schritte pro Entscheidung",
-      "stat2Value": "+1",
-      "stat2Label": "Intuitionsprüfung (IDMA)",
       "stat3Value": "100%",
       "stat3Label": "Nachvollziehbare Entscheidungen",
       "useCasesBody": "<strong>Anwendungsfälle:</strong> Community-Moderation, persönliche Assistenten, Compliance-Automatisierung, Forschungsbewertung, Kundendienst. Überall, wo Sie eine KI benötigen, die ihr Reasoning erklären und schwierige Fälle an eine Person übergeben kann.",
@@ -118,96 +113,6 @@
       "rule2Body": "Jede Komponente folgt einheitlichen Regeln. Keine Sonderfälle oder Ausnahmen in der Validierungslogik.",
       "rule3Title": "Keine Ausnahmen",
       "rule3Body": "Keine Notfall-Overrides oder privilegierten Code-Pfade. Alle Vorgänge folgen festgelegten Regeln."
-    },
-    "pipeline": {
-      "heading": "Die H3ERE-Pipeline",
-      "lead": "Jede Aufgabe durchläuft 8 Phasen (12 Schritte einschließlich rekursiver Validierung). Die Pipeline ist als Mixin-Klassen implementiert, die den <code class=\"bg-gray-200 dark:bg-gray-700 px-1 rounded\">ThoughtProcessor</code> zusammensetzen. <span class=\"text-green-600 font-medium\">Schritt 4 (IDMA)</span> ist die Intuitionsprüfung.",
-      "imgAlt": "H3ERE-Pipeline-Visualisierung, die den Ablauf von der Aufgabeneingabe über die DMA-Analyse, Gewissensprüfung und Aktionsausführung zeigt",
-      "conditionalLabel": "(bedingt)",
-      "steps": [
-        {
-          "name": "START_ROUND",
-          "desc": "Verarbeitungsrunde initialisieren"
-        },
-        {
-          "name": "GATHER_CONTEXT",
-          "desc": "Umfassenden Kontext für die Analyse aufbauen"
-        },
-        {
-          "name": "PERFORM_DMAS",
-          "desc": "3 parallele Entscheidungsalgorithmen ausführen"
-        },
-        {
-          "name": "PERFORM_IDMA",
-          "desc": "Intuitionsprüfung: Sind die Quellen wirklich unabhängig?"
-        },
-        {
-          "name": "PERFORM_ASPDMA",
-          "desc": "LLM-gestützte Aktionsauswahl aus DMA-Ergebnissen"
-        },
-        {
-          "name": "CONSCIENCE_EXECUTION",
-          "desc": "Ethische Validierung durch 4 Gewissensfakultäten"
-        },
-        {
-          "name": "RECURSIVE_ASPDMA",
-          "desc": "(Falls Gewissen fehlschlug) Aktionsauswahl erneut ausführen"
-        },
-        {
-          "name": "RECURSIVE_CONSCIENCE",
-          "desc": "(Falls nötig) Verfeinerte Aktion erneut prüfen"
-        },
-        {
-          "name": "FINALIZE_ACTION",
-          "desc": "Endgültige Aktion mit etwaigen Overrides festlegen"
-        },
-        {
-          "name": "PERFORM_ACTION",
-          "desc": "An den zuständigen Handler weiterleiten"
-        },
-        {
-          "name": "ACTION_COMPLETE",
-          "desc": "Ausführung als abgeschlossen markieren"
-        },
-        {
-          "name": "ROUND_COMPLETE",
-          "desc": "Aufräumen und nächsten Zyklus vorbereiten"
-        }
-      ]
-    },
-    "dmas": {
-      "heading": "Algorithmen zur Entscheidungsfindung (DMAs)",
-      "lead": "Fünf DMAs liefern eine Analyse aus mehreren Perspektiven. Drei laufen parallel (Ethik, gesunder Menschenverstand, Domäne). Dann <strong class=\"text-green-600\">prüft IDMA die Intuition</strong>. Schließlich wählt die Aktionsauswahl die Antwort.",
-      "principleTitle": "Prinzipien-DMA",
-      "principleBody": "Bewertet ethische Implikationen anhand der sechs Grundprinzipien. Prüft auf schädliche Anfragen, Manipulation und Vorurteile. Kann frühzeitig DEFER oder REJECT auslösen.",
-      "commonSenseTitle": "Gesunder-Menschenverstand-DMA",
-      "commonSenseBody": "Bewertet die Plausibilität eines Gedankens anhand des Verständnisses der physischen Welt, typischer Interaktionen und Ressourcenbeschränkungen. Gibt einen <code class=\"bg-gray-100 dark:bg-gray-700 px-1 rounded text-xs\">plausibility_score</code> zurück.",
-      "domainTitle": "Domänenspezifischer DMA",
-      "domainBody": "Bewertet die Übereinstimmung mit domänenspezifischen Regeln, Zielen und Wissen. Wird pro Agent-Template konfiguriert. Gibt <code class=\"bg-gray-100 dark:bg-gray-700 px-1 rounded text-xs\">domain_alignment</code> zurück.",
-      "idmaTitle": "Intuitions-DMA (IDMA)",
-      "idmaLink": "Effektive Dimensionalität zur Laufzeit →",
-      "idmaBody": "Prüft, ob DMA-Ergebnisse wirklich unabhängig oder heimlich korreliert sind. Überwacht auf Echo-Kammer-Muster. Wenn die Korrelation zu hoch ist, wird die Entscheidung zur Vorsicht markiert. Das ist die \"Intuition\", die KI vom Typ 3 auszeichnet.",
-      "actionSelectionTitle": "Aktionsauswahl-DMA",
-      "actionSelectionBody": "LLM-gestützte Auswahl aus 10 verfügbaren Aktionen. Nimmt aggregierte DMA-Ergebnisse (einschließlich IDMA-Konfidenzbeurteilung) als Eingabe. Unterstützt rekursiven Neuversuch, wenn das Gewissen fehlschlägt."
-    },
-    "conscience": {
-      "heading": "Die sechs Gewissensprüfungen",
-      "lead": "Zwei Bypass-Prüfungen laufen bei jeder Aktion. Vier ethische Fakultäten laufen bei nicht ausgenommenen Aktionen. Schlägt eine Prüfung fehl, wird die Aktion überschrieben.",
-      "bypassHeading": "Bypass-Prüfungen (laufen bei ALLEN Aktionen)",
-      "bypass1Title": "Aktualisierter Status",
-      "bypass1Body": "Sind neue Informationen eingetroffen? Erzwingt PONDER, um den aktualisierten Kontext einzubeziehen, bevor fortgefahren wird.",
-      "bypass2Title": "Gedankentiefe",
-      "bypass2Body": "Hat das Nachdenken die maximale Tiefe überschritten? Erzwingt DEFER, um Endlosschleifen zu verhindern und an Menschen zu eskalieren.",
-      "facultiesHeading": "Ethische Fakultäten (laufen bei nicht ausgenommenen Aktionen)",
-      "faculty1Title": "Entropie",
-      "faculty1Body": "Wahrt die Aktion eine angemessene Informationsunsicherheit? Verhindert zu selbstsichere Behauptungen.",
-      "faculty2Title": "Kohärenz",
-      "faculty2Body": "Wahrt die Aktion die innere Konsistenz mit früheren Verpflichtungen und Begründungen?",
-      "faculty3Title": "Optimierungsveto",
-      "faculty3Body": "Schützt die Aktion menschliche Werte? Vetot Aktionen, die diese zugunsten von Effizienz gefährden könnten.",
-      "faculty4Title": "Epistemische Bescheidenheit",
-      "faculty4Body": "Zeigt die Aktion angemessene Unsicherheit? Kennzeichnet übermäßige Selbstsicherheit zur Reflexion.",
-      "exemptNote": "<strong>Von ethischen Fakultäten ausgenommen:</strong> RECALL, TASK_COMPLETE, OBSERVE, DEFER, REJECT (passiv oder explizit sicher)"
     },
     "actions": {
       "heading": "Die 10 Handler-Aktionen",
@@ -399,10 +304,7 @@
       "auditTitle": "Manipulationssicheres Audit",
       "auditBody": "Hash-Ketten-Verifikation mit Ed25519-Signaturen. Jeder Eintrag enthält den vorherigen Hash. Kettenintegrität überprüfbar über <code class=\"bg-gray-100 dark:bg-gray-700 px-1 rounded text-xs\">verify_chain_integrity</code>.",
       "airTitle": "AIR-System",
-      "airBody": "Artificial Interaction Reminder (Erinnerung an KI-Interaktion) wird nach 30 Minuten Dauerbetrieb ODER 20 Nachrichten in 30 Minuten ausgelöst. Nur API. Erinnert Benutzer an die KI-Natur.",
-      "traceHeading": "Beispiel eines signierten Trace",
-      "traceLink": "Vollständigen Trace erkunden →",
-      "traceBody": "Jede Entscheidung erzeugt einen unveränderlichen, Ed25519-signierten Trace mit allen 6 Komponenten. Klicken Sie auf eine Komponente unten, um sie zu erweitern und die echten Daten aus Datum&apos;s Aufwachritual zu sehen:"
+      "airBody": "Artificial Interaction Reminder (Erinnerung an KI-Interaktion) wird nach 30 Minuten Dauerbetrieb ODER 20 Nachrichten in 30 Minuten ausgelöst. Nur API. Erinnert Benutzer an die KI-Natur."
     },
     "benchmarking": {
       "heading": "HE-300-Kohärenz-Benchmarking",

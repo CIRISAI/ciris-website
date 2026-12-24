@@ -152,17 +152,12 @@
     "header": {
       "headline": "Bí Ó Ṣe Ń Ṣiṣẹ́",
       "subheadline": "Ẹ̀rọ H3ERE",
-      "description": "ẸRÍ-ỌKÀN àkókò-ṣiṣẹ́ nípa Hyper3 Ethical Recursive Engine. Gbogbo ìpinnu ń ṣàn kọjá àwọn ìgbésẹ̀ 11 pẹ̀lú ìjíyìn ní àárín.",
       "buttonText": "Wò Orísun",
       "linkText": "Ka Ìwé-Ẹ̀kọ́ Náà"
     },
     "whatIsCiris": {
       "heading": "Kíni CIRIS?",
       "body": "CIRIS jẹ́ <strong>ètò aṣojú AI tí orísun-rẹ̀ ṣí sílẹ̀</strong> tó ń dì mọ́ LLM èyíkèyí (OpenAI, Anthropic, àwọn àwòrán ìbílẹ̀) pẹ̀lú ẹrí-ọkàn àkókò-ṣiṣẹ́. Gbogbo ìgbésẹ̀ tí aṣojú ń ronú rẹ̀ ń kọjá àwọn ìpele ìṣàyẹ̀wò pọ̀ ṣáájú ìṣẹ̀dá.",
-      "stat1Value": "12",
-      "stat1Label": "Àwọn ìgbésẹ̀ ìtò-iṣẹ́ fún ìpinnu kọ̀ọ̀kan",
-      "stat2Value": "+1",
-      "stat2Label": "Àyẹ̀wò ìmọ̀lára (IDMA)",
       "stat3Value": "100%",
       "stat3Label": "Àwọn ìpinnu tí a lè ṣàyẹ̀wò",
       "useCasesBody": "<strong>Àwọn ìlò:</strong> Ìṣàkóso àwùjọ, olùrànwọ́ ti ara ẹni, ìmúṣẹ àwọn ìlànà, ìṣàyẹ̀wò ìwádìí, iṣẹ́ onígbọ̀wọ́. Níbikíbi tí o bá nílò AI tó lè ṣàlàyé ìpinnu rẹ̀ tí ó sì lè fi àwọn ọ̀ràn tó le jù lọ lélẹ̀ fún ènìyàn.",
@@ -179,96 +174,6 @@
       "rule2Body": "Gbogbo apá ń tẹ̀lé àwọn òfin tó ní ìbámu. Kò sí àwọn ọ̀ràn pàtó tàbí àwọn ìyàsọ́tọ̀ nínú ọ̀gbọ́n ìṣàyẹ̀wò.",
       "rule3Title": "Kò sí Àwọn Àfikún Pàtó",
       "rule3Body": "Kò sí àwọn àsòtẹ́lẹ̀ ìpáàdé pàtó tàbí àwọn ọ̀nà kóòdù amọ̀ja. Gbogbo iṣẹ́ ń tẹ̀lé àwọn òfin tí a ti gbé kalẹ̀."
-    },
-    "pipeline": {
-      "heading": "ÌTÒ IṢẸ́ H3ERE",
-      "lead": "Gbogbo iṣẹ́ ń ṣàn kọjá àwọn ìpele 8 (àwọn ìgbésẹ̀ 12 pẹ̀lú ìṣàyẹ̀wò àtúntò). Ìtò-iṣẹ́ náà ni a ṣe bí àwọn ìpele mixin tó ń so <code class=\"bg-gray-200 dark:bg-gray-700 px-1 rounded\">ThoughtProcessor</code> pọ̀. <span class=\"text-green-600 font-medium\">Ìgbésẹ̀ 4 (IDMA)</span> jẹ́ àyẹ̀wò ìmọ̀lára.",
-      "imgAlt": "Àwòrán ÌTÒ IṢẸ́ H3ERE tó ń fihàn ìṣàn láti ìgbewọlé iṣẹ́ kọjá ìtúpalẹ̀ DMA, ìṣàyẹ̀wò ẹrí-ọkàn, àti ìṣẹ̀dá ìgbésẹ̀",
-      "conditionalLabel": "(tó dá lórí ipò)",
-      "steps": [
-        {
-          "name": "START_ROUND",
-          "desc": "Bẹ̀rẹ̀ ìyíká ìṣiṣẹ́"
-        },
-        {
-          "name": "GATHER_CONTEXT",
-          "desc": "Kọ́ àyíká tó pé fún ìtúpalẹ̀"
-        },
-        {
-          "name": "PERFORM_DMAS",
-          "desc": "Ṣe àwọn Algorítìmù Ìpinnu 3 tó ń ṣiṣẹ́ papọ̀"
-        },
-        {
-          "name": "PERFORM_IDMA",
-          "desc": "Àyẹ̀wò ìmọ̀lára: ṣé àwọn orísun jẹ́ ìmọ̀ àìgbára-jọ níjẹ?"
-        },
-        {
-          "name": "PERFORM_ASPDMA",
-          "desc": "Yíyàn iṣẹ́ tó jẹ́ agbára-LLM láti àwọn àbájáde DMA"
-        },
-        {
-          "name": "CONSCIENCE_EXECUTION",
-          "desc": "Ìṣàyẹ̀wò ìwà-rere nípa àwọn ẹ̀ka mẹ́rin"
-        },
-        {
-          "name": "RECURSIVE_ASPDMA",
-          "desc": "(Bí ẹrí-ọkàn bá kùnà) Tún ṣe yíyàn iṣẹ́"
-        },
-        {
-          "name": "RECURSIVE_CONSCIENCE",
-          "desc": "(Bí o bá jẹ́ pé) Tún ṣàyẹ̀wò ìgbésẹ̀ tí a ti mọ̀"
-        },
-        {
-          "name": "FINALIZE_ACTION",
-          "desc": "Pinnu ìgbésẹ̀ ìkẹyìn pẹ̀lú àwọn àtúnṣe tó wà"
-        },
-        {
-          "name": "PERFORM_ACTION",
-          "desc": "Rán sí olùdarí tó yẹ"
-        },
-        {
-          "name": "ACTION_COMPLETE",
-          "desc": "Ṣàmì ìṣẹ̀dá gẹ́gẹ́ bí ó ti parí"
-        },
-        {
-          "name": "ROUND_COMPLETE",
-          "desc": "Mọ́ àyíká kí o sì múra fún ìyíká tókàn"
-        }
-      ]
-    },
-    "dmas": {
-      "heading": "Àwọn Algorítìmù Ìpinnu (DMAs)",
-      "lead": "Àwọn DMA márùn-ún ń pèsè ìtúpalẹ̀ ọ̀pọ̀lọpọ̀ ìhàngún. Mẹ́ta ń ṣiṣẹ́ papọ̀ (ìwà-rere, ọgbọ́n inú, àgbègbè). Lẹ́yìn náà <strong class=\"text-green-600\">IDMA ń ṣàyẹ̀wò ìmọ̀lára</strong>. Ní ìkẹyìn, yíyàn iṣẹ́ ń yan ìdáhùn.",
-      "principleTitle": "DMA Ìlànà",
-      "principleBody": "Ń ṣàyẹ̀wò àwọn ẹ̀ka ìwà-rere lòdì sí àwọn ìlànà ìpilẹ̀ mẹ́fà. Ń ṣàyẹ̀wò bóyá ìbéèrè ń ṣe ipalára, ṣàgbèrù, tàbí ń ṣe àyàsọtọ̀. Lè mú DEFER tàbí REJECT wọlé ní ìpele kékeré.",
-      "commonSenseTitle": "DMA ỌGBỌ́N INÚ",
-      "commonSenseBody": "Ń ṣàyẹ̀wò ọgbọ́n ìrònú lòdì sí ìmọ̀ ayé àiyè àwọn nǹkan, àwọn ìbáṣepọ̀ àfojúsọ́nà, àti àwọn ìdíwọ̀ àwọn ohun àmúlò. Ń padà pẹ̀lú <code class=\"bg-gray-100 dark:bg-gray-700 px-1 rounded text-xs\">plausibility_score</code>.",
-      "domainTitle": "DMA Tó Jẹmọ́ Àgbègbè",
-      "domainBody": "Ń ṣàyẹ̀wò ìbámu pẹ̀lú àwọn òfin àgbègbè pàtó, àwọn àfojúsùn, àti ìmọ̀. A ṣe ìṣètò rẹ̀ fún àwòrán aṣojú kọ̀ọ̀kan. Ń padà pẹ̀lú <code class=\"bg-gray-100 dark:bg-gray-700 px-1 rounded text-xs\">domain_alignment</code>.",
-      "idmaTitle": "DMA Ìmọ̀lára (IDMA)",
-      "idmaLink": "Iye àwọn ìwọ̀n tó ń ṣiṣẹ́ ní àkókò ṣiṣẹ́ →",
-      "idmaBody": "Ń ṣàyẹ̀wò bóyá àwọn àbájáde DMA jẹ́ ìmọ̀ àìgbára-jọ níjẹ tàbí bóyá wọ́n ní ìsopọ̀ pamọ́. Ń ṣọ́ra fún àwọn àṣà ìyàrá ìró-padà. Bí ìsopọ̀ bá ga jù, ó ń ṣàmì ìpinnu fún ìṣọ̀ra. Èyí ni &quot;ìmọ̀lára&quot; tó ń yàtọ̀ AI Irú 3.",
-      "actionSelectionTitle": "DMA YÍYÀN IṢẸ́",
-      "actionSelectionBody": "Yíyàn agbára-LLM láti àwọn iṣẹ́ 10 tó wà. Ń lo àwọn àbájáde DMA àpapọ̀ (pẹ̀lú ìṣàyẹ̀wò ìgbẹ́kẹ̀lé IDMA) gẹ́gẹ́ bí ìgbèwọlé. Ń ṣàtilẹ̀yìn fún ìgbìyànjù àtúntò bí ẹrí-ọkàn bá kùnà."
-    },
-    "conscience": {
-      "heading": "Àwọn Àyẹ̀wò ẸRÍ-ỌKÀN Mẹ́fà",
-      "lead": "Àwọn àyẹ̀wò ìfófo méjì ń ṣiṣẹ́ lórí gbogbo ìgbésẹ̀. Àwọn ẹ̀ka ìwà-rere mẹ́rin ń ṣiṣẹ́ lórí àwọn ìgbésẹ̀ tí kò lókùnrin. Bí àyẹ̀wò èyíkèyí bá kùnà, a ń gbógun ti ìgbésẹ̀ náà.",
-      "bypassHeading": "Àwọn Àyẹ̀wò Ìfófo (ń ṣiṣẹ́ lórí GBOGBO àwọn ìgbésẹ̀)",
-      "bypass1Title": "Ipò Tuntun",
-      "bypass1Body": "Ṣé ìròyìn tuntun ti dé? Ń fi PONDER mú láti fi ÀYÍKÁ tuntun kún ìrònú rẹ̀ kí ó tó bá a lọ síwájú.",
-      "bypass2Title": "Ijinlẹ̀ Ìrònú",
-      "bypass2Body": "Ṣé ìrònú ti jù ìjìnlẹ̀ tó pọ̀ jù lọ? Ń fi DEFER mú láti dènà àwọn ìyípo àìníkan àti gbéga sí ẹdá ènìyàn.",
-      "facultiesHeading": "Àwọn Ẹ̀ka Ìwà-Rere (ń ṣiṣẹ́ lórí àwọn ìgbésẹ̀ tí kò lókùnrin)",
-      "faculty1Title": "Ìdarúdàpọ̀",
-      "faculty1Body": "Ṣé ìgbésẹ̀ náà ń ṣàbójútó àìdámọ̀ ìròyìn tó yẹ? Ń dènà àwọn ìgbẹ́kẹ̀lé tí ó ga jù.",
-      "faculty2Title": "ÌBÁRAMU",
-      "faculty2Body": "Ṣé ìgbésẹ̀ náà ń ṣàbójútó ìbámu inú pẹ̀lú àwọn ìfaramọ̀ àti àwọn ìdí ṣáájú?",
-      "faculty3Title": "Fífọwọ́ Dúró Ìmúnilọ́wọ̀",
-      "faculty3Body": "Ṣé ìgbésẹ̀ náà ń ṣàbójútó àwọn iye ẹdá ènìyàn? Ń fọwọ́ dúró àwọn ìgbésẹ̀ tó lè ba wọn jẹ́ nítorí ìmúnilọ́wọ̀.",
-      "faculty4Title": "ÌRẸ̀LẸ̀ ÌMỌ̀",
-      "faculty4Body": "Ṣé ìgbésẹ̀ náà ń ṣàfihàn àìdámọ̀ tó yẹ? Ń ṣàmì ìgbẹ́kẹ̀lé tí ó ga jù fún ìtúpalẹ̀.",
-      "exemptNote": "<strong>Tí a yọ kúrò nínú àwọn ẹ̀ka ìwà-rere:</strong> RECALL, TASK_COMPLETE, OBSERVE, DEFER, REJECT (àìdásí tàbí aláàbò ní gbangba)"
     },
     "actions": {
       "heading": "Àwọn Ìgbésẹ̀ Olùdarí 10",
@@ -460,10 +365,7 @@
       "auditTitle": "Àgbéjẹ̀wò Tó Ṣèdíwọ̀ fún Ìyípadà",
       "auditBody": "Ìṣàyẹ̀wò ẹ̀wọ̀n hash pẹ̀lú àwọn fọwọ́sí Ed25519. Ìforúkọsílẹ̀ kọ̀ọ̀kan ní hash tí ó ṣáájú nínú. Ìdúróṣinṣin ẹ̀wọ̀n ṣeéṣàyẹ̀wò nípa <code class=\"bg-gray-100 dark:bg-gray-700 px-1 rounded text-xs\">verify_chain_integrity</code>.",
       "airTitle": "Ètò AIR",
-      "airBody": "Ìrántí Ìbáṣepọ̀ Ẹ̀rọ ń mú ṣiṣẹ́ lẹ́yìn ìlò àtẹnudẹnu ìṣẹ́jú 30 TÀBÍ àwọn ìránṣẹ́ 20 nínú ìṣẹ́jú 30. API nìkan. Ń rántí àwọn olùmúlò nípa irú AI náà.",
-      "traceHeading": "Àpẹẹrẹ Ìtọpà Tí A Fọwọ́sí",
-      "traceLink": "Ṣàwárí ìtọpà kíkún →",
-      "traceBody": "Ìpinnu kọ̀ọ̀kan ń ṣe ìtọpà tí kò ṣeéyípadà, tí a fọwọ́sí pẹ̀lú Ed25519, pẹ̀lú gbogbo àwọn apá 6. Tẹ apá èyíkèyí ní ìsàlẹ̀ láti fẹ̀ hàn kí o sì rí dátà gidi láti àsà ìjí Datum:"
+      "airBody": "Ìrántí Ìbáṣepọ̀ Ẹ̀rọ ń mú ṣiṣẹ́ lẹ́yìn ìlò àtẹnudẹnu ìṣẹ́jú 30 TÀBÍ àwọn ìránṣẹ́ 20 nínú ìṣẹ́jú 30. API nìkan. Ń rántí àwọn olùmúlò nípa irú AI náà."
     },
     "benchmarking": {
       "heading": "Ìwọ̀n ÌBÁRAMU HE-300",

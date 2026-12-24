@@ -91,17 +91,12 @@
     "header": {
       "headline": "작동 방식",
       "subheadline": "H3ERE 엔진",
-      "description": "Hyper3 Ethical Recursive Engine을 통한 실시간 양심. 모든 결정은 11단계를 거치며, 책임이 핵심에 있습니다.",
       "buttonText": "소스 보기",
       "linkText": "논문 읽기"
     },
     "whatIsCiris": {
       "heading": "CIRIS란 무엇인가요?",
       "body": "CIRIS는 모든 LLM(OpenAI, Anthropic, 로컬 모델)을 실시간 양심으로 감싸는 <strong>오픈소스 AI 에이전트 프레임워크</strong>입니다. 에이전트가 고려하는 모든 행동은 실행 전에 여러 검증 단계를 거칩니다.",
-      "stat1Value": "12",
-      "stat1Label": "결정당 파이프라인 단계 수",
-      "stat2Value": "+1",
-      "stat2Label": "직관 검사 (IDMA)",
       "stat3Value": "100%",
       "stat3Label": "감사 가능한 결정",
       "useCasesBody": "<strong>활용 사례:</strong> 커뮤니티 관리, 개인 비서, 컴플라이언스 자동화, 연구 평가, 고객 서비스. AI가 자신의 추론을 설명하고 어려운 문제를 사람에게 넘길 수 있어야 하는 모든 곳.",
@@ -118,96 +113,6 @@
       "rule2Body": "모든 구성 요소는 일관된 규칙을 따릅니다. 검증 로직에는 특수한 경우나 예외가 없습니다.",
       "rule3Title": "예외 없음",
       "rule3Body": "긴급 재정의나 특권 코드 경로가 없습니다. 모든 작업은 정해진 규칙을 따릅니다."
-    },
-    "pipeline": {
-      "heading": "H3ERE 파이프라인",
-      "lead": "모든 작업은 8단계(재귀 검증 포함 12단계)를 거칩니다. 파이프라인은 <code class=\"bg-gray-200 dark:bg-gray-700 px-1 rounded\">ThoughtProcessor</code>를 구성하는 믹스인 클래스로 구현됩니다. <span class=\"text-green-600 font-medium\">4단계(IDMA)</span>는 직관 검사입니다.",
-      "imgAlt": "H3ERE 파이프라인 시각화 - 작업 입력부터 DMA 분석, 양심 검증, 행동 실행까지의 흐름을 보여줍니다",
-      "conditionalLabel": "(조건부)",
-      "steps": [
-        {
-          "name": "START_ROUND",
-          "desc": "처리 라운드 초기화"
-        },
-        {
-          "name": "GATHER_CONTEXT",
-          "desc": "분석을 위한 종합적인 컨텍스트 구성"
-        },
-        {
-          "name": "PERFORM_DMAS",
-          "desc": "3개의 병렬 의사결정 알고리즘 실행"
-        },
-        {
-          "name": "PERFORM_IDMA",
-          "desc": "직관 검사: 출처가 진정으로 독립적인가?"
-        },
-        {
-          "name": "PERFORM_ASPDMA",
-          "desc": "DMA 결과를 바탕으로 LLM 기반 행동 선택"
-        },
-        {
-          "name": "CONSCIENCE_EXECUTION",
-          "desc": "4가지 기능을 통한 윤리 검증"
-        },
-        {
-          "name": "RECURSIVE_ASPDMA",
-          "desc": "(양심 검사 실패 시) 행동 선택 재실행"
-        },
-        {
-          "name": "RECURSIVE_CONSCIENCE",
-          "desc": "(필요 시) 정제된 행동 재검증"
-        },
-        {
-          "name": "FINALIZE_ACTION",
-          "desc": "재정의 사항을 포함한 최종 행동 결정"
-        },
-        {
-          "name": "PERFORM_ACTION",
-          "desc": "적절한 핸들러로 발송"
-        },
-        {
-          "name": "ACTION_COMPLETE",
-          "desc": "실행 완료 표시"
-        },
-        {
-          "name": "ROUND_COMPLETE",
-          "desc": "정리 및 다음 사이클 준비"
-        }
-      ]
-    },
-    "dmas": {
-      "heading": "의사결정 알고리즘 (DMA)",
-      "lead": "다섯 개의 DMA가 다각도 분석을 제공합니다. 세 개가 병렬로 실행됩니다(윤리, 상식, 도메인). 그다음 <strong class=\"text-green-600\">IDMA가 직관을 검사합니다</strong>. 마지막으로 행동 선택이 응답을 결정합니다.",
-      "principleTitle": "원칙 DMA",
-      "principleBody": "여섯 가지 기본 원칙에 대해 윤리적 함의를 평가합니다. 해로운 요청, 조작, 편견을 확인합니다. 조기 DEFER 또는 REJECT를 발동할 수 있습니다.",
-      "commonSenseTitle": "상식 DMA",
-      "commonSenseBody": "물리적 세계에 대한 이해, 일반적인 상호작용, 자원 제약에 비추어 사고의 타당성을 평가합니다. <code class=\"bg-gray-100 dark:bg-gray-700 px-1 rounded text-xs\">plausibility_score</code>를 반환합니다.",
-      "domainTitle": "도메인 특정 DMA",
-      "domainBody": "도메인별 규칙, 목표, 지식과의 일치성을 평가합니다. 에이전트 템플릿별로 설정됩니다. <code class=\"bg-gray-100 dark:bg-gray-700 px-1 rounded text-xs\">domain_alignment</code>를 반환합니다.",
-      "idmaTitle": "직관 DMA (IDMA)",
-      "idmaLink": "런타임 유효 차원수 →",
-      "idmaBody": "DMA 결과가 진정으로 독립적인지 또는 몰래 상관관계가 있는지 확인합니다. 에코챔버 패턴을 모니터링합니다. 상관관계가 너무 높으면 결정에 주의 표시를 합니다. 이것이 Type 3 AI를 구분하는 &quot;직관&quot;입니다.",
-      "actionSelectionTitle": "작업 선택 DMA",
-      "actionSelectionBody": "10가지 가능한 행동에서 LLM 기반으로 선택합니다. IDMA 신뢰도 평가를 포함한 집계된 DMA 결과를 입력으로 받습니다. 양심 검사 실패 시 재시도를 지원합니다."
-    },
-    "conscience": {
-      "heading": "여섯 가지 양심 검사",
-      "lead": "두 개의 우회 검사가 모든 행동에 실행됩니다. 네 개의 윤리 기능이 면제되지 않은 행동에 실행됩니다. 어떤 검사라도 실패하면 해당 행동이 재정의됩니다.",
-      "bypassHeading": "우회 검사 (모든 행동에 실행)",
-      "bypass1Title": "업데이트된 상태",
-      "bypass1Body": "새 정보가 도착했나요? 진행 전에 업데이트된 컨텍스트를 반영하기 위해 PONDER를 강제합니다.",
-      "bypass2Title": "사고 깊이",
-      "bypass2Body": "추론이 최대 깊이를 초과했나요? 무한 루프를 방지하고 인간에게 에스컬레이션하기 위해 DEFER를 강제합니다.",
-      "facultiesHeading": "윤리 기능 (면제되지 않은 행동에 실행)",
-      "faculty1Title": "엔트로피",
-      "faculty1Body": "해당 행동이 적절한 정보 불확실성을 유지하나요? 과잉 확신 주장을 방지합니다.",
-      "faculty2Title": "일관성",
-      "faculty2Body": "해당 행동이 이전 약속 및 근거와 내적 일관성을 유지하나요?",
-      "faculty3Title": "최적화 거부권",
-      "faculty3Body": "해당 행동이 인간의 가치를 보전하나요? 효율성을 위해 가치를 훼손할 수 있는 행동에 거부권을 행사합니다.",
-      "faculty4Title": "인식적 겸손",
-      "faculty4Body": "해당 행동이 적절한 불확실성을 나타내나요? 과잉 확신을 반성을 위해 표시합니다.",
-      "exemptNote": "<strong>윤리 기능 면제 대상:</strong> RECALL, TASK_COMPLETE, OBSERVE, DEFER, REJECT (수동적이거나 명시적으로 안전한 것)"
     },
     "actions": {
       "heading": "10가지 핸들러 행동",
@@ -399,10 +304,7 @@
       "auditTitle": "변조 방지 감사",
       "auditBody": "Ed25519 서명을 통한 해시 체인 검증. 각 항목은 이전 해시를 포함합니다. <code class=\"bg-gray-100 dark:bg-gray-700 px-1 rounded text-xs\">verify_chain_integrity</code>를 통해 체인 무결성을 검증할 수 있습니다.",
       "airTitle": "AIR 시스템",
-      "airBody": "인공 상호작용 알림(Artificial Interaction Reminder)은 30분 연속 사용 또는 30분 내 20개 메시지 후 발동됩니다. API 전용. 사용자에게 AI의 특성을 상기시킵니다.",
-      "traceHeading": "서명된 트레이스 예시",
-      "traceLink": "전체 트레이스 탐색 →",
-      "traceBody": "모든 결정은 6가지 구성 요소를 포함한 변경 불가능한 Ed25519 서명 트레이스를 생성합니다. 아래 구성 요소를 클릭하여 Datum의 기상 의식에서 나온 실제 데이터를 확인하세요:"
+      "airBody": "인공 상호작용 알림(Artificial Interaction Reminder)은 30분 연속 사용 또는 30분 내 20개 메시지 후 발동됩니다. API 전용. 사용자에게 AI의 특성을 상기시킵니다."
     },
     "benchmarking": {
       "heading": "HE-300 일관성 벤치마킹",

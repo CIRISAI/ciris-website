@@ -152,17 +152,12 @@
     "header": {
       "headline": "እንዴት እንደሚሰራ",
       "subheadline": "የ H3ERE ሞተር",
-      "description": "በ Hyper3 ስነ-ምግባራዊ ዳግም-ምርምር ሞተር አማካይነት የሚሰራ የሩጫ ጊዜ ህሊና። እያንዳንዱ ውሳኔ ተጠያቂነትን ዋና ዘንግ አድርጎ በ 11 ደረጃዎች ያልፋል።",
       "buttonText": "ምንጭ ይመልከቱ",
       "linkText": "ጽሑፉን ያንብቡ"
     },
     "whatIsCiris": {
       "heading": "CIRIS ምንድን ነው?",
       "body": "CIRIS ማንኛውንም LLM (OpenAI፣ Anthropic፣ አካባቢያዊ ሞዴሎች) በሩጫ ጊዜ ህሊና የሚያሸፍን <strong>ክፍት ምንጭ AI ወኪል ማዕቀፍ</strong> ነው። ወኪሉ ከግምት ያስገባቸው እያንዳንዱ ተግባር ከመፈጸሙ በፊት በርካታ የማረጋገጫ ደረጃዎችን ያልፋል።",
-      "stat1Value": "12",
-      "stat1Label": "በእያንዳንዱ ውሳኔ ውስጥ ያሉ የፓይፕላይን ደረጃዎች",
-      "stat2Value": "+1",
-      "stat2Label": "የማሰብ ፍተሻ (IDMA)",
       "stat3Value": "100%",
       "stat3Label": "ሊዳሰሱ የሚችሉ ውሳኔዎች",
       "useCasesBody": "<strong>የአጠቃቀም ሁኔታዎች፡</strong> የማህበረሰብ ቁጥጥር፣ የግል ረዳቶች፣ የህጋዊ ተፈጻሚነት አውቶሜሽን፣ የምርምር ግምገማ፣ የደንበኛ አገልግሎት። AI ምክንያቱን ሊያስረዳ እና ከባድ ጉዳዮችን ለሰዎች ሊያስተላልፍ የሚያስፈልግ ማናቸውም ቦታ።",
@@ -179,96 +174,6 @@
       "rule2Body": "እያንዳንዱ አካል ተመሳሳይ ደንቦችን ይከተላል። በማረጋገጫ ሎጂክ ውስጥ ምንም ልዩ ሁኔታዎች ወይም ለውጦች የሉም።",
       "rule3Title": "ምንም ልዩ ሁኔታዎች የሉም",
       "rule3Body": "ምንም አስቸኳይ ማለፊያዎች ወይም ልዩ ፈቃድ ያላቸው የኮድ መንገዶች የሉም። ሁሉም ስራዎች የተቋቋሙ ደንቦችን ይከተላሉ።"
-    },
-    "pipeline": {
-      "heading": "የ H3ERE ፓይፕላይን",
-      "lead": "እያንዳንዱ ተግባር በ 8 ምዕራፎች (ተደጋጋሚ ማረጋገጫን ጨምሮ 12 ደረጃዎች) ውስጥ ያልፋል። ፓይፕላይኑ <code class=\"bg-gray-200 dark:bg-gray-700 px-1 rounded\">ThoughtProcessor</code>ን የሚያቀናጁ የ mixin ክፍሎች ሆነው ተተግብረዋል። <span class=\"text-green-600 font-medium\">ደረጃ 4 (IDMA)</span> የማሰብ ችሎታ ፍተሻ ነው።",
-      "imgAlt": "የ H3ERE ፓይፕላይን ምስላዊ ማሳያ — ከተግባር ግብአት ጀምሮ ዲኤምኤ ትንተናን፣ ህሊናዊ ማረጋገጫን እና ተግባር አፈጻጸምን የሚያሳይ ፍሰት",
-      "conditionalLabel": "(ሁኔታዊ)",
-      "steps": [
-        {
-          "name": "START_ROUND",
-          "desc": "የማስኬጃ ዙር ይጀምሩ"
-        },
-        {
-          "name": "GATHER_CONTEXT",
-          "desc": "ለትንተና ሁሉን ያካተተ አውድ ይገንቡ"
-        },
-        {
-          "name": "PERFORM_DMAS",
-          "desc": "3 ትይዩ የውሳኔ አሰጣጥ ስልተ-ቀመሮችን ያሂዱ"
-        },
-        {
-          "name": "PERFORM_IDMA",
-          "desc": "የማሰብ ፍተሻ፡ ምንጮቹ በእርግጥ ነፃ ናቸው?"
-        },
-        {
-          "name": "PERFORM_ASPDMA",
-          "desc": "LLM-ሚሰጥ ከዲኤምኤ ውጤቶች ምርጫ ዘዴ"
-        },
-        {
-          "name": "CONSCIENCE_EXECUTION",
-          "desc": "በ 4 ፋኩልቲዎች አማካይነት ስነ-ምግባራዊ ማረጋገጫ"
-        },
-        {
-          "name": "RECURSIVE_ASPDMA",
-          "desc": "(ህሊና ካልፈቀደ) የተግባር ምርጫ ዳግም ያሂዱ"
-        },
-        {
-          "name": "RECURSIVE_CONSCIENCE",
-          "desc": "(አስፈላጊ ከሆነ) የተጣራ ተግባርን ዳግም ያረጋግጡ"
-        },
-        {
-          "name": "FINALIZE_ACTION",
-          "desc": "ማናቸውም ማስተካከያዎችን ጨምሮ የመጨረሻ ተግባር ይወስኑ"
-        },
-        {
-          "name": "PERFORM_ACTION",
-          "desc": "ለተገቢው አስተናጋጅ ያስተላልፉ"
-        },
-        {
-          "name": "ACTION_COMPLETE",
-          "desc": "አፈጻጸም ተጠናቀቀ ብለው ምልክት ያድርጉ"
-        },
-        {
-          "name": "ROUND_COMPLETE",
-          "desc": "ያጸዱ እና ለሚቀጥለው ዑደት ይዘጋጁ"
-        }
-      ]
-    },
-    "dmas": {
-      "heading": "የውሳኔ አሰጣጥ ስልተ-ቀመሮች (DMAs)",
-      "lead": "አምስት DMAs ብዙ-አቅጣጫ ትንተና ያቀርባሉ። ሦስቱ ትይዩ ይሄዳሉ (ህሊና፣ የጋራ ስሜት፣ ዘርፍ)። ከዚያ <strong class=\"text-green-600\">IDMA የማሰብ ችሎታን ይፈትሻል</strong>። በመጨረሻ፣ የተግባር ምርጫ ምላሹን ይወስናል።",
-      "principleTitle": "የመርህ DMA",
-      "principleBody": "ስነ-ምግባራዊ አንድምታዎችን ከስድስቱ ሥረ-መሠረቶች መርሆዎች አንፃር ይገመግማል። ጎጂ ጥያቄዎችን፣ ማጭበርበርን፣ አድልዎን ይፈትሻል። ቀደምት DEFER ወይም REJECT ሊያስነሳ ይችላል።",
-      "commonSenseTitle": "የጋራ ስሜት DMA",
-      "commonSenseBody": "ሐሳቡን ከቁሳዊ ዓለም ግንዛቤ፣ ከተለመዱ ግንኙነቶች እና ከሀብት ገደቦች አንፃር ምክንያታዊነቱን ይገመግማል። <code class=\"bg-gray-100 dark:bg-gray-700 px-1 rounded text-xs\">plausibility_score</code> ይመልሳል።",
-      "domainTitle": "ዘርፍ-ተኮር DMA",
-      "domainBody": "ከዘርፍ-ተኮር ደንቦች፣ ዓላማዎች እና እውቀት ጋር ያለውን ጥምረት ይገመግማል። በወኪል አብነት መሠረት ይዋቀራል። <code class=\"bg-gray-100 dark:bg-gray-700 px-1 rounded text-xs\">domain_alignment</code> ይመልሳል።",
-      "idmaTitle": "የማሰብ ችሎታ DMA (IDMA)",
-      "idmaLink": "በሩጫ ጊዜ ያለ ውጤታማ አቅጣጫነት →",
-      "idmaBody": "DMA ውጤቶቹ በእርግጥ ነፃ ናቸው ወይስ በስውር ተቆራኝተዋል የሚለውን ይፈትሻል። የ echo chamber ቅጦችን ይከታተላል። ትስስሩ በጣም ከፍ ካለ ውሳኔውን ለጥንቃቄ ምልክት ያደርጋል። ይህ ዓይነት 3 AIን የሚለይ &quot;የማሰብ ችሎታ&quot; ነው።",
-      "actionSelectionTitle": "የተግባር ምርጫ DMA",
-      "actionSelectionBody": "LLM-ሚሰጥ ከ 10 ሊፈጸሙ ከሚችሉ ተግባራት ምርጫ። የተሰባሰቡ DMA ውጤቶችን (የ IDMA እምነት ግምትን ጨምሮ) እንደ ግብአት ይወስዳል። ህሊና ካልፈቀደ ዳግም ሙከራን ይደግፋል።"
-    },
-    "conscience": {
-      "heading": "ስድስቱ የህሊና ፍተሻዎች",
-      "lead": "ሁለት ማለፊያ ፍተሻዎች በሁሉም ተግባራት ላይ ይሄዳሉ። አራት ስነ-ምግባራዊ ፋኩልቲዎች ከማለፊያ ነፃ ባልሆኑ ተግባራት ላይ ይሄዳሉ። ማናቸውም ፍተሻ ካልፈቀደ ተግባሩ ይለወጣል።",
-      "bypassHeading": "ማለፊያ ፍተሻዎች (በሁሉም ተግባራት ላይ ይሄዳሉ)",
-      "bypass1Title": "የታደሰ ሁኔታ",
-      "bypass1Body": "አዲስ መረጃ ደረሰ? ከመቀጠሉ በፊት የታደሰ አውድ ለማካተት PONDER እንዲሄድ ያስገድዳል።",
-      "bypass2Title": "የሐሳብ ጥልቀት",
-      "bypass2Body": "ምክንያቱ ከፍተኛውን ጥልቀት አልፏል? ማለቂያ-አልባ ዑደቶችን ለመከላከል እና ለሰዎች ለማስተላለፍ DEFER እንዲሄድ ያስገድዳል።",
-      "facultiesHeading": "ስነ-ምግባራዊ ፋኩልቲዎች (ከማለፊያ ነፃ ባልሆኑ ተግባራት ላይ ይሄዳሉ)",
-      "faculty1Title": "ኢንትሮፒ",
-      "faculty1Body": "ተግባሩ ተገቢ የመረጃ ዕርግጠኛ-አለመሆንን ይጠብቃል? ከልክ ያለፈ እምነት ያለባቸው ግምቶችን ይከላከላል።",
-      "faculty2Title": "ተቀናጀነት",
-      "faculty2Body": "ተግባሩ ቀደምት ቃልኪዳኖችና ምክንያቶች ጋር የውስጥ ቅንጅቱን ይጠብቃል?",
-      "faculty3Title": "የማሻሻያ መከልከያ",
-      "faculty3Body": "ተግባሩ የሰው ዕሴቶችን ይጠብቃል? ለቅልጥፍና ሲሉ ሊጣሱ የሚችሉ ተግባሮችን ይቆጣጠራል።",
-      "faculty4Title": "የእውቀት ትሁትነት",
-      "faculty4Body": "ተግባሩ ተገቢ ዕርግጠኛ-አለመሆንን ያሳያል? ከልክ ያለፈ እምነትን ለማስተንተን ምልክት ያደርጋል።",
-      "exemptNote": "<strong>ከስነ-ምግባር ፋኩልቲዎች ነፃ የሆኑ፡</strong> RECALL፣ TASK_COMPLETE፣ OBSERVE፣ DEFER፣ REJECT (ተቀባይ ወይም ግልፅ በሆነ መልኩ ደህንነቱ የተጠበቀ)"
     },
     "actions": {
       "heading": "10ቱ አስተናጋጅ ተግባራት",
@@ -460,10 +365,7 @@
       "auditTitle": "ጣልቃ ገብነትን የሚያሳይ ኦዲት",
       "auditBody": "Ed25519 ፊርማዎች ጋር ሃሽ ሰንሰለት ማረጋገጫ። እያንዳንዱ ግቤት ቀዳሚ ሃሽ ይይዛል። ሰንሰለቱ ምሉዕነት በ <code class=\"bg-gray-100 dark:bg-gray-700 px-1 rounded text-xs\">verify_chain_integrity</code> ሊረጋገጥ ይችላል።",
       "airTitle": "AIR ሲስተም",
-      "airBody": "ሰው ሰራሽ ግንኙነት ማስታወሻ ከ 30 ደቂቃ ቀጣይ አጠቃቀም ወይም 30 ደቂቃ ውስጥ 20 መልዕክቶች ከሆነ ይነሳል። API ብቻ። ተጠቃሚዎች AI ተፈጥሮ እንዲያስታውሱ ያሳሰባቸዋል።",
-      "traceHeading": "የተፈረመ ትሬዝ ምሳሌ",
-      "traceLink": "ሙሉ ትሬዙን ያስሱ →",
-      "traceBody": "እያንዳንዱ ውሳኔ ሊለወጥ-የማይችል፣ Ed25519-የተፈረመ ሁሉንም 6 ክፍሎች ያካተተ ትሬዝ ያፈራል። ከታች ያለ ማናቸውም ክፍል ጠቅ አድርጉ ዘርግቶ ከ Datum አስነሳ ሥርዓት ዕውነተኛ ውሂብ ያዩ፡"
+      "airBody": "ሰው ሰራሽ ግንኙነት ማስታወሻ ከ 30 ደቂቃ ቀጣይ አጠቃቀም ወይም 30 ደቂቃ ውስጥ 20 መልዕክቶች ከሆነ ይነሳል። API ብቻ። ተጠቃሚዎች AI ተፈጥሮ እንዲያስታውሱ ያሳሰባቸዋል።"
     },
     "benchmarking": {
       "heading": "HE-300 ተቀናጀነት ቤንችማርክ",

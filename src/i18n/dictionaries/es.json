@@ -152,17 +152,12 @@
     "header": {
       "headline": "Cómo funciona",
       "subheadline": "El Motor H3ERE",
-      "description": "Conciencia en tiempo de ejecución a través del Motor Ético Recursivo Hyper3. Cada decisión pasa por 11 pasos con responsabilidad en el centro.",
       "buttonText": "Ver código fuente",
       "linkText": "Leer la tesis"
     },
     "whatIsCiris": {
       "heading": "¿Qué es CIRIS?",
       "body": "CIRIS es un <strong>framework de agente IA de código abierto</strong> que envuelve cualquier LLM (OpenAI, Anthropic, modelos locales) con conciencia en tiempo de ejecución. Cada acción que el agente considera pasa por múltiples capas de validación antes de ejecutarse.",
-      "stat1Value": "12",
-      "stat1Label": "Pasos del pipeline por decisión",
-      "stat2Value": "+1",
-      "stat2Label": "Verificación de intuición (IDMA)",
       "stat3Value": "100%",
       "stat3Label": "Decisiones auditables",
       "useCasesBody": "<strong>Casos de uso:</strong> Moderación de comunidades, asistentes personales, automatización de cumplimiento normativo, evaluación de investigaciones, atención al cliente. En cualquier lugar donde necesites una IA que pueda explicar su razonamiento y derivar los casos difíciles a una persona.",
@@ -179,96 +174,6 @@
       "rule2Body": "Cada componente sigue reglas consistentes. Sin casos especiales ni excepciones en la lógica de validación.",
       "rule3Title": "Sin excepciones",
       "rule3Body": "Sin anulaciones de emergencia ni rutas de código privilegiadas. Todas las operaciones siguen las reglas establecidas."
-    },
-    "pipeline": {
-      "heading": "El Pipeline H3ERE",
-      "lead": "Cada tarea fluye por 8 fases (12 pasos incluyendo validación recursiva). El pipeline se implementa como clases mixin que componen el <code class=\"bg-gray-200 dark:bg-gray-700 px-1 rounded\">ThoughtProcessor</code>. <span class=\"text-green-600 font-medium\">El paso 4 (IDMA)</span> es la verificación de intuición.",
-      "imgAlt": "Visualización del Pipeline H3ERE que muestra el flujo desde la entrada de la tarea hasta el análisis DMA, la validación de conciencia y la ejecución de la acción",
-      "conditionalLabel": "(condicional)",
-      "steps": [
-        {
-          "name": "START_ROUND",
-          "desc": "Inicializar la ronda de procesamiento"
-        },
-        {
-          "name": "GATHER_CONTEXT",
-          "desc": "Construir contexto completo para el análisis"
-        },
-        {
-          "name": "PERFORM_DMAS",
-          "desc": "Ejecutar 3 Algoritmos de Toma de Decisiones en paralelo"
-        },
-        {
-          "name": "PERFORM_IDMA",
-          "desc": "Verificación de intuición: ¿son las fuentes verdaderamente independientes?"
-        },
-        {
-          "name": "PERFORM_ASPDMA",
-          "desc": "Selección de acción potenciada por LLM a partir de resultados DMA"
-        },
-        {
-          "name": "CONSCIENCE_EXECUTION",
-          "desc": "Validación ética a través de 4 facultades"
-        },
-        {
-          "name": "RECURSIVE_ASPDMA",
-          "desc": "(Si la conciencia falló) Volver a ejecutar la selección de acción"
-        },
-        {
-          "name": "RECURSIVE_CONSCIENCE",
-          "desc": "(Si se necesita) Volver a validar la acción refinada"
-        },
-        {
-          "name": "FINALIZE_ACTION",
-          "desc": "Determinar la acción final con cualquier anulación"
-        },
-        {
-          "name": "PERFORM_ACTION",
-          "desc": "Despachar al manejador apropiado"
-        },
-        {
-          "name": "ACTION_COMPLETE",
-          "desc": "Marcar la ejecución como completa"
-        },
-        {
-          "name": "ROUND_COMPLETE",
-          "desc": "Limpieza y preparación para el siguiente ciclo"
-        }
-      ]
-    },
-    "dmas": {
-      "heading": "Algoritmos de Toma de Decisiones (DMAs)",
-      "lead": "Cinco DMAs ofrecen análisis desde múltiples perspectivas. Tres se ejecutan en paralelo (ética, sentido común, dominio). Luego el <strong class=\"text-green-600\">IDMA verifica la intuición</strong>. Por último, la selección de acción elige la respuesta.",
-      "principleTitle": "DMA de Principios",
-      "principleBody": "Evalúa las implicaciones éticas frente a los seis principios fundamentales. Verifica solicitudes dañinas, manipulación y sesgo. Puede activar un DEFER o REJECT anticipado.",
-      "commonSenseTitle": "DMA de Sentido Común",
-      "commonSenseBody": "Evalúa la plausibilidad del pensamiento frente a la comprensión del mundo físico, las interacciones típicas y las limitaciones de recursos. Devuelve un <code class=\"bg-gray-100 dark:bg-gray-700 px-1 rounded text-xs\">plausibility_score</code>.",
-      "domainTitle": "DMA Específico de Dominio",
-      "domainBody": "Evalúa la alineación con las reglas, objetivos y conocimiento específicos del dominio. Se configura por plantilla de agente. Devuelve <code class=\"bg-gray-100 dark:bg-gray-700 px-1 rounded text-xs\">domain_alignment</code>.",
-      "idmaTitle": "DMA de Intuición (IDMA)",
-      "idmaLink": "Dimensionalidad efectiva en tiempo de ejecución →",
-      "idmaBody": "Verifica si los resultados DMA son verdaderamente independientes o si están correlacionados de forma oculta. Monitorea patrones de cámara de eco. Si la correlación es demasiado alta, marca la decisión para mayor precaución. Esta es la &quot;intuición&quot; que distingue a la IA de Tipo 3.",
-      "actionSelectionTitle": "DMA de Selección de Acción",
-      "actionSelectionBody": "Selección potenciada por LLM de entre 10 acciones disponibles. Toma los resultados DMA agregados (incluida la evaluación de confianza del IDMA) como entrada. Admite reintento recursivo si la conciencia falla."
-    },
-    "conscience": {
-      "heading": "Las seis verificaciones de conciencia",
-      "lead": "Dos verificaciones de evasión se ejecutan en cada acción. Cuatro facultades éticas se ejecutan en acciones no exentas. Si alguna verificación falla, la acción se anula.",
-      "bypassHeading": "Verificaciones de evasión (se ejecutan en TODAS las acciones)",
-      "bypass1Title": "Estado actualizado",
-      "bypass1Body": "¿Ha llegado información nueva? Fuerza un PONDER para incorporar el contexto actualizado antes de continuar.",
-      "bypass2Title": "Profundidad del pensamiento",
-      "bypass2Body": "¿Ha superado el razonamiento la profundidad máxima? Fuerza un DEFER para evitar bucles infinitos y escalar a personas.",
-      "facultiesHeading": "Facultades éticas (se ejecutan en acciones no exentas)",
-      "faculty1Title": "Entropía",
-      "faculty1Body": "¿Mantiene la acción la incertidumbre de información adecuada? Previene afirmaciones con exceso de confianza.",
-      "faculty2Title": "Coherencia",
-      "faculty2Body": "¿Mantiene la acción consistencia interna con compromisos y razonamientos anteriores?",
-      "faculty3Title": "Veto de optimización",
-      "faculty3Body": "¿Preserva la acción los valores humanos? Veta acciones que puedan comprometerlos por eficiencia.",
-      "faculty4Title": "Humildad Epistémica",
-      "faculty4Body": "¿Demuestra la acción incertidumbre apropiada? Marca el exceso de confianza para reflexión.",
-      "exemptNote": "<strong>Exento de facultades éticas:</strong> RECALL, TASK_COMPLETE, OBSERVE, DEFER, REJECT (pasivos o explícitamente seguros)"
     },
     "actions": {
       "heading": "Las 10 acciones del manejador",
@@ -460,10 +365,7 @@
       "auditTitle": "Auditoría a prueba de manipulaciones",
       "auditBody": "Verificación de cadena de hash con firmas Ed25519. Cada entrada incluye el hash anterior. La integridad de la cadena se puede verificar mediante <code class=\"bg-gray-100 dark:bg-gray-700 px-1 rounded text-xs\">verify_chain_integrity</code>.",
       "airTitle": "Sistema AIR",
-      "airBody": "El Recordatorio de Interacción Artificial se activa después de 30 minutos de uso continuo O 20 mensajes en 30 minutos. Solo para API. Recuerda a los usuarios la naturaleza de la IA.",
-      "traceHeading": "Ejemplo de traza firmada",
-      "traceLink": "Explorar traza completa →",
-      "traceBody": "Cada decisión produce una traza inmutable firmada con Ed25519 con los 6 componentes. Haz clic en cualquier componente a continuación para expandirlo y ver los datos reales del ritual de despertar de Datum:"
+      "airBody": "El Recordatorio de Interacción Artificial se activa después de 30 minutos de uso continuo O 20 mensajes en 30 minutos. Solo para API. Recuerda a los usuarios la naturaleza de la IA."
     },
     "benchmarking": {
       "heading": "Benchmarking de coherencia HE-300",
