@@ -41,8 +41,8 @@
 ```
 
 ### Key Concepts to Absorb
-- H3ERE 11-step pipeline
-- 4 conscience faculties
+- H3ERE pipeline: evaluate, draft, second look, judge, reflect
+- 3 judges: voice, fidelity, rules
 - 10 action handlers
 - The Three Rules (no untyped dicts, no bypass patterns, no exceptions)
 - Message bus architecture

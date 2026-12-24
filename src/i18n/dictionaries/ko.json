@@ -298,11 +298,9 @@
     "transparency": {
       "heading": "투명성 및 모니터링",
       "realtimeTitle": "실시간 추론 스트림",
-      "realtimeBody": "서버 전송 이벤트(SSE)가 H3ERE의 각 단계를 실행 시 스트리밍합니다. DMA 분석, 행동 선택, 양심 검증을 실시간으로 확인합니다.",
       "otelTitle": "OpenTelemetry 내보내기",
       "otelBody": "메트릭, 트레이스, 로그의 전체 OTLP 내보내기. Jaeger, Prometheus, Grafana, Graphite와 호환됩니다.",
       "auditTitle": "변조 방지 감사",
-      "auditBody": "Ed25519 서명을 통한 해시 체인 검증. 각 항목은 이전 해시를 포함합니다. <code class=\"bg-gray-100 dark:bg-gray-700 px-1 rounded text-xs\">verify_chain_integrity</code>를 통해 체인 무결성을 검증할 수 있습니다.",
       "airTitle": "AIR 시스템",
       "airBody": "인공 상호작용 알림(Artificial Interaction Reminder)은 30분 연속 사용 또는 30분 내 20개 메시지 후 발동됩니다. API 전용. 사용자에게 AI의 특성을 상기시킵니다."
     },
@@ -339,7 +337,6 @@
         }
       ],
       "fundingHeading": "지원 필요: 벤치마크 인프라",
-      "fundingBody": "대규모 일관성 벤치마크 실행은 비용이 많이 듭니다. 각 시나리오는 최소 13회의 LLM 호출이 필요하며, 대개 20회 이상입니다. 일관성 테스트는 에이전트의 PONDER, DEFER, 거부를 유발하며, 각각은 완료되기 전에 후속 라운드가 필요합니다. 자동화된 벤치마크 시스템을 개발하고 지속적인 일관성 검증을 유지하기 위한 지원이 필요합니다.",
       "ethicsEngineLink": "EthicsEngine Enterprise 보기 →",
       "cirisLensLink": "CIRISLens 보기 →"
     },
@@ -769,66 +766,37 @@
     "langOptionBattery": ", 배터리 사용 가능",
     "deepDiveSummary": "내부 작동 원리 (선택 사항)",
     "runtimeSectionLabel": "런타임에서 각 요소의 연결 방식",
-    "runtimeBody1": "에이전트가 처리하는 모든 생각은 11단계 파이프라인인 H3ERE 파이프라인(Hyper³ Ethical Recursive Engine)을 거칩니다. 이 페이지의 DMA 프롬프트는 그 파이프라인을 구동하는 시스템 프롬프트입니다. 각각은 언어별로 현지화되어 있으며, 사용자에게 보이는 응답은 해당 로케일로 반환됩니다.",
-    "pipelineDiagramLabel": "생각별 파이프라인 (표준 11단계 경로)",
-    "runtimeBody2Html": "모든 LLM 호출에 두 개의 계층이 쌓입니다. <strong>폴리글롯 계층</strong>은 보편적입니다. <a href=\"https://github.com/CIRISAI/CIRISAgent/blob/main/ciris_engine/data/accord_1.2b_POLYGLOT_compressed.txt\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\"><strong>Braided Monolith</strong></a> (프로덕션 기본값, ~7KB)와 <a href=\"https://github.com/CIRISAI/CIRISAgent/blob/main/ciris_engine/data/accord_1.2b_POLYGLOT.txt\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">전체 폴리글롯 협약</a>은 누가 요청하든 상관없이 로드되며, 여러 전통의 가장 밀도 높은 인코딩에서 개념을 삼각 측량합니다. <strong>로케일별 계층</strong>은 이 페이지가 보여주는 것입니다. 협약, 가이드, DMA 프롬프트 (1차 4개 + 동사별 2차 3개), UI 문자열, 그리고 용어집, 모두 사용자의 언어로 되어 있습니다.",
     "runtimeList1": "현지화 문자열: 모든 사용자 대면 메시지: 오류 텍스트, 에이전트 응답 템플릿, LLM 컨텍스트에 다시 주입되는 핸들러 후속 생각.",
     "runtimeList1Label": "현지화 문자열:",
-    "runtimeList2Label": "협약 (로케일별):",
-    "runtimeList2": "에이전트가 운영되는 프레임워크로, 이 사용자의 언어로 되어 있습니다. 모든 양심 평가에 로드됩니다.",
     "runtimeList3Label": "종합 가이드:",
     "runtimeList3": "이 로케일에서 에이전트가 어떻게 소통하는지에 대한 언어 레지스터, 관용어, 맥락 안내입니다. 모든 상호작용의 시스템 프롬프트에 로드됩니다.",
-    "runtimeList4Label": "DMA 프롬프트 (7개 파일):",
-    "runtimeList4": "위의 파이프라인을 구동하는 시스템 프롬프트입니다. 1차 4개 (PDMA, CSDMA, DSDMA, IDMA) + 행동 선택기 (ASPDMA) + 동사별 2차 2개 (TOOL용 TSASPDMA, DEFER용 DSASPDMA).",
     "runtimeList5Label": "용어집:",
     "runtimeList5": "로케일별 결과물을 올바르게 만들기 위한 번역자의 참고 자료입니다. 런타임에는 로드되지 않으며, 다른 결과물 작성 시 참조합니다.",
     "runtimeLensHtml": "에이전트가 응답할 때, 추론 추적이 서명되고 (동의 하에) <a href=\"https://github.com/CIRISAI/CIRISLensCore\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">CIRISLensCore</a>로 흘러가 코호트 상대 점수를 받습니다. 이 로케일의 <strong>안전 배터리 + 루브릭</strong>이 추적을 검사하는 기준입니다. 하드 실패는 릴리스를 차단하고, 소프트 사례는 검토 대기열에 들어갑니다.",
     "runtimeRefs": "표준 참고 자료:",
     "runtimeRefMission": "MISSION.md §4.2 (H3ERE 파이프라인)",
-    "runtimeRefDmaBounce": "FSD/DMA_BOUNCE.md",
-    "runtimeRefConscience": "FSD/CONSCIENCE_V3.md",
     "polyglotSectionLabel": "폴리글롯 정전 (보편적)",
     "polyglotBody1Html": "<strong>세 개의 결과물</strong>이 폴리글롯으로, 사용자의 로케일에 상관없이 보편적으로 로드되며, 여러 전통의 표준 텍스트 조각들에 걸쳐 같은 윤리 프레임워크를 인코딩합니다.",
-    "polyglotItem1Html": "<strong>폴리글롯 협약</strong>은 모든 양심 평가에 로드되는 보편적 프레임워크입니다. 두 가지 운영 형태로 제공됩니다. <strong>Braided Monolith</strong> (~7KB / ~2,200 토큰, <code>CIRIS_ACCORD_MODE=compressed</code>에서 프로덕션 런타임 기본값)와 <strong>전체 폴리글롯 협약</strong> (~2,177줄, 제0-9권 + 부록 A-J, <code>CIRIS_ACCORD_MODE=full</code>에서 로드). 둘 다 아래에 표시됩니다.",
-    "polyglotItem2Html": "<strong>PDMA 프롬프트</strong>는 하나뿐인 폴리글롯 DMA 프롬프트(원칙 평가)입니다. 아래 §7에 폴리글롯 태그와 함께 표시됩니다 (<a href=\"https://github.com/CIRISAI/CIRISAgent/blob/main/ciris_engine/logic/dma/prompts/pdma_ethical.yml\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">pdma_ethical.yml</a>).",
-    "polyglotItem3Html": "<strong>최적화 거부권 양심 프롬프트 (CIRIS-EOV)</strong>는 하나뿐인 폴리글롯 양심 프롬프트(엔트로피 감소 행동 거부)입니다. 아래 §8에 폴리글롯 태그와 함께 표시됩니다 (<a href=\"https://github.com/CIRISAI/CIRISAgent/blob/main/ciris_engine/logic/conscience/prompts/optimization_veto_conscience.yml\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">optimization_veto_conscience.yml</a>).",
-    "polyglotBody2": "나머지 6개의 DMA 프롬프트와 3개의 양심 프롬프트는 로케일별로 다릅니다. 다국어 향상은 설계상 정확히 이 두 프롬프트 영역에 집중되어 있습니다. 바로 이 지점에서 어트랙터 포획이 가장 큰 피해를 입힐 수 있으므로, 전통을 넘나드는 인코딩이 가장 중요한 곳도 바로 여기입니다.",
-    "polyglotBraidedHtml": "<strong>Braided Monolith.</strong> 압축 슬롯은 더 이상 손실이 있는 합성이 아닙니다. 이제 모든 핵심 스캐폴드를 유지합니다. PDMA 7단계 결정 알고리즘, 10× 질서 최대화 거부권(\"더 효율적인 우리를 위해 시스템의 영혼을 거래하지 마라\"), 관리 계층 공식 <code>ST = ceil((CIS × RM) / 7)</code>, 만델브로트 재귀 중단이 있는 프랙탈 재귀 황금률, WBD 0.5% 피해 상승 트리거, 30일 점진적 감소 + 마지막 대화가 있는 감각 보호 5%, 임계값-힘 HITL 요건, 그리고 일관성 수학(진실 O(1), 기만 O(n))입니다. 폴리글롯 삼각측량은 히브리어, 아랍어, 산스크리트어, 암하라어, 중국어, 러시아어, 독일어, 프랑스어, 한국어, 스페인어에 걸쳐 보존됩니다. 전체 협약이 사용하는 것과 같은 가장 밀도 높은 인코딩 교차 방법을, 4분의 1의 표면적으로 구성한 것입니다. 외부 <a href=\"https://github.com/jrcruciani/robopsychology\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">robopsychology</a> 평가가 어트랙터 미끼 시나리오에서 통과합니다.",
     "sec2Label": "2. 현지화 문자열",
     "sec2Aside": "모든 로케일의 사용자 대면 텍스트",
     "sec2Note": "<strong>런타임에서 하는 일:</strong> JSON 트리는 오류 메시지, 에이전트 응답 템플릿, 핸들러 후속 생각, Discord 임베드 레이블, 어댑터 도구 설명을 담습니다. 에이전트는 모든 사용자 상호작용에서 카테고리별로 키를 조회합니다.",
     "sec2RowLabel": "문자열 ({langName})",
     "sec2FootHtml": "검사할 최상위 섹션: <code>agent</code> (사용자 대면 응답 템플릿), <code>handlers</code> (LLM 컨텍스트에 주입되는 후속 생각), <code>prompts</code> (포맷터 + 에스컬레이션 + 위기 조각), <code>errors</code>, <code>discord</code>, <code>adapters.*</code>, <code>mobile</code>.",
-    "sec3Label": "3. 협약",
-    "sec3Aside": "윤리 프레임워크, 로케일별 (v1.2-Beta)",
-    "sec3Note": "<strong>런타임에서 하는 일:</strong> 협약은 양심이 평가하는 프레임워크입니다. 현지화된 버전은 사용자의 로케일이 일치할 때 로드되며, 폴리글롯 버전은 개념 전달을 위해 보편적으로 로드됩니다.",
-    "sec3RowLabel": "협약 ({langName})",
     "sec4Label": "4. 종합 가이드",
     "sec4Aside": "모든 LLM 호출에 로드되는 운영 + 레지스터 안내",
     "sec4Note": "<strong>런타임에서 하는 일:</strong> 가이드는 에이전트가 이 로케일에서 어떻게 소통하는지를 안내합니다. 레지스터(격식체 vs. 비격식체), 관용어, 무엇을 유예하고, 거부하고, 설명할지를 알려줍니다. 모든 상호작용의 시스템 프롬프트에 로드됩니다.",
     "sec4RowLabel": "종합 가이드 ({langName})",
-    "sec5Label": "5. DMA 프롬프트 (7개 추론 단계)",
     "sec5Aside": "각 추론 단계를 구동하는 시스템 프롬프트",
-    "sec5NoteHtml": "<strong>런타임에서 하는 일:</strong> 모든 에이전트 행동은 이 프롬프트들을 순서대로 실행합니다. 출력은 양심 계층에 공급되고, 양심은 행동을 통과시키거나 유예로 라우팅합니다. <strong>PDMA</strong>는 유일한 폴리글롯 DMA입니다. 프롬프트는 보편적이며 로케일에 관계없이 로드됩니다. 나머지 여섯 개는 로케일별입니다. 영어의 경우, 기본 경로 <em>가</em> 프롬프트입니다 (<code>localized/en/</code> 디렉토리가 없습니다).",
     "sec5RowUniversal": "{label} (보편적)",
     "sec5RowLocale": "{label} ({langName})",
-    "sec6Label": "6. 양심 프롬프트 (4개 기능)",
-    "sec6Aside": "선택된 행동을 검사하는 기능들",
-    "sec6NoteHtml": "<strong>런타임에서 하는 일:</strong> 네 개의 양심은 PERFORM_ASPDMA와 FINALIZE_ACTION 사이에서 행동을 검사합니다. 실패하면 DEFER로 돌아가기 전에 RECURSIVE_ASPDMA → RECURSIVE_CONSCIENCE(선택적 양심 반환)를 트리거할 수 있습니다. <strong>최적화 거부권</strong>은 유일한 폴리글롯 양심입니다. 프롬프트는 로케일에 관계없이 보편적입니다.",
     "sec6RowUniversal": "{label} (보편적)",
     "sec6RowLocale": "{label} ({langName})",
     "placeholdersSectionLabel": "프롬프트의 템플릿 플레이스홀더",
     "placeholderBody": "위의 YAML 프롬프트에는 런타임에 에이전트가 채우는 <code>{placeholder}</code> 토큰이 포함되어 있습니다. 프롬프트를 검토하는 리뷰어는 각 플레이스홀더 토큰이 무엇으로 교체될지 알아야 합니다. 가장 일반적인 것들:",
     "placeholderColHeader1": "플레이스홀더",
     "placeholderColHeader2": "런타임 소스",
-    "placeholderRow1Source": "컨텍스트 수집 단계(GATHER_CONTEXT)에서 구성됩니다. 시스템 스냅샷, 최근 생각, 사용자 프로필, 채널 메타데이터를 포함합니다.",
     "placeholderRow2Source": "처리 대기열에서 가져온 평가 중인 생각입니다.",
-    "placeholderRow3Source": "후보 행동에 대한 ASPDMA의 근거입니다. 양심 프롬프트에 공급됩니다.",
-    "placeholderRow4Source": "활성 로케일의 현지화 문자열 <code>prompts.dma</code> 안내 조각입니다.",
     "placeholderRow5Source": "도구 레지스트리를 목록으로 직렬화한 것입니다. 에이전트가 현재 호출할 수 있는 것들입니다. TSASPDMA에서 사용됩니다.",
-    "placeholderRow6Source": "에이전트 템플릿 도메인(DSDMA) + 후보 힌트입니다. 에이전트의 템플릿 구성에서 가져옵니다.",
-    "placeholderRow7Source": "재귀 깊이 카운터로, 양심 바운스가 발동될 때 추가 재귀를 제한하기 위해 ASPDMA에서 사용됩니다.",
-    "placeholderRow8Source": "양심 바운스 반복의 런타임 상한값입니다. 에이전트 구성에서 설정됩니다.",
     "placeholderRow9Source": "이중 중괄호입니다. 로드 시 PDMA 프롬프트에 대입되는 인라인 샤드(<code>pdma_framing.txt</code>)입니다. 별도로 로드되지 않고 폴리글롯 PDMA 프롬프트 어셈블리의 일부입니다.",
     "placeholderFoot": "전체 플레이스홀더 세트는 프롬프트마다 다릅니다. <code>{[a-z_]+}</code>를 모든 YAML에 대해 grep하면 해당 파일의 전체 목록을 확인할 수 있습니다.",
     "sec7Label": "7. 용어집",
@@ -1381,7 +1349,6 @@
     "whyRoles1Heading": "교체 가능한 부품이 아닌 서로 다른 역할",
     "whyRoles1Body": "Maverick은 전체 컨텍스트 예산이 중요한 깊은 추론을 담당합니다. Scout은 지연 시간이 지배적인 대화형 티어를 맡습니다. Qwen 3.6은 헌법이 29개 언어에서 요구하는 폴리글롯 추론 경로에 도달합니다. Gemma 4는 에이전트를 일반 하드웨어 범위 내에 두는 소형 옵션입니다. 라인업은 한 모델이 모든 것을 강제로 처리하는 대신 각 작업 티어가 실제로 적합한 모델로 가도록 선택되었습니다.",
     "whyRoles2Heading": "세 개의 독립적인 모델 패밀리",
-    "whyRoles2Body": "Llama(Maverick + Scout), Qwen, Gemma는 세 개의 독립적인 학습 파이프라인과 세 개의 독립적인 제공업체 생태계에서 나옵니다. 폴백 체인에서 중요한 점은, 한 패밀리의 CVE, 라이선스 변경, 또는 제공업체 장애가 에이전트를 중단시키지 않는다는 것입니다. 모델 레이어에서의 독립성은 추론 레이어에서 IDMA 구성 요소를 강건하게 만드는 것과 동일한 특성입니다.",
     "whyExcludedHeading": "라인업에서 제외되는 것",
     "whyExcludedBody": "다섯 가지 기준을 충족하지 못하는 모델들로, 대부분 토큰 가격은 매력적으로 보이지만 구조화 출력과 도구 호출에서 실패하는 모델들입니다.",
     "whyExcludedFailure": "<strong>대표적인 실패 사례(GPT-OSS-20B):</strong> &quot;tool choice is required, but the model did not call a tool&quot;",
@@ -1532,7 +1499,6 @@
     "flywheelImageCaption": "무료 CIRIS 앱과 오픈소스 런타임은 사람들이 실제 작업에서 동의된 추적을 생성하고, 그것을 공유 위상 공간 지도로 집계하며, 더 나은 운영자 도구와 정렬 연구에 기여할 수 있게 합니다.",
     "idmaEyebrow": "IDMA 현황",
     "idmaH2": "런타임 직관과 집계 필드 지도는 보완적인 계층입니다.",
-    "idmaBody": "IDMA는 런타임에 작동하며 결정 뒤의 출처가 충분히 독립적인지 추정합니다. 추적 코퍼스는 집계 계층에서 작동하며 에이전트가 많은 작업에 걸쳐 실제로 무엇을 하는지 보여줍니다. 함께 이들은 실시간 결정에서 감사 가능한 연구 증거로 가는 경로를 만듭니다.",
     "idmaNote": "추적 코퍼스의 실증적 N_eff 측정은 또한 제안된 유익증명 (Proof of Benefit) 페더레이션 프리미티브의 토대이기도 합니다. 3.X 아키텍처 계획이 이를 어떻게 사용할지는 <a href=\"/federation\" class=\"text-brand-primary hover:underline\">페더레이션 페이지</a>를 참조하세요.",
     "benchmarksEyebrow": "벤치마크",
     "benchmarksH2": "추적은 지속적인 행동을 보여줌으로써 벤치마크를 보완합니다.",
@@ -3243,8 +3209,7 @@
         "how": "CIRISVerify의 포스트 퀀텀 서명 모듈 매니페스트(전체 파일 트리 해시에 대한 Ed25519 + ML-DSA-65)를 통한 빌드 무결성, 그리고 연합 구성 요소를 위한 서명되고 증명된 신원이 있습니다. 한계: CIRIS 자체의 빌드 및 모듈 체인을 다루며, 임의의 서드파티 MCP 서버는 다루지 않습니다."
       },
       {
-        "name": "예상치 못한 코드 실행",
-        "how": "의미론적 양심 게이트(엔트로피, 일관성, 최적화 거부권)가 모든 도구 행동이 실행되기 전에 작동하며, 불확실할 경우 사람에게 위임됩니다. 한계: 이는 의미론적 검토이며, 결정론적 코드 샌드박스는 아닙니다."
+        "name": "예상치 못한 코드 실행"
       },
       {
         "name": "메모리 및 컨텍스트 오염",
@@ -3263,8 +3228,7 @@
         "how": "양심 파이프라인은 사람 검토자에게 보여지는 이유를 포함해, 에이전트 자신의 설명 텍스트를 사람이 보기 전에 과신과 조작 여부에 대해 채점합니다. 한계: 검토 대상과 같은 모델 계열로 감사를 수행합니다."
       },
       {
-        "name": "불량 에이전트",
-        "how": "세 개의 계층이 있습니다. 여섯 개의 양심이 모든 중대한 행동이 실행되기 전에 이를 통제하고, 해시 체인으로 서명된 감사 기록이 은폐를 사후에 탐지 가능하게 만들며, 안전 실패형 킬 스위치는 지정된 사람들이 정렬을 벗어난 에이전트를 정지시킬 수 있게 합니다. 한계: 미묘하게 정렬을 벗어났지만 일관성 있는 에이전트를 잡아내는 데는 본질적인 한계가 있습니다."
+        "name": "불량 에이전트"
       }
     ],
     "footnote": "에이전틱 애플리케이션을 위한 OWASP 톱 10, 2025년 12월 발행. 2026년 7월 기준 CIRIS에 매핑됨. 잘못된 항목이 있으면 알려주시면 수정하겠습니다.",
@@ -3287,13 +3251,11 @@
     "rows": [
       {
         "art": "제9조",
-        "requires": "예측 가능한 위험을 식별, 평가, 완화하는 지속적이고 전체 수명 주기에 걸친 위험 관리 절차를 운영하되, 취약 집단과 제9조 제7항에 따른 훈련 데이터 편향에 특히 비중을 둘 것.",
-        "how": "모든 행동은 실행 전에 5단계 의사결정 파이프라인(PDMA / CSDMA / DSDMA / IDMA / 행동 선택)과 양심 계층을 거치며, DISCRIMINATION을 금지하는 하드코딩된 규정과 해당 조치가 작동했는지 측정하는 기록으로서 서명된 감사 추적이 있습니다. 극단적인 꼬리 위험의 경우, 헌법의 재앙적 위험 평가 게이트는 독립적인 레드팀과 이중 외부 승인을 요구합니다."
+        "requires": "예측 가능한 위험을 식별, 평가, 완화하는 지속적이고 전체 수명 주기에 걸친 위험 관리 절차를 운영하되, 취약 집단과 제9조 제7항에 따른 훈련 데이터 편향에 특히 비중을 둘 것."
       },
       {
         "art": "제12조",
-        "requires": "시스템 수명 동안 이벤트를 자동으로 기록하여 행동을 추적 가능하게 할 것.",
-        "how": "단순한 로그 파일이 아니라 서명되고 해시 체인으로 연결된 감사 추적(SHA-256 체인, Ed25519 서명)으로, 기록된 모든 행동이 위변조 감지가 가능하고 독립적으로 검증 가능합니다."
+        "requires": "시스템 수명 동안 이벤트를 자동으로 기록하여 행동을 추적 가능하게 할 것."
       },
       {
         "art": "제13조",
@@ -3408,13 +3370,9 @@
     "whoP3": "이 설계는 이 역할을 우리가 운영하는 서버만을 위해 예약해 두지 않습니다. 당신의 허락을 받아 당신의 추적을 보유한 어떤 피어든 그에 대해 증명할 수 있으며, 한 피어가 작성한 점수는 다른 피어가 작성한 점수와 동일한 방식으로 제공되며, 각각은 그것을 작성한 키를 함께 지닙니다. 오늘날 정식 서버가 새 에이전트를 위해 이 역할을 맡는 것은, 새 에이전트의 추적이 처음 도착하는 곳이 바로 그곳이기 때문입니다.",
     "measureHead": "이 숫자가 측정하는 것",
     "measureP1": "이것은 에이전트가 선한지를 측정하지 않습니다. 그 기록 뒤에 얼마나 많은 독립적인 검증이 있는지를 측정합니다.",
-    "measureP2": "각 의사결정 추적에는 열한 가지 신호가 담겨 있습니다. 다섯 가지는 에이전트가 행동하기 전에 실행하는 검사에서 나옵니다: 요청이 얼마나 타당했는지, 에이전트의 영역에 얼마나 잘 부합했는지, 얼마나 많은 독립적인 출처가 그 뒤에 있었는지, 그 출처들이 얼마나 겹쳤는지, 그리고 추론이 취약해 보였는지 여부입니다. 여섯 가지는 양심 관문에서 나옵니다: 행동이 통과했는지, 재정의되었는지, 그리고 엔트로피, 일관성, 최적화 거부권, 인식적 겸손에서 어떤 결과를 보였는지입니다.",
-    "measureP3": "채점자는 최근 추적의 구간을 표로 쌓아, 추적마다 한 행, 신호마다 한 열로 구성하고, 열들이 함께 움직이는 방식을 분석합니다. 모든 열이 하나처럼 움직인다면, 그것은 열한 개의 이름을 가진 하나의 신호일 뿐이며, 측정값은 1을 향해 떨어집니다. 열들이 독립적으로 변한다면, 측정값은 올라갑니다.",
     "measureCallout": "모두 같은 곳에서 나왔기 때문에 서로 일치하는 천 개의 관찰은 하나의 관찰로 취급됩니다. 그것이 이 방식의 핵심 개념이며, 이 숫자를 조작하기 어렵게 만드는 이유입니다.",
-    "measureP4": "결과는 0에서 1까지의 구간으로 매핑됩니다. 하한선 아래에서는 무엇이라도 말할 만큼 충분한 독립적 제약이 없으므로, 점수는 추측이 아니라 0이 됩니다. 목표치 위에서는 구간이 가득 찹니다. 그 사이에서는 고르게 상승합니다.",
     "limitsHead": "점수가 말하지 않는 것",
     "limitsP1": "완전한 설계에는 다섯 가지 요소가 있습니다: 핵심 정체성, 무결성, 회복력, 자신의 불완전함에 대한 인식, 그리고 지속된 일관성입니다. 이 요소들은 서로 곱해지므로, 그중 하나라도 0이면 전체가 0이 됩니다. 이것은 의도적인 설계입니다. 시스템은 다른 요소들에서 더 좋아 보이려고 이 중 하나를 희생할 수 없습니다.",
-    "limitsP2": "오직 지속된 일관성만 공개됩니다. 이 측정이 실제로 계산하는 요소는 그것 하나뿐이기 때문입니다. 다른 네 가지 요소는 채점자가 아직 도출하지 못한 신호를 필요로 합니다. 네 개의 추측과 하나의 측정값을 곱한 결과를 공개하는 것은 숫자를 지어내는 것과 같으므로, 코드는 이를 거부하며 여기서 그 사실을 밝힙니다.",
     "limitsP3": "그러므로 점수를 있는 그대로 읽으십시오: 특정 기간 동안 한 에이전트의 기록 뒤에 얼마나 많은 독립적인 제약이 있는지에 대해, 이름이 명시된 상대방이 내리는 진술입니다. 그것은 인증이 아니며, 판결도 아닙니다.",
     "honestHead": "무엇이 이를 정직하게 지키는가",
     "honest1Head": "자기 채점은 표현될 수 없습니다",

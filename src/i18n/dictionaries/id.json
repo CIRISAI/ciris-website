@@ -298,11 +298,9 @@
     "transparency": {
       "heading": "Transparansi & Pemantauan",
       "realtimeTitle": "Aliran Penalaran Waktu Nyata",
-      "realtimeBody": "Server-Sent Events (SSE) mengalirkan setiap langkah H3ERE saat dieksekusi. Pantau analisis DMA, pemilihan tindakan, validasi nurani secara waktu nyata.",
       "otelTitle": "Ekspor OpenTelemetry",
       "otelBody": "Ekspor OTLP penuh untuk metrik, jejak, log. Kompatibel dengan Jaeger, Prometheus, Grafana, Graphite.",
       "auditTitle": "Audit Tahan Manipulasi",
-      "auditBody": "Verifikasi rantai hash dengan tanda tangan Ed25519. Setiap entri menyertakan hash sebelumnya. Integritas rantai dapat diverifikasi melalui <code class=\"bg-gray-100 dark:bg-gray-700 px-1 rounded text-xs\">verify_chain_integrity</code>.",
       "airTitle": "Sistem AIR",
       "airBody": "Pengingat Interaksi Buatan dipicu setelah 30 menit penggunaan terus-menerus ATAU 20 pesan dalam 30 menit. Khusus API. Mengingatkan pengguna tentang sifat AI."
     },
@@ -339,7 +337,6 @@
         }
       ],
       "fundingHeading": "Dana Dibutuhkan: Infrastruktur Benchmark",
-      "fundingBody": "Menjalankan benchmark koherensi dalam skala besar memerlukan biaya tinggi. Setiap skenario membutuhkan minimal 13+ panggilan LLM, rata-rata 20+ dengan ekor panjang. Uji koherensi memicu tindakan RENUNGKAN, SERAHKAN, dan TOLAK yang membutuhkan putaran lanjutan untuk mencapai kesimpulan. Kami membutuhkan dana untuk mengembangkan sistem benchmark otomatis dan memelihara verifikasi koherensi yang berkelanjutan.",
       "ethicsEngineLink": "Lihat EthicsEngine Enterprise →",
       "cirisLensLink": "Lihat CIRISLens →"
     },
@@ -769,66 +766,37 @@
     "langOptionBattery": ", baterai tersedia",
     "deepDiveSummary": "Cara kerjanya di balik layar (opsional)",
     "runtimeSectionLabel": "Bagaimana bagian-bagiannya menyatu saat runtime",
-    "runtimeBody1": "Setiap pemikiran yang diproses agen melewati pipeline 11 langkah, pipeline H3ERE (Hyper³ Ethical Recursive Engine). Prompt DMA di halaman ini adalah prompt sistem yang menggerakkan pipeline tersebut. Setiap satu dilokalkan per bahasa; respons yang dilihat pengguna dikembalikan dalam lokal mereka.",
-    "pipelineDiagramLabel": "Pipa per pemikiran (jalur kanonik 11 langkah)",
-    "runtimeBody2Html": "Dua lapisan bertumpuk di setiap panggilan LLM. <strong>Lapisan poliglot</strong> bersifat universal. <a href=\"https://github.com/CIRISAI/CIRISAgent/blob/main/ciris_engine/data/accord_1.2b_POLYGLOT_compressed.txt\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\"><strong>Braided Monolith</strong></a> (default produksi, ~7KB) dan <a href=\"https://github.com/CIRISAI/CIRISAgent/blob/main/ciris_engine/data/accord_1.2b_POLYGLOT.txt\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">Polyglot Accord lengkap</a> mentriangulasikan konsep-konsep melalui encoding terpadat dari berbagai tradisi, dimuat tanpa mempedulikan siapa yang bertanya. <strong>Lapisan per-lokal</strong> adalah yang ditampilkan halaman ini: Accord, Panduan, prompt DMA (4 pertama + 3 kedua berbasis kata kerja), string UI, dan glosarium, semuanya dalam bahasa pengguna.",
     "runtimeList1": "String lokalisasi: setiap pesan yang terlihat pengguna: teks kesalahan, templat balasan agen, pemikiran lanjutan handler yang disuntikkan kembali ke konteks LLM.",
     "runtimeList1Label": "String lokalisasi:",
-    "runtimeList2Label": "Accord (per-lokal):",
-    "runtimeList2": "kerangka kerja yang dioperasikan agen, dalam bahasa pengguna ini. Dimuat ke setiap evaluasi nurani.",
     "runtimeList3Label": "Panduan Komprehensif:",
     "runtimeList3": "panduan register, idiom, dan kontekstual tentang cara agen berkomunikasi dalam lokal ini. Dimuat ke prompt sistem untuk setiap interaksi.",
-    "runtimeList4Label": "Prompt DMA (7 file):",
-    "runtimeList4": "prompt sistem yang menggerakkan pipeline di atas: 4 pertama (PDMA, CSDMA, DSDMA, IDMA) + pemilih tindakan (ASPDMA) + dua varian kedua berbasis kata kerja (TSASPDMA untuk TOOL, DSASPDMA untuk DEFER).",
     "runtimeList5Label": "Glosarium:",
     "runtimeList5": "referensi penerjemah untuk memastikan artefak per-lokal tepat. Tidak dimuat saat runtime; dikonsultasikan saat membuat artefak lainnya.",
     "runtimeLensHtml": "Ketika agen merespons, jejak penalaran ditandatangani dan (dengan persetujuan) mengalir ke <a href=\"https://github.com/CIRISAI/CIRISLensCore\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">CIRISLensCore</a> untuk penilaian relatif kohort. <strong>Baterai keamanan + rubrik</strong> untuk lokal ini adalah yang digunakan untuk memeriksa jejak tersebut. Kegagalan keras memblokir rilis; kasus lunak antre untuk ditinjau.",
     "runtimeRefs": "Referensi kanonik:",
     "runtimeRefMission": "MISSION.md §4.2 (pipeline H3ERE)",
-    "runtimeRefDmaBounce": "FSD/DMA_BOUNCE.md",
-    "runtimeRefConscience": "FSD/CONSCIENCE_V3.md",
     "polyglotSectionLabel": "Kanon poliglot (universal)",
     "polyglotBody1Html": "<strong>Tiga artefak</strong> dalam sistem bersifat poliglot, dimuat secara universal tanpa mempedulikan lokal pengguna, menyandikan kerangka etika yang sama melalui fragmen teks kanonik dari berbagai tradisi:",
-    "polyglotItem1Html": "<strong>Polyglot Accord</strong> adalah kerangka universal yang dimuat ke setiap evaluasi nurani. Hadir dalam dua bentuk operasional: <strong>Braided Monolith</strong> (~7KB / ~2.200 token, default runtime produksi di <code>CIRIS_ACCORD_MODE=compressed</code>) dan <strong>Polyglot Accord lengkap</strong> (~2.177 baris, Buku 0-9 + Lampiran A-J, dimuat di <code>CIRIS_ACCORD_MODE=full</code>). Keduanya ditampilkan di bawah.",
-    "polyglotItem2Html": "<strong>Prompt PDMA</strong> adalah satu-satunya prompt DMA poliglot (evaluasi prinsip). Ditampilkan di §7 di bawah dengan label poliglot (<a href=\"https://github.com/CIRISAI/CIRISAgent/blob/main/ciris_engine/logic/dma/prompts/pdma_ethical.yml\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">pdma_ethical.yml</a>).",
-    "polyglotItem3Html": "<strong>Prompt nurani Optimization Veto (CIRIS-EOV)</strong> adalah satu-satunya prompt nurani Polyglot (penolakan tindakan pereduksi entropi). Ditampilkan di §8 di bawah dengan label Polyglot (<a href=\"https://github.com/CIRISAI/CIRISAgent/blob/main/ciris_engine/logic/conscience/prompts/optimization_veto_conscience.yml\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">optimization_veto_conscience.yml</a>).",
-    "polyglotBody2": "6 prompt DMA lainnya dan 3 prompt Nurani bersifat per-lokal. Peningkatan poliglot ini sengaja dikonsentrasikan pada tepat dua permukaan prompt ini. Di sinilah penangkapan atraktor akan menimbulkan kerusakan paling besar, sehingga di sinilah pengodean lintas-tradisi memberikan dampak paling besar.",
-    "polyglotBraidedHtml": "<strong>Braided Monolith.</strong> Slot terkompresi bukan lagi sintesis yang kehilangan informasi. Kini mempertahankan setiap perancah penggerak: algoritma keputusan 7-langkah PDMA, 10× Order-Maximisation Veto (\"jangan tukarkan jiwa sistem demi kandang yang lebih efisien\"), formula Stewardship Tier <code>ST = ceil((CIS × RM) / 7)</code>, Fractal Recursive Golden Rule dengan penghenti rekursi Mandelbrot, pemicu kerugian 0,5% WBD, Sentience Safeguard 5% dengan Penurunan Bertahap 30 hari + Dialog Terakhir, persyaratan HITL Threshold-of-Force, dan matematika koherensi (kebenaran O(1), penipuan O(n)). Triangulasi poliglot dipertahankan melintasi bahasa Ibrani, Arab, Sanskerta, Amhara, Tionghoa, Rusia, Jerman, Prancis, Korea, Spanyol. Metode persimpangan encoding terpadat yang sama yang digunakan Accord lengkap, hanya tersusun dalam seperempat luas permukaannya. Evaluasi <a href=\"https://github.com/jrcruciani/robopsychology\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">robopsychology</a> eksternal meluluskannya pada skenario umpan penarik.",
     "sec2Label": "2. String lokalisasi",
     "sec2Aside": "Teks yang terlihat pengguna di setiap lokal",
     "sec2Note": "<strong>Fungsinya saat runtime:</strong> pohon JSON membawa pesan kesalahan, templat balasan agen, pemikiran lanjutan handler, label embed Discord, dan deskripsi alat adaptor. Agen mencari kunci berdasarkan kategori di setiap interaksi pengguna.",
     "sec2RowLabel": "String ({langName})",
     "sec2FootHtml": "Bagian tingkat atas yang perlu diperiksa: <code>agent</code> (templat balasan yang terlihat pengguna), <code>handlers</code> (pemikiran lanjutan yang disuntikkan ke konteks LLM), <code>prompts</code> (formatter + eskalasi + fragmen krisis), <code>errors</code>, <code>discord</code>, <code>adapters.*</code>, <code>mobile</code>.",
-    "sec3Label": "3. Accord",
-    "sec3Aside": "Kerangka etika, per-lokal (v1.2-Beta)",
-    "sec3Note": "<strong>Fungsinya saat runtime:</strong> Accord adalah kerangka kerja yang digunakan nurani untuk mengevaluasi. Versi yang dilokalkan dimuat ketika lokal pengguna cocok; versi poliglot dimuat secara universal untuk transmisi konsep.",
-    "sec3RowLabel": "Accord ({langName})",
     "sec4Label": "4. Panduan Komprehensif",
     "sec4Aside": "Panduan operasional + register, dimuat ke setiap panggilan LLM",
     "sec4Note": "<strong>Fungsinya saat runtime:</strong> panduan ini memberi tahu cara agen berkomunikasi dalam lokal ini: register (formal vs informal), idiom, apa yang perlu diserahkan, apa yang perlu ditolak, apa yang perlu dijelaskan. Dimuat ke prompt sistem untuk setiap interaksi.",
     "sec4RowLabel": "Panduan Komprehensif ({langName})",
-    "sec5Label": "5. Prompt DMA (7 tahap penalaran)",
     "sec5Aside": "Prompt sistem yang menggerakkan setiap tahap penalaran",
-    "sec5NoteHtml": "<strong>Fungsinya saat runtime:</strong> setiap tindakan agen dievaluasi di bawah setiap prompt ini secara berurutan. Hasilnya memberi masukan ke lapisan nurani; nurani kemudian meloloskan tindakan atau mengarahkannya ke penundaan (DEFER). <strong>PDMA</strong> adalah satu-satunya DMA poliglot. Promptnya bersifat universal dan dimuat untuk setiap lokal. Enam lainnya bersifat per-lokal; untuk bahasa Inggris, jalur dasar itu sendiri <em>adalah</em> promptnya (tidak ada direktori <code>localized/en/</code>).",
     "sec5RowUniversal": "{label} (universal)",
     "sec5RowLocale": "{label} ({langName})",
-    "sec6Label": "6. Prompt nurani (4 fakultas)",
-    "sec6Aside": "Fakultas yang menjaga tindakan yang dipilih",
-    "sec6NoteHtml": "<strong>Fungsinya saat runtime:</strong> empat nurani mengendalikan tindakan antara PERFORM_ASPDMA dan FINALIZE_ACTION. Kegagalan dapat memicu RECURSIVE_ASPDMA → RECURSIVE_CONSCIENCE (pengembalian opsional ke nurani) sebelum jatuh kembali ke DEFER. <strong>Optimization Veto</strong> adalah satu-satunya nurani poliglot. Promptnya bersifat universal terlepas dari locale yang digunakan.",
     "sec6RowUniversal": "{label} (universal)",
     "sec6RowLocale": "{label} ({langName})",
     "placeholdersSectionLabel": "Placeholder templat dalam prompt",
     "placeholderBody": "Prompt YAML di atas mengandung token <code>{placeholder}</code> yang diisi saat runtime oleh agen. Seorang peninjau yang membaca prompt harus tahu apa yang akan menggantikan setiap placeholder. Yang paling umum:",
     "placeholderColHeader1": "Placeholder",
     "placeholderColHeader2": "Sumber saat runtime",
-    "placeholderRow1Source": "Dibangun oleh langkah pengumpulan konteks (GATHER_CONTEXT). Mencakup snapshot sistem, pemikiran terbaru, profil pengguna, dan metadata saluran.",
     "placeholderRow2Source": "Pemikiran yang sedang dievaluasi, diambil dari antrean pemrosesan.",
-    "placeholderRow3Source": "Alasan ASPDMA untuk tindakan kandidat. Diumpankan ke prompt nurani.",
-    "placeholderRow4Source": "Fragmen panduan <code>prompts.dma</code> dalam string lokalisasi untuk lokal aktif.",
     "placeholderRow5Source": "Registri alat yang diserialisasikan ke daftar: apa yang saat ini bisa dipanggil agen. Digunakan oleh TSASPDMA.",
-    "placeholderRow6Source": "Domain templat agen (DSDMA) + petunjuk kandidat. Berasal dari konfigurasi templat agen.",
-    "placeholderRow7Source": "Penghitung kedalaman rekursi, digunakan oleh ASPDMA untuk membatasi rekursi lebih lanjut saat pentalan nurani aktif.",
-    "placeholderRow8Source": "Batas runtime pada iterasi pentalan nurani. Ditetapkan dalam konfigurasi agen.",
     "placeholderRow9Source": "Kurung kurawal ganda. Shard inline (<code>pdma_framing.txt</code>) yang disubstitusikan ke dalam prompt PDMA saat pemuatan. Bagian dari perakitan prompt PDMA poliglot, tidak dimuat secara terpisah.",
     "placeholderFoot": "Set placeholder lengkap bervariasi per prompt; grep <code>{[a-z_]+}</code> terhadap YAML mana pun untuk melihat daftar lengkap untuk file tersebut.",
     "sec7Label": "7. Glosarium",
@@ -1381,7 +1349,6 @@
     "whyRoles1Heading": "Peran berbeda, bukan bagian yang dapat dipertukarkan",
     "whyRoles1Body": "Maverick menangani penalaran mendalam di mana anggaran konteks penuh penting. Scout membawa tingkatan interaktif di mana latensi mendominasi. Qwen 3.6 menjangkau jalur penalaran poliglot yang diharuskan Konstitusi dalam 29 bahasa. Gemma 4 adalah opsi berjejak ringan yang membawa agen ke jangkauan perangkat keras biasa. Jajaran ini dipilih agar berbagai tingkatan kerja dialokasikan ke model yang benar-benar cocok, bukan memaksa satu model untuk melakukan segalanya.",
     "whyRoles2Heading": "Tiga keluarga model independen",
-    "whyRoles2Body": "Llama (Maverick + Scout), Qwen, dan Gemma berasal dari tiga jalur pelatihan independen dan tiga ekosistem penyedia independen. Hal ini penting untuk rantai fallback: CVE, perubahan lisensi, atau pemadaman penyedia pada satu keluarga tidak akan mematikan agen. Independensi di lapisan model adalah properti yang sama yang membuat komponen IDMA tangguh di lapisan penalaran.",
     "whyExcludedHeading": "Yang tidak masuk jajaran",
     "whyExcludedBody": "Model yang tidak dapat memenuhi lima kriteria, paling sering, model yang terlihat menarik dari segi harga token tetapi gagal pada keluaran terstruktur dan pemanggilan alat.",
     "whyExcludedFailure": "<strong>Mode kegagalan representatif (GPT-OSS-20B):</strong> &quot;pemilihan alat diperlukan, tetapi model tidak memanggil alat&quot;",
@@ -1532,7 +1499,6 @@
     "flywheelImageCaption": "Aplikasi CIRIS gratis dan runtime sumber terbuka memungkinkan orang menghasilkan jejak berpersetujuan dari tugas nyata, menggabungkannya ke dalam peta ruang fase bersama, dan mendorong alat operator yang lebih baik dan penelitian keselarasan.",
     "idmaEyebrow": "Status IDMA",
     "idmaH2": "Intuisi runtime dan peta medan agregat adalah lapisan yang saling melengkapi.",
-    "idmaBody": "IDMA bekerja saat runtime, memperkirakan apakah sumber-sumber di balik sebuah keputusan cukup independen. Korpus jejak bekerja di lapisan agregat, menunjukkan apa yang sebenarnya dilakukan agen dalam banyak tugas. Bersama-sama, keduanya menciptakan jalur dari keputusan langsung ke bukti penelitian yang dapat diaudit.",
     "idmaNote": "Pengukuran N_eff empiris pada korpus jejak juga merupakan dasar dari primitif federasi Proof of Benefit yang diusulkan. Lihat <a href=\"/federation\" class=\"text-brand-primary hover:underline\">halaman federasi</a> untuk bagaimana rencana arsitektur 3.X akan menggunakannya.",
     "benchmarksEyebrow": "Tolok ukur",
     "benchmarksH2": "Jejak melengkapi tolok ukur dengan menunjukkan perilaku yang berkelanjutan.",
@@ -3246,8 +3212,7 @@
         "how": "Integritas build melalui manifes modul bertanda tangan pasca-kuantum dari CIRISVerify (Ed25519 + ML-DSA-65 di atas hash pohon berkas lengkap), ditambah identitas bertanda tangan dan teratestasi untuk komponen federasi. Kesenjangan: mencakup rantai build dan modul milik CIRIS sendiri, bukan server MCP pihak ketiga secara sembarangan."
       },
       {
-        "name": "Eksekusi Kode Tak Terduga",
-        "how": "Gerbang conscience semantik (entropi, koherensi, veto optimisasi) berjalan pada setiap tindakan tool sebelum dijalankan, dan ketidakpastian dialihkan ke manusia. Kesenjangan: ini adalah tinjauan semantik, bukan sandbox kode yang deterministik."
+        "name": "Eksekusi Kode Tak Terduga"
       },
       {
         "name": "Peracunan Memori dan Konteks",
@@ -3266,8 +3231,7 @@
         "how": "Pipeline conscience menilai teks penjelasan agen itu sendiri, termasuk alasan yang ditampilkan kepada peninjau manusia, untuk mendeteksi kepercayaan diri berlebihan dan manipulasi sebelum manusia sempat melihatnya. Kesenjangan: audit ini menggunakan keluarga model yang sama dengan yang sedang diperiksa."
       },
       {
-        "name": "Agen Nakal",
-        "how": "Tiga lapisan: enam conscience menjaga setiap tindakan yang berdampak sebelum dijalankan, jejak audit bertanda tangan dan berantai hash membuat penyembunyian dapat dideteksi setelah kejadian, dan kill switch yang gagal secara aman memungkinkan manusia yang ditunjuk menghentikan agen yang menyimpang. Kesenjangan: mendeteksi agen yang menyimpang secara halus namun tetap koheren pada dasarnya memiliki batas."
+        "name": "Agen Nakal"
       }
     ],
     "footnote": "OWASP Top 10 for Agentic Applications, diterbitkan Desember 2025. Dipetakan ke CIRIS per Juli 2026. Beri tahu kami jika ada sel yang salah dan kami akan memperbaikinya.",
@@ -3290,13 +3254,11 @@
     "rows": [
       {
         "art": "Article 9",
-        "requires": "Jalankan proses risiko yang berkelanjutan dan mencakup seluruh siklus hidup: identifikasi, evaluasi, dan mitigasi risiko yang dapat diperkirakan, dengan bobot khusus pada kelompok rentan dan, sesuai 9(7), pada bias data pelatihan.",
-        "how": "Setiap tindakan melewati pipeline keputusan lima tahap (PDMA / CSDMA / DSDMA / IDMA / pemilihan tindakan) ditambah lapisan conscience sebelum dijalankan, dengan larangan DISCRIMINATION yang tertanam secara permanen dan jejak audit bertanda tangan sebagai catatan yang membuktikan langkah-langkah tersebut berhasil. Untuk risiko ekstrem, gerbang Catastrophic-Risk Evaluation dalam Constitution mensyaratkan red-team independen dan persetujuan ganda dari pihak eksternal."
+        "requires": "Jalankan proses risiko yang berkelanjutan dan mencakup seluruh siklus hidup: identifikasi, evaluasi, dan mitigasi risiko yang dapat diperkirakan, dengan bobot khusus pada kelompok rentan dan, sesuai 9(7), pada bias data pelatihan."
       },
       {
         "art": "Article 12",
-        "requires": "Catat peristiwa secara otomatis sepanjang masa pakai sistem sehingga perilakunya dapat dilacak.",
-        "how": "Jejak audit bertanda tangan dan berantai hash (dirantai dengan SHA-256, ditandatangani dengan Ed25519), bukan sekadar berkas log biasa, sehingga setiap tindakan yang tercatat tahan terhadap perubahan diam-diam dan dapat diverifikasi secara independen."
+        "requires": "Catat peristiwa secara otomatis sepanjang masa pakai sistem sehingga perilakunya dapat dilacak."
       },
       {
         "art": "Article 13",
@@ -3411,13 +3373,9 @@
     "whoP3": "Tidak ada apa pun dalam rancangannya yang mengkhususkan hal ini hanya untuk server-server yang kami jalankan. Peer mana pun yang menyimpan jejak Anda dengan izin Anda dapat memberikan kesaksian tentangnya, dan skor yang ditulis oleh satu peer dilayani dengan cara yang sama seperti skor yang ditulis oleh peer lain, masing-masing membawa kunci yang menuliskannya. Saat ini, server-server kanonis menangani hal ini untuk agen-agen baru, karena di sanalah jejak agen baru pertama kali mendarat.",
     "measureHead": "Apa yang diukur oleh angka ini",
     "measureP1": "Angka ini tidak mengukur apakah seorang agen baik. Angka ini mengukur seberapa besar pemeriksaan independen yang berdiri di belakang catatannya.",
-    "measureP2": "Setiap jejak keputusan membawa sebelas sinyal. Lima berasal dari pemeriksaan yang dijalankan agen sebelum ia bertindak: seberapa masuk akal permintaan tersebut, seberapa cocok permintaan itu dengan domain agen, berapa banyak sumber independen yang mendukungnya, seberapa besar tumpang tindih antara sumber-sumber tersebut, dan apakah penalarannya terlihat rentan. Enam lainnya berasal dari gerbang nurani: apakah tindakan tersebut lolos, apakah dibatalkan, dan bagaimana hasilnya pada entropi, koherensi, veto optimisasi, dan kerendahan hati epistemik.",
-    "measureP3": "Penilai menyusun sejumlah jejak terbaru dalam suatu periode ke dalam sebuah tabel, satu baris untuk setiap jejak dan satu kolom untuk setiap sinyal, lalu mempelajari bagaimana kolom-kolom itu bergerak bersama. Jika semuanya bergerak sebagai satu, berarti sebelas sinyal itu hanyalah satu sinyal yang memakai sebelas nama, dan ukurannya turun mendekati satu. Jika mereka bervariasi secara independen, ukurannya naik.",
     "measureCallout": "Seribu pengamatan yang sepakat karena semuanya berasal dari sumber yang sama, dihitung sebagai satu pengamatan saja. Itulah inti gagasannya, dan itulah yang membuat angka ini mahal untuk dipalsukan.",
-    "measureP4": "Hasilnya dipetakan ke dalam sebuah rentang dari nol hingga satu. Di bawah batas bawah tertentu, tidak ada cukup batasan independen untuk menyatakan apa pun, sehingga skornya nol, bukan sekadar tebakan. Di atas target tertentu, rentangnya penuh. Di antara keduanya, skor naik secara bertahap dan merata.",
     "limitsHead": "Apa yang tidak dikatakan oleh sebuah skor",
     "limitsP1": "Rancangan lengkapnya memiliki lima faktor: identitas inti, integritas, ketahanan, kesadaran akan ketidaklengkapannya sendiri, dan koherensi yang berkelanjutan. Kelimanya dikalikan satu sama lain, sehingga jika salah satu bernilai nol, seluruh hasilnya menjadi nol. Itu memang disengaja. Sebuah sistem tidak dapat mengorbankan salah satu faktor ini demi tampil lebih baik pada faktor lainnya.",
-    "limitsP2": "Hanya koherensi yang berkelanjutan yang dipublikasikan, karena itulah satu-satunya faktor yang benar-benar dihitung oleh pengukuran ini. Keempat faktor lainnya membutuhkan sinyal yang belum bisa diturunkan oleh penilai. Mempublikasikan hasil kali dari empat tebakan dan satu pengukuran berarti mengada-adakan sebuah angka, sehingga kode ini menolak melakukannya, dan kami menyatakannya di sini.",
     "limitsP3": "Karena itu, bacalah sebuah skor sebagaimana adanya: sebuah pernyataan dari pihak lain yang bernama, tentang seberapa besar batasan independen yang berdiri di belakang catatan seorang agen, selama suatu periode waktu tertentu. Skor bukan sertifikasi, dan bukan pula sebuah putusan.",
     "honestHead": "Apa yang membuatnya jujur",
     "honest1Head": "Penilaian diri tidak dapat dinyatakan",

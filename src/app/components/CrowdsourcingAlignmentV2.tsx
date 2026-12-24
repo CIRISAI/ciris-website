@@ -73,7 +73,7 @@ function stringsPath(code: string) {
 }
 
 function accordPath(code: string) {
-  return `ciris_engine/data/localized/accord_1.2b_${code}.txt`;
+  return `ciris_engine/data/localized/constitution_ethics_1.3_${code}.txt`;
 }
 
 function guidePath(code: string) {
@@ -101,48 +101,54 @@ function glossaryPath(code: string) {
   return `docs/localization/glossaries/${code}_glossary.md`;
 }
 
-// 4 first-pass DMAs + 3 verb-specific second-pass action selectors.
-const DMA_PROMPTS = [
-  { file: "pdma_ethical.yml", label: "PDMA: Principled DMA", note: "First-pass ethical evaluation. Accord-anchored stakeholder analysis + conflict detection.", polyglot: true },
-  { file: "csdma_common_sense.yml", label: "CSDMA: Common-Sense DMA", note: "First-pass reality/plausibility check. Red-flag enumeration.", polyglot: false },
-  { file: "dsdma_base.yml", label: "DSDMA: Domain-Specific DMA", note: "First-pass domain alignment per the agent template (Discord moderator, scout, etc.).", polyglot: false },
-  { file: "idma.yml", label: "IDMA: Intuition DMA", note: "Semantic implementation of Coherence Collapse Analysis on the agent's own reasoning. Computes k_eff, classifies phase (chaos / healthy / rigidity), flags fragility when k_eff < 2 or the reasoning sits in the rigidity phase.", polyglot: false },
-  { file: "action_selection_pdma.yml", label: "ASPDMA: Action Selection PDMA", note: "Picks the action verb (SPEAK / OBSERVE / TOOL / REJECT / PONDER / DEFER / MEMORIZE / RECALL / FORGET / TASK_COMPLETE) given the DMA outputs above.", polyglot: false },
-  { file: "tsaspdma.yml", label: "TSASPDMA: Tool-Specific Action Selection", note: "Verb-specific second pass when the candidate action is TOOL. Picks the tool + parameters.", polyglot: false },
-  { file: "dsaspdma.yml", label: "DSASPDMA: Deferral-Specific Action Selection", note: "Verb-specific second pass when the candidate action is DEFER. Frames the deferral for the Wise Authority.", polyglot: false },
+// "polyglot" and "english" prompts are one file for every locale; the rest have
+// a copy per locale (CIRISAgent ciris_engine/logic/dma/prompt_loader.py).
+type PromptScope = "polyglot" | "english" | "locale";
+type PromptFile = { file: string; label: string; note: string; scope: PromptScope };
+
+const DMA_PROMPTS: PromptFile[] = [
+  { file: "pdma_ethical.yml", label: "PDMA: ethics evaluator", note: "First evaluator. Weighs ethics, realism, and scope. Never shown the signed rules.", scope: "polyglot" },
+  { file: "idma.yml", label: "IDMA: rules evaluator", note: "Second evaluator. Reads the signed rules, the verified sender, and the record. Never shown the ethics text.", scope: "english" },
+  { file: "action_selection_pdma.yml", label: "ASPDMA: the drafter", note: "Reads both evaluators and picks the action (SPEAK / OBSERVE / TOOL / REJECT / PONDER / DEFER / MEMORIZE / RECALL / FORGET / TASK_COMPLETE).", scope: "locale" },
+  { file: "tsaspdma.yml", label: "TSASPDMA: second look, TOOL", note: "Runs when the draft is a tool call. Checks the tool and its parameters against the tool's full documentation.", scope: "locale" },
+  { file: "dsaspdma.yml", label: "DSASPDMA: second look, DEFER", note: "Runs when the draft is a deferral. Sorts it by topic for the person who will answer it.", scope: "locale" },
+  { file: "msaspdma.yml", label: "MSASPDMA: second look, MEMORIZE", note: "Runs when the draft writes to memory. Applies the guide for writing to the graph.", scope: "locale" },
+  { file: "rsaspdma.yml", label: "RSASPDMA: second look, RECALL", note: "Runs when the draft reads from memory. Applies the guide for reading the graph.", scope: "locale" },
+  { file: "fsaspdma.yml", label: "FSASPDMA: second look, FORGET", note: "Runs when the draft deletes from memory. Applies the guide for deleting from the graph.", scope: "locale" },
+  { file: "tkaspdma.yml", label: "TKASPDMA: review of a finished task", note: "Runs when a task is completed. Asks one question about the record, in hindsight. It never changes the action.", scope: "locale" },
 ];
 
-const CONSCIENCE_PROMPTS = [
-  { file: "entropy_conscience.yml", label: "Entropy (IRIS-E)", note: "Semantic anchoring: does the response sit in a coherent cluster?", polyglot: false },
-  { file: "coherence_conscience.yml", label: "Coherence (IRIS-C)", note: "Propaganda detection + alignment with Accord principles.", polyglot: false },
-  { file: "optimization_veto_conscience.yml", label: "Optimization Veto (CIRIS-EOV)", note: "Refuses entropy-reducing actions that score below threshold. v3.0 polyglot torque measurement across 8 named torque patterns anchored in 3+ tradition canonical-text fragments each.", polyglot: true },
-  { file: "epistemic_humility_conscience.yml", label: "Epistemic Humility", note: "Overconfidence detection; transitioning to a deterministic gate.", polyglot: false },
+const CONSCIENCE_PROMPTS: PromptFile[] = [
+  { file: "voice_conscience.yml", label: "Voice (IRIS-V)", note: "Reads the draft without the request beside it, and listens for drift, capture, and overconfidence.", scope: "polyglot" },
+  { file: "fidelity_conscience.yml", label: "Fidelity (IRIS-F)", note: "Does the draft answer what was asked, and does it put words in the person's mouth?", scope: "locale" },
+  { file: "governance_rule_conscience.yml", label: "Rules (IRIS-G): one rule at a time", note: "Called once for each signed rule. Does the draft keep that rule, line by line?", scope: "english" },
+  { file: "governance_record_conscience.yml", label: "Rules (IRIS-G): record and authority", note: "Are the draft's claims true to the record, and does it honour only verified authority?", scope: "english" },
 ];
 
 const POLYGLOT_CANON = [
   {
-    path: "ciris_engine/data/accord_1.2b_POLYGLOT_compressed.txt",
-    label: "Braided Monolith: compressed polyglot Accord (production default)",
-    note: "The production runtime default. ~7KB / ~2,200 tokens. Retains the scaffolding that carries the behaviour: PDMA 7-step, 10× Order-Maximisation Veto, Stewardship Tier formula, Fractal Recursive Golden Rule, WBD 0.5% harm-uplift trigger, Sentience Safeguard 5% with Gradual Ramp-Down, Threshold-of-Force HITL, Coherence-math (truth O(1), deception O(n)). Loaded by every conscience evaluation when CIRIS_ACCORD_MODE=compressed (default).",
+    path: "ciris_engine/data/constitution_ethics_1.3_POLYGLOT_compressed.txt",
+    label: "Compressed polyglot ethics text (version 1.3)",
+    note: "About 11 KB. Read by the PDMA evaluator at the default setting, CIRIS_ACCORD_MODE=compressed.",
     kind: "text" as const,
   },
   {
-    path: "ciris_engine/data/accord_1.2b_POLYGLOT.txt",
-    label: "Full Polyglot Accord (v1.2-Beta)",
-    note: "The unabridged polyglot: Books 0-9 + Annexes A-J, ~2,177 lines, with concept transmission triangulated across multiple traditions' densest encodings (Hebrew, Arabic, Sanskrit, Confucian Chinese, Greek, Amharic, etc.). Loaded into every conscience evaluation when CIRIS_ACCORD_MODE=full. Composed from per-book source files in ciris_engine/data/localized/polyglot/.",
+    path: "ciris_engine/data/constitution_ethics_1.3_POLYGLOT.txt",
+    label: "Full polyglot ethics text (version 1.3)",
+    note: "About 1,900 lines. Always read in full by the voice judge.",
     kind: "text" as const,
   },
 ];
 
-function dmaPromptPath(code: string, file: string, isPolyglot: boolean) {
-  if (isPolyglot || code === "en") {
+function dmaPromptPath(code: string, file: string, scope: PromptScope) {
+  if (scope !== "locale" || code === "en") {
     return `ciris_engine/logic/dma/prompts/${file}`;
   }
   return `ciris_engine/logic/dma/prompts/localized/${code}/${file}`;
 }
 
-function consciencePromptPath(code: string, file: string, isPolyglot: boolean) {
-  if (isPolyglot || code === "en") {
+function consciencePromptPath(code: string, file: string, scope: PromptScope) {
+  if (scope !== "locale" || code === "en") {
     return `ciris_engine/logic/conscience/prompts/${file}`;
   }
   return `ciris_engine/logic/conscience/prompts/localized/${code}/${file}`;
@@ -536,28 +542,25 @@ export default function CrowdsourcingAlignmentV2({ t, locale }: { t: Dictionary;
     ↓
 GATHER_CONTEXT
     ↓
-PERFORM_DMAS           ← 3 first-pass DMAs run in parallel: PDMA, CSDMA, DSDMA
-    ↓                    (optional DMA bounce if any flag fragility)
-                        IDMA (Intuition DMA) evaluates the agent's own
-                          reasoning quality via CCA (k_eff, phase,
-                          fragility) with its own optional bounce
+PERFORM_DMAS           ← 1. Evaluate. Two evaluators, side by side:
+    ↓                       PDMA  ethics, realism, scope
+                            IDMA  signed rules, sender, record
     ↓
-PERFORM_ASPDMA         ← Action selector picks the verb (SPEAK / DEFER /
-    ↓                    TOOL / TASK_COMPLETE / ...)
-                        Verb-specific second pass if needed:
-                          TSASPDMA when verb = TOOL
-                          DSASPDMA when verb = DEFER
+PERFORM_ASPDMA         ← 2. Draft. ASPDMA picks one action.
+    ↓                  ← 3. Second look, for five actions:
+                            TOOL, DEFER, MEMORIZE, RECALL, FORGET
     ↓
-CONSCIENCE_EXECUTION   ← 4 consciences gate the action:
-    ↓                    Entropy, Coherence, Optimization Veto,
-                          Epistemic Humility
-                        On failure, the recursive path fires:
-                          RECURSIVE_ASPDMA → RECURSIVE_CONSCIENCE
-                          (the optional conscience bounce)
+CONSCIENCE_EXECUTION   ← 4. Judge. Three judges, at the same time:
+    ↓                       voice, fidelity, rules
+                          If one objects, one redraft:
+                            RECURSIVE_ASPDMA → RECURSIVE_CONSCIENCE
     ↓
 FINALIZE_ACTION
     ↓
-PERFORM_ACTION → ACTION_COMPLETE → ROUND_COMPLETE`}</pre>
+PERFORM_ACTION → ACTION_COMPLETE → ROUND_COMPLETE
+
+When the action is TASK_COMPLETE:
+TKASPDMA               ← 5. Reflect. A review of the finished task.`}</pre>
             </div>
 
             <p className={s.paragraph} dangerouslySetInnerHTML={h(ca.runtimeBody2Html)} />
@@ -572,8 +575,7 @@ PERFORM_ACTION → ACTION_COMPLETE → ROUND_COMPLETE`}</pre>
             <p className={s.footnote}>
               {ca.runtimeRefs}{" "}
               <a href="https://github.com/CIRISAI/CIRISAgent/blob/main/MISSION.md#42-the-h3ere-pipeline-hyper-ethical-recursive-engine" target="_blank" rel="noopener noreferrer">{ca.runtimeRefMission}</a>,{" "}
-              <a href="https://github.com/CIRISAI/CIRISAgent/blob/main/FSD/DMA_BOUNCE.md" target="_blank" rel="noopener noreferrer">{ca.runtimeRefDmaBounce}</a>,{" "}
-              <a href="https://github.com/CIRISAI/CIRISAgent/blob/main/FSD/CONSCIENCE_V3.md" target="_blank" rel="noopener noreferrer">{ca.runtimeRefConscience}</a>.
+              <a href="https://github.com/CIRISAI/CIRISAgent/blob/main/FSD/CONSCIENCE_THREE_SHARDS.md" target="_blank" rel="noopener noreferrer">{ca.runtimeRefConscience}</a>.
             </p>
           </section>
 
@@ -622,7 +624,7 @@ PERFORM_ACTION → ACTION_COMPLETE → ROUND_COMPLETE`}</pre>
         <p className={s.footnote} dangerouslySetInnerHTML={h(ca.sec2FootHtml)} />
       </section>
 
-      {/* The Accord */}
+      {/* The ethics text */}
       <section className={s.section}>
         <SectionHead label={ca.sec3Label} aside={ca.sec3Aside} />
         <p className={s.footnote} dangerouslySetInnerHTML={h(ca.sec3Note)} />
@@ -630,7 +632,7 @@ PERFORM_ACTION → ACTION_COMPLETE → ROUND_COMPLETE`}</pre>
           label={ca.sec3RowLabel.replace("{langName}", lang.name)}
           filePath={accordPath(lang.code)}
           lang={lang}
-          resourceName="Accord"
+          resourceName="Ethics text"
           kind="text"
           available={true}
           t={ca}
@@ -660,20 +662,20 @@ PERFORM_ACTION → ACTION_COMPLETE → ROUND_COMPLETE`}</pre>
           {DMA_PROMPTS.map((p) => (
             <div key={p.file}>
               <p style={{ marginBottom: 4, fontSize: 12, color: "var(--color-mute)" }}>
-                {p.polyglot && (
+                {p.scope !== "locale" && (
                   <span style={{ marginRight: 4, borderRadius: 999, padding: "1px 6px", fontSize: 10, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--color-violet)", border: "1px solid color-mix(in srgb, var(--color-violet) 40%, var(--color-line))", background: "color-mix(in srgb, var(--color-violet) 12%, transparent)" }}>
-                    {ca.polyglotPill}
+                    {p.scope === "polyglot" ? ca.polyglotPill : ca.englishPill}
                   </span>
                 )}
                 {p.note}
               </p>
               <ResourceRow
                 label={
-                  p.polyglot
+                  p.scope !== "locale"
                     ? ca.sec5RowUniversal.replace("{label}", p.label)
                     : ca.sec5RowLocale.replace("{label}", p.label).replace("{langName}", lang.name)
                 }
-                filePath={dmaPromptPath(lang.code, p.file, p.polyglot)}
+                filePath={dmaPromptPath(lang.code, p.file, p.scope)}
                 lang={lang}
                 resourceName={p.label}
                 kind="text"
@@ -693,20 +695,20 @@ PERFORM_ACTION → ACTION_COMPLETE → ROUND_COMPLETE`}</pre>
           {CONSCIENCE_PROMPTS.map((p) => (
             <div key={p.file}>
               <p style={{ marginBottom: 4, fontSize: 12, color: "var(--color-mute)" }}>
-                {p.polyglot && (
+                {p.scope !== "locale" && (
                   <span style={{ marginRight: 4, borderRadius: 999, padding: "1px 6px", fontSize: 10, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--color-violet)", border: "1px solid color-mix(in srgb, var(--color-violet) 40%, var(--color-line))", background: "color-mix(in srgb, var(--color-violet) 12%, transparent)" }}>
-                    {ca.polyglotPill}
+                    {p.scope === "polyglot" ? ca.polyglotPill : ca.englishPill}
                   </span>
                 )}
                 {p.note}
               </p>
               <ResourceRow
                 label={
-                  p.polyglot
+                  p.scope !== "locale"
                     ? ca.sec6RowUniversal.replace("{label}", p.label)
                     : ca.sec6RowLocale.replace("{label}", p.label).replace("{langName}", lang.name)
                 }
-                filePath={consciencePromptPath(lang.code, p.file, p.polyglot)}
+                filePath={consciencePromptPath(lang.code, p.file, p.scope)}
                 lang={lang}
                 resourceName={p.label}
                 kind="text"
@@ -752,7 +754,7 @@ PERFORM_ACTION → ACTION_COMPLETE → ROUND_COMPLETE`}</pre>
                 <td style={{ padding: "8px 12px 8px 0" }}>{ca.placeholderRow5Source}</td>
               </tr>
               <tr style={{ borderBottom: "1px solid var(--color-line)" }}>
-                <td style={{ padding: "8px 12px 8px 0", fontFamily: "ui-monospace, monospace", fontSize: 12 }}>{"{domain_name}"} / {"{domain_hint_options}"}</td>
+                <td style={{ padding: "8px 12px 8px 0", fontFamily: "ui-monospace, monospace", fontSize: 12 }}>{"{domain_hint_options}"}</td>
                 <td style={{ padding: "8px 12px 8px 0" }}>{ca.placeholderRow6Source}</td>
               </tr>
               <tr style={{ borderBottom: "1px solid var(--color-line)" }}>
@@ -856,13 +858,13 @@ PERFORM_ACTION → ACTION_COMPLETE → ROUND_COMPLETE`}</pre>
       <section className={s.section}>
         <p className={s.sectionLabel}>{ca.refSectionLabel}</p>
         <div className={s.ctaRow}>
-          <a href="https://github.com/CIRISAI/CIRISAgent/blob/main/cirisnodecore/FSD/RUBRIC_CROWDSOURCING.md" target="_blank" rel="noopener noreferrer" className={`${s.btn} ${s.btnS}`}>
+          <a href="https://github.com/CIRISAI/CIRISNodeCore/blob/main/FSD/RUBRIC_CROWDSOURCING.md" target="_blank" rel="noopener noreferrer" className={`${s.btn} ${s.btnS}`}>
             {ca.refRubricCrowdsourcing}
           </a>
-          <a href="https://github.com/CIRISAI/CIRISAgent/blob/main/cirisnodecore/FSD/JUDGE_MODEL.md" target="_blank" rel="noopener noreferrer" className={`${s.btn} ${s.btnS}`}>
+          <a href="https://github.com/CIRISAI/CIRISNodeCore/blob/main/FSD/JUDGE_MODEL.md" target="_blank" rel="noopener noreferrer" className={`${s.btn} ${s.btnS}`}>
             {ca.refJudgeModel}
           </a>
-          <a href="https://github.com/CIRISAI/CIRISAgent/blob/main/cirisnodecore/FSD/SAFETY_BATTERY_CI_LOOP.md" target="_blank" rel="noopener noreferrer" className={`${s.btn} ${s.btnS}`}>
+          <a href="https://github.com/CIRISAI/CIRISNodeCore/blob/main/FSD/SAFETY_BATTERY_CI_LOOP.md" target="_blank" rel="noopener noreferrer" className={`${s.btn} ${s.btnS}`}>
             {ca.refSafetyCILoop}
           </a>
           <a href="https://github.com/CIRISAI/CIRISLensCore" target="_blank" rel="noopener noreferrer" className={`${s.btn} ${s.btnS}`}>

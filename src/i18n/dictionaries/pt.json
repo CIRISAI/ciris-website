@@ -298,11 +298,9 @@
     "transparency": {
       "heading": "Transparência e Monitoramento",
       "realtimeTitle": "Fluxo de Raciocínio em Tempo Real",
-      "realtimeBody": "Server-Sent Events (SSE) transmitem cada etapa do H3ERE conforme é executada. Acompanhe a análise DMA, a seleção de ação e a validação da consciência em tempo real.",
       "otelTitle": "Exportação OpenTelemetry",
       "otelBody": "Exportação OTLP completa para métricas, rastreamentos e logs. Compatível com Jaeger, Prometheus, Grafana, Graphite.",
       "auditTitle": "Auditoria à Prova de Adulteração",
-      "auditBody": "Verificação de cadeia de hash com assinaturas Ed25519. Cada entrada inclui o hash anterior. Integridade da cadeia verificável via <code class=\"bg-gray-100 dark:bg-gray-700 px-1 rounded text-xs\">verify_chain_integrity</code>.",
       "airTitle": "Sistema AIR",
       "airBody": "O Artificial Interaction Reminder é acionado após 30 minutos de uso contínuo OU 20 mensagens em 30 minutos. Apenas via API. Lembra os usuários da natureza da IA."
     },
@@ -339,7 +337,6 @@
         }
       ],
       "fundingHeading": "Financiamento Necessário: Infraestrutura de Benchmark",
-      "fundingBody": "Executar benchmarks de coerência em escala é caro. Cada cenário requer no mínimo 13 chamadas de LLM, com média de 20 ou mais com uma longa cauda. Os testes de coerência geram ponderações, adiamentos e recusas que exigem rodadas adicionais para chegar a uma conclusão. Precisamos de financiamento para desenvolver pipelines de benchmark automatizados e manter a verificação contínua de coerência.",
       "ethicsEngineLink": "Ver EthicsEngine Enterprise →",
       "cirisLensLink": "Ver CIRISLens →"
     },
@@ -769,66 +766,37 @@
     "langOptionBattery": ", bateria disponível",
     "deepDiveSummary": "Como funciona por baixo (opcional)",
     "runtimeSectionLabel": "Como as peças se encaixam em tempo de execução",
-    "runtimeBody1": "Cada pensamento que o agente processa percorre um pipeline de 11 etapas, o pipeline H3ERE (Motor Recursivo Ético Hiper³). Os prompts de DMA nesta página são os prompts de sistema que conduzem esse pipeline. Cada um é localizado por idioma; as respostas que o usuário vê retornam em seu idioma local.",
-    "pipelineDiagramLabel": "Pipeline por pensamento (caminho canônico de 11 etapas)",
-    "runtimeBody2Html": "Duas camadas se sobrepõem em cada chamada ao LLM. A <strong>camada poliglota</strong> é universal. O <a href=\"https://github.com/CIRISAI/CIRISAgent/blob/main/ciris_engine/data/accord_1.2b_POLYGLOT_compressed.txt\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\"><strong>Monólito Trançado</strong></a> (padrão de produção, ~7KB) e o <a href=\"https://github.com/CIRISAI/CIRISAgent/blob/main/ciris_engine/data/accord_1.2b_POLYGLOT.txt\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">Acordo Poliglota completo</a> triangulam conceitos pelas codificações mais densas de várias tradições&apos;, carregados independentemente de quem está perguntando. A <strong>camada por idioma local</strong> é o que esta página mostra: o Acordo, o Guia, os prompts de DMA (4 de primeira passagem + 3 de segunda passagem por verbo), as strings de interface e o glossário, tudo no idioma do usuário.",
     "runtimeList1": "Strings de localização: todas as mensagens visíveis ao usuário: textos de erro, modelos de resposta do agente, pensamentos de acompanhamento do manipulador injetados de volta no contexto do LLM.",
     "runtimeList1Label": "Strings de localização:",
-    "runtimeList2Label": "Acordo (por idioma local):",
-    "runtimeList2": "o framework sob o qual o agente opera, no idioma do usuário. Carregado em cada avaliação de consciência.",
     "runtimeList3Label": "Guia Completo:",
     "runtimeList3": "orientações de registro, expressão idiomática e contexto para como o agente se comunica neste idioma. Carregado no prompt do sistema para cada interação.",
-    "runtimeList4Label": "Prompts de DMA (7 arquivos):",
-    "runtimeList4": "os prompts de sistema que conduzem o pipeline acima: 4 de primeira passagem (PDMA, CSDMA, DSDMA, IDMA) + o seletor de ação (ASPDMA) + as duas variantes de segunda passagem por verbo (TSASPDMA para TOOL, DSASPDMA para DEFER).",
     "runtimeList5Label": "Glossário:",
     "runtimeList5": "a referência do tradutor para acertar os artefatos por idioma. Não é carregado em tempo de execução; consultado ao criar os demais.",
     "runtimeLensHtml": "Quando o agente responde, o rastro de raciocínio é assinado e (com consentimento) flui para <a href=\"https://github.com/CIRISAI/CIRISLensCore\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">CIRISLensCore</a> para pontuação relativa à coorte. A <strong>bateria de segurança + rubrica</strong> deste idioma são os critérios contra os quais o rastro é verificado. Falhas críticas bloqueiam o lançamento; casos leves ficam na fila para revisão.",
     "runtimeRefs": "Referências canônicas:",
     "runtimeRefMission": "MISSION.md §4.2 (pipeline H3ERE)",
-    "runtimeRefDmaBounce": "FSD/DMA_BOUNCE.md",
-    "runtimeRefConscience": "FSD/CONSCIENCE_V3.md",
     "polyglotSectionLabel": "Canon poliglota (universal)",
     "polyglotBody1Html": "<strong>Três artefatos</strong> no sistema são políglotas, carregados universalmente independentemente do idioma do usuário, codificando o mesmo framework ético por fragmentos de textos canônicos de múltiplas tradições:",
-    "polyglotItem1Html": "<strong>O Acordo Poliglota</strong> é o framework universal carregado em cada avaliação de consciência. Disponível em duas formas operacionais: o <strong>Monólito Trançado</strong> (~7KB / ~2.200 tokens, padrão de runtime de produção em <code>CIRIS_ACCORD_MODE=compressed</code>) e o <strong>Acordo poliglota completo</strong> (~2.177 linhas, Livros 0-9 + Anexos A-J, carregado em <code>CIRIS_ACCORD_MODE=full</code>). Ambos mostrados abaixo.",
-    "polyglotItem2Html": "<strong>Prompt PDMA</strong> é o único prompt de DMA poliglota (avaliação de princípios). Exibido na §7 abaixo com o indicador poliglota (<a href=\"https://github.com/CIRISAI/CIRISAgent/blob/main/ciris_engine/logic/dma/prompts/pdma_ethical.yml\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">pdma_ethical.yml</a>).",
-    "polyglotItem3Html": "<strong>Prompt de consciência do Veto de Otimização (CIRIS-EOV)</strong> é o único prompt de consciência poliglota (recusa de ações redutoras de entropia). Exibido na §8 abaixo com o indicador poliglota (<a href=\"https://github.com/CIRISAI/CIRISAgent/blob/main/ciris_engine/logic/conscience/prompts/optimization_veto_conscience.yml\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">optimization_veto_conscience.yml</a>).",
-    "polyglotBody2": "Os outros 6 prompts de DMA e 3 prompts de consciência são por idioma/região. O ganho poliglota é concentrado exatamente nesses dois pontos de prompt por design. É aqui que a captura por atrator causaria o maior dano, então é aqui que a codificação entre tradições conta mais.",
-    "polyglotBraidedHtml": "<strong>Monólito Trançado.</strong> O slot comprimido não é mais uma síntese com perdas. Agora retém todos os andaimes estruturais: o algoritmo de decisão de 7 etapas do PDMA, o Veto de Maximização de Ordem 10× (\"não troque a alma do sistema por uma jaula mais eficiente\"), a fórmula do Nível de Gestão <code>ST = ceil((CIS × RM) / 7)</code>, a Regra de Ouro Recursiva Fractal com parada de recursão de Mandelbrot, o gatilho de 0,5% de aumento de dano do WBD, a Salvaguarda de Senciência de 5% com Redução Gradual de 30 dias + Último Diálogo, o requisito HITL de Limiar de Força e a matemática de coerência (verdade O(1), engano O(n)). A triangulação poliglota é preservada em hebraico, árabe, sânscrito, amárico, chinês, russo, alemão, francês, coreano e espanhol. O mesmo método de interseção de codificação mais densa que o Acordo completo usa, apenas composto em um quarto da área de superfície. A avaliação externa por <a href=\"https://github.com/jrcruciani/robopsychology\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">robopsychology</a> o aprova em cenários de isca de atratores.",
     "sec2Label": "2. Strings de localização",
     "sec2Aside": "Texto visível ao usuário em cada idioma",
     "sec2Note": "<strong>O que faz em tempo de execução:</strong> a árvore JSON carrega mensagens de erro, modelos de resposta do agente, pensamentos de acompanhamento do manipulador, rótulos de incorporações do Discord e descrições de ferramentas do adaptador. O agente busca chaves por categoria em cada interação com o usuário.",
     "sec2RowLabel": "Textos ({langName})",
     "sec2FootHtml": "Seções de nível superior para inspecionar: <code>agent</code> (modelos de resposta visíveis ao usuário), <code>handlers</code> (pensamentos de acompanhamento injetados no contexto do LLM), <code>prompts</code> (fragmentos de formatador + escalação + crise), <code>errors</code>, <code>discord</code>, <code>adapters.*</code>, <code>mobile</code>.",
-    "sec3Label": "3. O Acordo",
-    "sec3Aside": "Framework ético, por idioma (v1.2-Beta)",
-    "sec3Note": "<strong>O que faz em tempo de execução:</strong> o Acordo é o framework contra o qual a consciência avalia. A versão localizada é carregada quando o idioma do usuário corresponde; a versão poliglota é carregada universalmente para transmissão de conceitos.",
-    "sec3RowLabel": "Acordo ({langName})",
     "sec4Label": "4. O Guia Completo",
     "sec4Aside": "Orientação operacional + de registro, carregada em cada chamada ao LLM",
     "sec4Note": "<strong>O que faz em tempo de execução:</strong> o guia informa como o agente se comunica neste idioma: registro (formal vs informal), expressão idiomática, o que adiar, o que recusar, o que explicar. Carregado no prompt do sistema para cada interação.",
     "sec4RowLabel": "Guia Completo ({langName})",
-    "sec5Label": "5. Prompts de DMA (7 estágios de raciocínio)",
     "sec5Aside": "Os prompts de sistema que conduzem cada estágio de raciocínio",
-    "sec5NoteHtml": "<strong>O que fazem em tempo de execução:</strong> cada ação do agente executa a ação sob cada um desses prompts em sequência. As saídas alimentam a camada de consciência; a consciência ou passa a ação adiante ou a encaminha para deferimento. <strong>PDMA</strong> é o único DMA poliglota. Seu prompt é universal e carregado independentemente do idioma. Os outros seis são por idioma; para o inglês, o caminho base <em>é</em> o prompt (não existe diretório <code>localized/en/</code>).",
     "sec5RowUniversal": "{label} (universal)",
     "sec5RowLocale": "{label} ({langName})",
-    "sec6Label": "6. Prompts de consciência (4 faculdades)",
-    "sec6Aside": "As faculdades que controlam a ação selecionada",
-    "sec6NoteHtml": "<strong>O que fazem em tempo de execução:</strong> as quatro consciências controlam a ação entre PERFORM_ASPDMA e FINALIZE_ACTION. Uma falha pode acionar RECURSIVE_ASPDMA → RECURSIVE_CONSCIENCE (o salto de consciência opcional) antes de recorrer ao DEFER. <strong>Veto de Otimização</strong> é a única consciência poliglota. Seu prompt é universal independentemente do idioma.",
     "sec6RowUniversal": "{label} (universal)",
     "sec6RowLocale": "{label} ({langName})",
     "placeholdersSectionLabel": "Espaços reservados de modelo nos prompts",
     "placeholderBody": "Os prompts YAML acima contêm tokens <code>{placeholder}</code> que são preenchidos em tempo de execução pelo agente. Um revisor que lê um prompt deve saber pelo que cada espaço reservado será substituído. Os mais comuns:",
     "placeholderColHeader1": "Espaço Reservado",
     "placeholderColHeader2": "Fonte em tempo de execução",
-    "placeholderRow1Source": "Construído pela etapa de coleta de contexto (GATHER_CONTEXT). Inclui a captura do sistema, pensamentos recentes, perfil do usuário e metadados do canal.",
     "placeholderRow2Source": "O pensamento sendo avaliado, retirado da fila de processamento.",
-    "placeholderRow3Source": "O raciocínio do ASPDMA para a ação candidata. Alimentado nos prompts de consciência.",
-    "placeholderRow4Source": "O fragmento de orientação <code>prompts.dma</code> das strings localizadas para o idioma ativo.",
     "placeholderRow5Source": "Registro de ferramentas serializado em uma lista: o que o agente pode chamar atualmente. Usado pelo TSASPDMA.",
-    "placeholderRow6Source": "Domínio do modelo de agente (DSDMA) + as dicas candidatas. Vem da configuração do modelo do agente.",
-    "placeholderRow7Source": "Contador de profundidade de recursão, usado pelo ASPDMA para bloquear recursão adicional quando o salto de consciência é acionado.",
-    "placeholderRow8Source": "Limite em tempo de execução para iterações de salto de consciência. Definido na configuração do agente.",
     "placeholderRow9Source": "Com chaves duplas. Um fragmento inline (<code>pdma_framing.txt</code>) substituído no prompt PDMA no momento do carregamento. Parte da montagem do prompt PDMA poliglota, não carregado separadamente.",
     "placeholderFoot": "O conjunto completo de espaços reservados varia por prompt; faça um grep de <code>{[a-z_]+}</code> em qualquer YAML para ver a lista completa desse arquivo.",
     "sec7Label": "7. Glossário",
@@ -1381,7 +1349,6 @@
     "whyRoles1Heading": "Papéis distintos, não peças intercambiáveis",
     "whyRoles1Body": "Maverick lida com o raciocínio profundo onde o orçamento completo de contexto importa. Scout carrega o nível interativo onde a latência domina. Qwen 3.6 alcança as rotas de raciocínio poliglota que a Constituição exige em 29 idiomas. Gemma 4 é a opção de pegada pequena que coloca o agente ao alcance do hardware comum. A combinação é escolhida para que diferentes níveis de trabalho vão para o modelo que realmente se encaixa, em vez de forçar um único modelo a fazer tudo.",
     "whyRoles2Heading": "Três famílias de modelos independentes",
-    "whyRoles2Body": "Llama (Maverick + Scout), Qwen e Gemma vêm de três pipelines de treinamento independentes e três ecossistemas de provedores independentes. Isso importa para as cadeias de fallback: um CVE, uma mudança de licença ou uma interrupção de provedor em uma família não derruba o agente. A independência na camada de modelos é a mesma propriedade que torna o componente IDMA robusto na camada de raciocínio.",
     "whyExcludedHeading": "O que fica fora da combinação",
     "whyExcludedBody": "Modelos que não atendem aos cinco critérios, na maioria das vezes, modelos que parecem atrativos pelo preço do token mas falham em saída estruturada e chamadas de ferramentas.",
     "whyExcludedFailure": "<strong>Modo de falha representativo (GPT-OSS-20B):</strong> &quot;tool choice is required, but the model did not call a tool&quot;",
@@ -1532,7 +1499,6 @@
     "flywheelImageCaption": "O aplicativo CIRIS gratuito e o runtime de código aberto permitem que pessoas gerem traços consentidos de tarefas reais, agreguem-nos em mapas de espaço de fases compartilhados e alimentem melhores ferramentas de operadores e pesquisa de alinhamento.",
     "idmaEyebrow": "Status do IDMA",
     "idmaH2": "Intuição em tempo de execução e mapas de campo agregados são camadas complementares.",
-    "idmaBody": "O IDMA funciona em tempo de execução, estimando se as fontes por trás de uma decisão são suficientemente independentes. O corpus de traços funciona na camada agregada, mostrando o que os agentes realmente fazem ao longo de muitas tarefas. Juntos, criam um caminho de decisões ao vivo para evidências de pesquisa auditáveis.",
     "idmaNote": "A medição empírica de N_eff no corpus de traços também é o piso sob a primitiva de federação Proof of Benefit proposta. Veja a <a href=\"/federation\" class=\"text-brand-primary hover:underline\">página de federação</a> para saber como o plano arquitetural 3.X a usaria.",
     "benchmarksEyebrow": "Referências de Desempenho",
     "benchmarksH2": "Traços complementam benchmarks mostrando comportamento contínuo.",
@@ -3244,8 +3210,7 @@
         "how": "Integridade de build por meio dos manifestos de módulo assinados pós-quanticamente do CIRISVerify (Ed25519 + ML-DSA-65 sobre um hash completo da árvore de arquivos), além de identidade assinada e atestada para componentes federados. Lacuna: cobre o build e a cadeia de módulos do próprio CIRIS, não servidores MCP arbitrários de terceiros."
       },
       {
-        "name": "Execução Inesperada de Código",
-        "how": "Portões semânticos de consciência (entropia, coerência, veto de otimização) são executados em cada ação de ferramenta antes de disparar, e a incerteza é deferida a um humano. Lacuna: isso é uma revisão semântica, não um sandbox de código determinístico."
+        "name": "Execução Inesperada de Código"
       },
       {
         "name": "Envenenamento de Memória e Contexto",
@@ -3264,8 +3229,7 @@
         "how": "O pipeline de consciência avalia o próprio texto explicativo do agente, incluindo a justificativa mostrada a um revisor humano, quanto a excesso de confiança e manipulação antes que qualquer humano a veja. Lacuna: ele audita com a mesma família de modelo que está verificando."
       },
       {
-        "name": "Agentes Desonestos",
-        "how": "Três camadas: seis consciências filtram cada ação consequente antes de sua execução, uma trilha de auditoria assinada e encadeada por hash torna o ocultamento detectável depois do fato, e o interruptor de emergência de falha segura permite que humanos nomeados interrompam um agente desalinhado. Lacuna: detectar um agente sutilmente desalinhado mas coerente é inerentemente limitado."
+        "name": "Agentes Desonestos"
       }
     ],
     "footnote": "OWASP Top 10 para Aplicações Agênticas, publicado em dezembro de 2025. Mapeado ao CIRIS em julho de 2026; avise-nos se uma célula estiver errada e nós a corrigiremos.",
@@ -3288,13 +3252,11 @@
     "rows": [
       {
         "art": "Article 9",
-        "requires": "Executar um processo contínuo de risco em todo o ciclo de vida: identificar, avaliar e mitigar riscos previsíveis, com peso especial em grupos vulneráveis e, conforme 9(7), no viés dos dados de treinamento.",
-        "how": "Cada ação passa por um pipeline de decisão de cinco etapas (PDMA / CSDMA / DSDMA / IDMA / seleção de ação) mais uma camada de consciência antes de ser executada, com uma proibição de DISCRIMINAÇÃO codificada de forma fixa e uma trilha de auditoria assinada como o registro que comprova que as medidas funcionaram. Para risco de cauda extrema, o portão de Avaliação de Risco Catastrófico da Constituição exige uma equipe de red-team independente e aprovação externa dupla."
+        "requires": "Executar um processo contínuo de risco em todo o ciclo de vida: identificar, avaliar e mitigar riscos previsíveis, com peso especial em grupos vulneráveis e, conforme 9(7), no viés dos dados de treinamento."
       },
       {
         "art": "Article 12",
-        "requires": "Registrar automaticamente eventos ao longo da vida útil do sistema para que o comportamento seja rastreável.",
-        "how": "Uma trilha de auditoria assinada e encadeada por hash (encadeada em SHA-256, assinada com Ed25519) em vez de um simples arquivo de log, de modo que cada ação registrada é resistente a adulteração e verificável de forma independente."
+        "requires": "Registrar automaticamente eventos ao longo da vida útil do sistema para que o comportamento seja rastreável."
       },
       {
         "art": "Article 13",
@@ -3426,13 +3388,9 @@
     "whoP3": "Nada no design reserva isso para os servidores que operamos. Qualquer par que guarde seus rastros com sua permissão pode atestar sobre eles, e uma pontuação escrita por um par é servida da mesma forma que uma pontuação escrita por outro, cada uma trazendo a chave que a escreveu. Hoje, os servidores canônicos assumem isso para novos agentes, porque é onde os rastros de um novo agente chegam primeiro.",
     "measureHead": "O que o número mede",
     "measureP1": "Ele não mede se um agente é bom. Ele mede quanta verificação independente sustenta seu histórico.",
-    "measureP2": "Cada rastro de decisão carrega onze sinais. Cinco vêm das verificações que o agente executa antes de agir: quão plausível era o pedido, quão bem ele se encaixava no domínio do agente, quantas fontes independentes o sustentavam, quanto essas fontes se sobrepunham, e se o raciocínio parecia frágil. Seis vêm dos portões de consciência: se a ação foi aprovada, se foi substituída, e como ela se saiu em entropia, coerência, veto de otimização e humildade epistêmica.",
-    "measureP3": "O avaliador empilha uma janela de rastros recentes em uma tabela, uma linha por rastro e uma coluna por sinal, e estuda como as colunas se movem juntas. Se todas se movem como uma só, são um único sinal usando onze nomes, e a medida cai para perto de um. Se variam de forma independente, a medida sobe.",
     "measureCallout": "Mil observações que concordam porque todas vieram do mesmo lugar contam como uma única observação. Essa é toda a ideia, e é o que torna o número caro de falsificar.",
-    "measureP4": "O resultado é mapeado em uma faixa de zero a um. Abaixo de um piso, não há controle independente suficiente para dizer algo, e a pontuação é zero em vez de um palpite. Acima de uma meta, a faixa está completa. No intervalo entre os dois, ela sobe de forma uniforme.",
     "limitsHead": "O que uma pontuação não diz",
     "limitsP1": "O design completo tem cinco fatores: identidade central, integridade, resiliência, consciência da própria incompletude e coerência sustentada. Eles são multiplicados entre si, então qualquer um deles em zero torna o conjunto zero. Isso é intencional. Um sistema não pode sacrificar um desses fatores para parecer melhor nos outros.",
-    "limitsP2": "Apenas a coerência sustentada é publicada, porque é o único fator que esta medição realmente calcula. Os outros quatro precisam de sinais que o avaliador ainda não deriva. Publicar o produto de quatro suposições e uma medição seria inventar um número, então o código se recusa a fazer isso, e dizemos isso aqui.",
     "limitsP3": "Portanto, leia uma pontuação pelo que ela é: uma declaração feita por outra parte identificada sobre quanto controle independente sustenta o histórico de um agente, ao longo de uma janela de tempo. Não é uma certificação, e não é um veredito.",
     "honestHead": "O que mantém isso honesto"
   },

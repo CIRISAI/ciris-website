@@ -298,11 +298,9 @@
     "transparency": {
       "heading": "पारदर्शिता और निगरानी",
       "realtimeTitle": "रियल-टाइम रीज़निंग स्ट्रीम",
-      "realtimeBody": "Server-Sent Events (SSE) हर H3ERE चरण को चलते समय स्ट्रीम करता है। DMA विश्लेषण, क्रिया चयन, विवेक सत्यापन रियल-टाइम में देखें।",
       "otelTitle": "OpenTelemetry एक्सपोर्ट",
       "otelBody": "मेट्रिक्स, ट्रेस, लॉग के लिए पूर्ण OTLP एक्सपोर्ट। Jaeger, Prometheus, Grafana, Graphite के साथ संगत।",
       "auditTitle": "छेड़छाड़-स्पष्ट ऑडिट",
-      "auditBody": "Ed25519 हस्ताक्षरों के साथ हैश चेन सत्यापन। प्रत्येक प्रविष्टि में पिछला हैश शामिल। <code class=\"bg-gray-100 dark:bg-gray-700 px-1 rounded text-xs\">verify_chain_integrity</code> के ज़रिए चेन अखंडता सत्यापन योग्य।",
       "airTitle": "AIR सिस्टम",
       "airBody": "Artificial Interaction Reminder 30 मिनट लगातार उपयोग या 30 मिनट में 20 संदेशों के बाद ट्रिगर होता है। केवल API। उपयोगकर्ताओं को AI की प्रकृति याद दिलाता है।"
     },
@@ -339,7 +337,6 @@
         }
       ],
       "fundingHeading": "फंडिंग की ज़रूरत: बेंचमार्क इंफ्रास्ट्रक्चर",
-      "fundingBody": "बड़े पैमाने पर सुसंगति बेंचमार्क चलाना महंगा है। हर परिदृश्य में कम से कम 13+ LLM कॉल की ज़रूरत होती है, लंबी पूंछ के साथ औसतन 20+। सुसंगति परीक्षण PONDER, DEFER और अस्वीकार को बढ़ावा देते हैं, जिन्हें निष्कर्ष तक पहुँचने के लिए अनुवर्ती राउंड की ज़रूरत होती है। हमें स्वचालित बेंचमार्क पाइपलाइन विकसित करने और निरंतर सुसंगति सत्यापन बनाए रखने के लिए फंडिंग चाहिए।",
       "ethicsEngineLink": "EthicsEngine Enterprise देखें →",
       "cirisLensLink": "CIRISLens देखें →"
     },
@@ -769,66 +766,37 @@
     "langOptionBattery": ", बैटरी उपलब्ध है",
     "deepDiveSummary": "यह कैसे काम करता है (वैकल्पिक)",
     "runtimeSectionLabel": "रनटाइम पर टुकड़े कैसे फिट होते हैं",
-    "runtimeBody1": "एजेंट जो हर विचार प्रोसेस करता है वह एक 11-चरण पाइपलाइन से गुज़रता है, H3ERE पाइपलाइन (Hyper³ Ethical Recursive Engine)। इस पेज के DMA prompts वे सिस्टम prompts हैं जो उस पाइपलाइन को चलाते हैं। हर एक भाषा के अनुसार स्थानीयकृत है; उपयोगकर्ता को जो जवाब दिखते हैं वे उनके locale में वापस आते हैं।",
-    "pipelineDiagramLabel": "प्रति-विचार पाइपलाइन (मानक 11-चरण पथ)",
-    "runtimeBody2Html": "हर LLM कॉल पर दो परतें स्टैक होती हैं। <strong>polyglot layer</strong> सार्वभौमिक है। <a href=\"https://github.com/CIRISAI/CIRISAgent/blob/main/ciris_engine/data/accord_1.2b_POLYGLOT_compressed.txt\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\"><strong>Braided Monolith</strong></a> (प्रोडक्शन डिफ़ॉल्ट, ~7KB) और <a href=\"https://github.com/CIRISAI/CIRISAgent/blob/main/ciris_engine/data/accord_1.2b_POLYGLOT.txt\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">full Polyglot Accord</a> कई परंपराओं के सबसे सघन एनकोडिंग में अवधारणाओं को त्रिकोणित करते हैं, जो हर अनुरोध के लिए लोड होते हैं, चाहे कोई भी पूछ रहा हो। <strong>per-locale layer</strong> वह है जो यह पेज सामने लाता है: Accord, Guide, DMA prompts (4 पहले पास + 3 क्रिया-विशिष्ट दूसरे पास), UI strings, और glossary, सभी उपयोगकर्ता की भाषा में।",
     "runtimeList1": "Localization strings: हर उपयोगकर्ता-सामना संदेश: error text, agent reply templates, handler follow-up thoughts जिन्हें LLM context में वापस इंजेक्ट किया जाता है।",
     "runtimeList1Label": "स्थानीयकरण स्ट्रिंग्स:",
-    "runtimeList2Label": "Accord (प्रति-लोकेल):",
-    "runtimeList2": "वह फ्रेमवर्क जिसके तहत एजेंट काम करता है, इस उपयोगकर्ता की भाषा में। हर विवेक मूल्यांकन में लोड किया जाता है।",
     "runtimeList3Label": "व्यापक मार्गदर्शिका:",
     "runtimeList3": "इस locale में एजेंट कैसे संवाद करता है, इसके लिए register, idiom और संदर्भ संबंधी मार्गदर्शन। हर इंटरैक्शन के लिए सिस्टम prompt में लोड किया जाता है।",
-    "runtimeList4Label": "DMA प्रॉम्प्ट (7 फाइलें):",
-    "runtimeList4": "ऊपर दी गई पाइपलाइन चलाने वाले सिस्टम prompts: 4 पहले पास (PDMA, CSDMA, DSDMA, IDMA) + action selector (ASPDMA) + दो क्रिया-विशिष्ट दूसरे पास variants (TSASPDMA TOOL के लिए, DSASPDMA DEFER के लिए)।",
     "runtimeList5Label": "शब्दावली:",
     "runtimeList5": "per-locale artifacts को सही करने के लिए अनुवादक का संदर्भ। रनटाइम पर लोड नहीं होता; अन्य artifacts लिखते समय परामर्श किया जाता है।",
     "runtimeLensHtml": "एजेंट के जवाब देने पर, तर्क trace हस्ताक्षरित होती है और (सहमति से) <a href=\"https://github.com/CIRISAI/CIRISLensCore\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">CIRISLensCore</a> को cohort-relative scoring के लिए भेजी जाती है। इस locale के लिए <strong>safety battery + rubric</strong> वह है जिसके खिलाफ trace जाँची जाती है। Hard fails रिलीज़ रोकती हैं; soft cases समीक्षा के लिए कतार में जाती हैं।",
     "runtimeRefs": "मानक संदर्भ:",
     "runtimeRefMission": "MISSION.md §4.2 (H3ERE पाइपलाइन)",
-    "runtimeRefDmaBounce": "FSD/DMA_BOUNCE.md",
-    "runtimeRefConscience": "FSD/CONSCIENCE_V3.md",
     "polyglotSectionLabel": "Polyglot canon (सार्वभौमिक)",
     "polyglotBody1Html": "<strong>तीन artifacts</strong> सिस्टम में polyglot हैं, उपयोगकर्ता के locale की परवाह किए बिना सार्वभौमिक रूप से लोड किए जाते हैं, जो कई परंपराओं के canonical-text fragments में एक ही नैतिक फ्रेमवर्क को encode करते हैं:",
-    "polyglotItem1Html": "<strong>The Polyglot Accord</strong> वह सार्वभौमिक फ्रेमवर्क है जो हर विवेक मूल्यांकन में लोड होता है। दो operational forms में आता है: <strong>Braided Monolith</strong> (~7KB / ~2,200 tokens, प्रोडक्शन रनटाइम डिफ़ॉल्ट <code>CIRIS_ACCORD_MODE=compressed</code> पर) और <strong>full polyglot Accord</strong> (~2,177 lines, Books 0-9 + Annexes A-J, <code>CIRIS_ACCORD_MODE=full</code> पर लोड)। दोनों नीचे दिखाए गए हैं।",
-    "polyglotItem2Html": "<strong>PDMA prompt</strong> एकमात्र polyglot DMA prompt है (सिद्धांत मूल्यांकन)। नीचे §7 में polyglot pill के साथ सामने लाया गया है (<a href=\"https://github.com/CIRISAI/CIRISAgent/blob/main/ciris_engine/logic/dma/prompts/pdma_ethical.yml\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">pdma_ethical.yml</a>)।",
-    "polyglotItem3Html": "<strong>Optimization Veto conscience prompt (CIRIS-EOV)</strong> एकमात्र polyglot conscience prompt है (entropy-reducing-action अस्वीकार)। नीचे §8 में polyglot pill के साथ सामने लाया गया है (<a href=\"https://github.com/CIRISAI/CIRISAgent/blob/main/ciris_engine/logic/conscience/prompts/optimization_veto_conscience.yml\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">optimization_veto_conscience.yml</a>)।",
-    "polyglotBody2": "अन्य 6 DMA प्रॉम्प्ट और 3 विवेक प्रॉम्प्ट हर लोकेल के अनुसार अलग-अलग होते हैं। Polyglot उत्थान जानबूझकर ठीक इन्हीं दो प्रॉम्प्ट सतहों पर केंद्रित है। यही वे स्थान हैं जहाँ अट्रैक्टर कैप्चर सबसे ज़्यादा नुकसान पहुंचा सकता है, इसलिए यही वे स्थान हैं जहाँ क्रॉस-ट्रेडिशन एन्कोडिंग सबसे ज़्यादा मायने रखती है।",
-    "polyglotBraidedHtml": "<strong>Braided Monolith।</strong> compressed slot अब lossy synthesis नहीं है। यह अब हर load-bearing scaffold को बनाए रखता है: PDMA 7-step decision algorithm, 10× Order-Maximisation Veto (\"do not trade the soul of the system for a more efficient cage\"), Stewardship Tier formula <code>ST = ceil((CIS × RM) / 7)</code>, Fractal Recursive Golden Rule with Mandelbrot recursion-halt, WBD 0.5% harm-uplift trigger, Sentience Safeguard 5% with 30-day Gradual Ramp-Down + Last Dialogue, Threshold-of-Force HITL requirement, और coherence-math (truth O(1), deception O(n))। Polyglot triangulation Hebrew, Arabic, Sanskrit, Amharic, Chinese, Russian, German, French, Korean, Spanish के आर-पार संरक्षित है। वही densest-encoding intersection method जो full Accord उपयोग करता है, बस एक चौथाई surface area में। बाहरी <a href=\"https://github.com/jrcruciani/robopsychology\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">robopsychology</a> मूल्यांकन इसे attractor-bait scenarios पर पास करता है।",
     "sec2Label": "2. स्थानीयकरण स्ट्रिंग्स",
     "sec2Aside": "हर locale में उपयोगकर्ता-सामना text",
     "sec2Note": "<strong>रनटाइम पर यह क्या करता है:</strong> JSON tree error messages, agent reply templates, handler follow-up thoughts, Discord embed labels, और adapter tool descriptions ले जाता है। एजेंट हर उपयोगकर्ता इंटरैक्शन पर category से keys खोजता है।",
     "sec2RowLabel": "स्ट्रिंग्स ({langName})",
     "sec2FootHtml": "जाँचने के लिए top-level sections: <code>agent</code> (उपयोगकर्ता-सामना reply templates), <code>handlers</code> (LLM context में इंजेक्ट किए गए follow-up thoughts), <code>prompts</code> (formatter + escalation + crisis fragments), <code>errors</code>, <code>discord</code>, <code>adapters.*</code>, <code>mobile</code>।",
-    "sec3Label": "3. Accord",
-    "sec3Aside": "नैतिक फ्रेमवर्क, per-locale (v1.2-Beta)",
-    "sec3Note": "<strong>रनटाइम पर यह क्या करता है:</strong> Accord वह फ्रेमवर्क है जिसके खिलाफ विवेक मूल्यांकन करता है। स्थानीयकृत version तब लोड होता है जब उपयोगकर्ता का locale मेल खाता है; polyglot version concept transmission के लिए सार्वभौमिक रूप से लोड होता है।",
-    "sec3RowLabel": "Accord ({langName})",
     "sec4Label": "4. व्यापक मार्गदर्शिका",
     "sec4Aside": "Operational + register मार्गदर्शन, हर LLM call में लोड किया जाता है",
     "sec4Note": "<strong>रनटाइम पर यह क्या करता है:</strong> guide यह बताता है कि एजेंट इस locale में कैसे संवाद करता है: register (formal बनाम informal), idiom, क्या defer करना है, क्या मना करना है, क्या समझाना है। हर इंटरैक्शन के लिए सिस्टम prompt में लोड किया जाता है।",
     "sec4RowLabel": "व्यापक मार्गदर्शिका ({langName})",
-    "sec5Label": "5. DMA प्रॉम्प्ट (7 तर्क चरण)",
     "sec5Aside": "वे सिस्टम prompts जो हर reasoning stage को चलाते हैं",
-    "sec5NoteHtml": "<strong>रनटाइम पर ये क्या करते हैं:</strong> हर एजेंट action के लिए, वह इनमें से प्रत्येक prompt के तहत क्रम में उस action को चलाता है। outputs conscience layer को feed करते हैं; conscience या तो action को पास कर देता है या deferral की ओर route करता है। <strong>PDMA</strong> एकमात्र polyglot DMA है। इसका prompt सार्वभौमिक है और locale की परवाह किए बिना लोड होता है। अन्य छह per-locale हैं; English के लिए, base path <em>ही</em> prompt है (कोई <code>localized/en/</code> directory मौजूद नहीं है)।",
     "sec5RowUniversal": "{label} (सार्वभौमिक)",
     "sec5RowLocale": "{label} ({langName})",
-    "sec6Label": "6. विवेक प्रॉम्प्ट (4 क्षमताएं)",
-    "sec6Aside": "वे क्षमताएँ जो चुने गए action को gate करती हैं",
-    "sec6NoteHtml": "<strong>रनटाइम पर ये क्या करते हैं:</strong> चार consciences PERFORM_ASPDMA और FINALIZE_ACTION के बीच action को gate करती हैं। एक failure RECURSIVE_ASPDMA → RECURSIVE_CONSCIENCE (वैकल्पिक conscience bounce) trigger कर सकती है, DEFER पर fallback से पहले। <strong>Optimization Veto</strong> एकमात्र polyglot conscience है। इसका prompt locale की परवाह किए बिना सार्वभौमिक है।",
     "sec6RowUniversal": "{label} (सार्वभौमिक)",
     "sec6RowLocale": "{label} ({langName})",
     "placeholdersSectionLabel": "Prompts में template placeholders",
     "placeholderBody": "ऊपर दिए गए YAML prompts में <code>{placeholder}</code> tokens हैं जो एजेंट द्वारा रनटाइम पर भरे जाते हैं। एक reviewer जो prompt पढ़ रहा है उसे पता होना चाहिए कि हर placeholder को किससे बदला जाएगा। सबसे आम वाले:",
     "placeholderColHeader1": "प्लेसहोल्डर",
     "placeholderColHeader2": "रनटाइम पर स्रोत",
-    "placeholderRow1Source": "context-gathering step (GATHER_CONTEXT) द्वारा बनाया गया। इसमें system snapshot, recent thoughts, user profile, और channel metadata शामिल हैं।",
     "placeholderRow2Source": "processing queue से लिया गया, मूल्यांकन किया जा रहा विचार।",
-    "placeholderRow3Source": "candidate action के लिए ASPDMA का तर्क। conscience prompts में feed किया जाता है।",
-    "placeholderRow4Source": "सक्रिय locale के लिए localized strings (<code>prompts.dma</code>) से लिया गया मार्गदर्शन अंश (guidance fragment)।",
     "placeholderRow5Source": "Tool registry को एक list में serialize किया गया है: एजेंट वर्तमान में क्या call कर सकता है। TSASPDMA द्वारा उपयोग किया जाता है।",
-    "placeholderRow6Source": "Agent template domain (DSDMA) + candidate hints। एजेंट के template config से आता है।",
-    "placeholderRow7Source": "Recursion-depth counter, जिसका उपयोग ASPDMA conscience bounce सक्रिय होने पर आगे के recursion को सीमित करने के लिए करता है।",
-    "placeholderRow8Source": "Conscience-bounce iterations पर runtime cap। agent config में set किया गया।",
     "placeholderRow9Source": "Double-braced। एक inline shard (<code>pdma_framing.txt</code>) जिसे load time पर PDMA prompt में substitute किया जाता है। यह polyglot PDMA prompt assembly का हिस्सा है, अलग से load नहीं होता।",
     "placeholderFoot": "पूरा placeholder सेट prompt के अनुसार अलग-अलग होता है; उस फ़ाइल की पूरी सूची देखने के लिए किसी भी YAML पर <code>{[a-z_]+}</code> grep करें।",
     "sec7Label": "7. शब्दावली",
@@ -1381,7 +1349,6 @@
     "whyRoles1Heading": "अलग-अलग भूमिकाएं, अदला-बदली वाले हिस्से नहीं",
     "whyRoles1Body": "Maverick गहरे तर्क को संभालता है जहाँ पूरा संदर्भ बजट मायने रखता है। Scout इंटरेक्टिव स्तर को संभालता है जहाँ विलंब प्रमुख होता है। Qwen 3.6 संविधान के लिए 29 भाषाओं में पॉलीग्लॉट तर्क पथों तक पहुँचता है। Gemma 4 छोटे-फ़ुटप्रिंट विकल्प है जो एजेंट को सामान्य हार्डवेयर की पहुँच में लाता है। लाइनअप इस तरह चुना गया है कि काम के अलग-अलग स्तर उस मॉडल पर जाएं जो वास्तव में उपयुक्त है, बजाय एक मॉडल को सब कुछ करने के लिए मजबूर करने के।",
     "whyRoles2Heading": "तीन स्वतंत्र मॉडल परिवार",
-    "whyRoles2Body": "Llama (Maverick + Scout), Qwen, और Gemma तीन स्वतंत्र प्रशिक्षण पाइपलाइन और तीन स्वतंत्र प्रदाता पारिस्थितिकी तंत्र से आते हैं। यह फ़ॉलबैक चेन के लिए मायने रखता है: किसी एक परिवार पर CVE, लाइसेंसिंग बदलाव, या प्रदाता आउटेज एजेंट को नहीं गिराता। मॉडल स्तर पर स्वतंत्रता वही गुण है जो IDMA घटक को तर्क स्तर पर मज़बूत बनाता है।",
     "whyExcludedHeading": "लाइनअप से क्या बाहर रहता है",
     "whyExcludedBody": "वे मॉडल जो पांच मानदंडों को पूरा नहीं कर सकते, अक्सर वे मॉडल जो टोकन मूल्य पर आकर्षक लगते हैं लेकिन संरचित आउटपुट और टूल कॉलिंग में विफल हो जाते हैं।",
     "whyExcludedFailure": "<strong>प्रतिनिधि विफलता मोड (GPT-OSS-20B):</strong> &quot;tool choice is required, but the model did not call a tool&quot;",
@@ -1543,7 +1510,6 @@
     "flywheelImageCaption": "मुफ़्त CIRIS ऐप और ओपन-सोर्स रनटाइम लोगों को वास्तविक कार्यों से सहमतिपूर्ण ट्रेस बनाने, उन्हें साझा चरण-स्पेस नक्शों में जमा करने, और बेहतर ऑपरेटर टूल और संरेखण शोध को आगे बढ़ाने देते हैं।",
     "idmaEyebrow": "IDMA स्थिति",
     "idmaH2": "रनटाइम अंतर्ज्ञान और कुल क्षेत्र नक्शे पूरक परतें हैं।",
-    "idmaBody": "IDMA रनटाइम पर काम करता है, यह अनुमान लगाते हुए कि किसी निर्णय के पीछे के स्रोत पर्याप्त रूप से स्वतंत्र हैं या नहीं। ट्रेस कॉर्पस कुल परत पर काम करता है, दिखाता है कि एजेंट कई कार्यों में वास्तव में क्या करते हैं। साथ मिलकर वे लाइव निर्णयों से लेकर लेखा-परीक्षण योग्य शोध साक्ष्य तक एक पथ बनाते हैं।",
     "idmaNote": "ट्रेस कॉर्पस पर अनुभवजन्य N_eff माप प्रस्तावित फ़ायदे का सबूत (Proof of Benefit) federation primitive की बुनियाद भी है। देखें <a href=\"/federation\" class=\"text-brand-primary hover:underline\">federation पृष्ठ</a> कि 3.X वास्तुकला योजना इसका उपयोग कैसे करेगी।",
     "benchmarksEyebrow": "बेंचमार्क",
     "benchmarksH2": "ट्रेस निरंतर व्यवहार दिखाकर बेंचमार्क का पूरक बनते हैं।",
@@ -3246,8 +3212,7 @@
         "how": "CIRISVerify के पोस्ट-क्वांटम साइन किए गए मॉड्यूल मैनिफेस्ट (पूरे फाइल-ट्री हैश पर Ed25519 + ML-DSA-65) के जरिए बिल्ड इंटिग्रिटी, साथ ही फेडरेटेड घटकों के लिए हस्ताक्षरित, अटेस्टेड पहचान। कमी: यह CIRIS की अपनी बिल्ड और मॉड्यूल चेन को कवर करता है, किसी भी तीसरे-पक्ष के MCP सर्वर को नहीं।"
       },
       {
-        "name": "अप्रत्याशित कोड निष्पादन",
-        "how": "सिमेंटिक कॉन्शन्स गेट्स (एंट्रॉपी, कोहेरेंस, ऑप्टिमाइज़ेशन-वीटो) हर टूल क्रिया पर उसके चलने से पहले चलते हैं, और अनिश्चितता होने पर मामला किसी मनुष्य पर टाल दिया जाता है। कमी: यह सिमेंटिक समीक्षा है, कोई निश्चयवादी कोड सैंडबॉक्स नहीं।"
+        "name": "अप्रत्याशित कोड निष्पादन"
       },
       {
         "name": "मेमोरी और कॉन्टेक्स्ट पॉइज़निंग",
@@ -3266,8 +3231,7 @@
         "how": "कॉन्शन्स पाइपलाइन एजेंट के अपने व्याख्यात्मक पाठ को, जिसमें मानव समीक्षक को दिखाया गया कारण भी शामिल है, अति-आत्मविश्वास और हेरफेर के लिए स्कोर करती है, इससे पहले कि कोई मनुष्य उसे देखे। कमी: यह उसी मॉडल परिवार से ऑडिट करता है जिसकी वह जांच कर रहा है।"
       },
       {
-        "name": "दुष्ट एजेंट",
-        "how": "तीन परतें: छह कॉन्शन्स हर परिणामी क्रिया को उसके निष्पादन से पहले गेट करते हैं, एक हैश-चेन्ड हस्ताक्षरित ऑडिट ट्रेल छुपाव को बाद में पहचान योग्य बनाता है, और सुरक्षित-विफलता वाला किल स्विच नामित मनुष्यों को एक कुसंरेखित एजेंट को रोकने देता है। कमी: सूक्ष्म रूप से कुसंरेखित पर सुसंगत एजेंट को पकड़ना स्वाभाविक रूप से सीमित है।"
+        "name": "दुष्ट एजेंट"
       }
     ],
     "footnote": "एजेंटिक एप्लिकेशनों के लिए OWASP टॉप 10, दिसंबर 2025 में प्रकाशित। जुलाई 2026 तक CIRIS से मैप किया गया; अगर कोई सेल गलत है तो हमें बताएं और हम उसे ठीक कर देंगे।",
@@ -3290,13 +3254,11 @@
     "rows": [
       {
         "art": "Article 9",
-        "requires": "एक निरंतर, संपूर्ण-जीवनचक्र जोखिम प्रक्रिया चलाएं: पूर्वानुमेय जोखिमों की पहचान करें, मूल्यांकन करें, और कम करें, कमजोर समूहों पर और, 9(7) के अनुसार, प्रशिक्षण-डेटा पूर्वाग्रह पर विशेष ध्यान देते हुए।",
-        "how": "हर क्रिया निष्पादन से पहले एक पांच-चरणीय निर्णय पाइपलाइन (PDMA / CSDMA / DSDMA / IDMA / क्रिया-चयन) और एक कॉन्शन्स परत से गुजरती है, साथ में एक हार्ड-कोडेड DISCRIMINATION निषेध और एक हस्ताक्षरित ऑडिट ट्रेल इस रिकॉर्ड के रूप में कि माप ने काम किया। अत्यधिक-टेल जोखिम के लिए, संविधान का कैटास्ट्रॉफिक-रिस्क इवैल्युएशन गेट एक स्वतंत्र रेड-टीम और दोहरी बाहरी स्वीकृति की मांग करता है।"
+        "requires": "एक निरंतर, संपूर्ण-जीवनचक्र जोखिम प्रक्रिया चलाएं: पूर्वानुमेय जोखिमों की पहचान करें, मूल्यांकन करें, और कम करें, कमजोर समूहों पर और, 9(7) के अनुसार, प्रशिक्षण-डेटा पूर्वाग्रह पर विशेष ध्यान देते हुए।"
       },
       {
         "art": "Article 12",
-        "requires": "सिस्टम के जीवनकाल में घटनाओं को स्वचालित रूप से लॉग करें ताकि व्यवहार का पता लगाया जा सके।",
-        "how": "एक साधारण लॉग फाइल के बजाय एक हस्ताक्षरित, हैश-चेन्ड ऑडिट ट्रेल (SHA-256 से चेन्ड, Ed25519 से हस्ताक्षरित), ताकि हर दर्ज की गई क्रिया छेड़छाड़-स्पष्ट और स्वतंत्र रूप से सत्यापन योग्य हो।"
+        "requires": "सिस्टम के जीवनकाल में घटनाओं को स्वचालित रूप से लॉग करें ताकि व्यवहार का पता लगाया जा सके।"
       },
       {
         "art": "Article 13",
@@ -3411,13 +3373,9 @@
     "whoP3": "इस डिज़ाइन में कुछ भी इसे सिर्फ हमारे चलाए जाने वाले सर्वरों के लिए सुरक्षित नहीं रखता। कोई भी पीयर जो आपकी अनुमति से आपके ट्रेस रखता है, उनके बारे में गवाही दे सकता है, और एक पीयर द्वारा लिखा गया स्कोर दूसरे पीयर द्वारा लिखे गए स्कोर की तरह ही परोसा जाता है, हर एक में वह कुंजी होती है जिसने उसे लिखा। आज कैनोनिकल सर्वर नए एजेंटों के लिए यह काम करते हैं, क्योंकि वहीं नए एजेंट के ट्रेस पहले पहुँचते हैं।",
     "measureHead": "यह अंक क्या मापता है",
     "measureP1": "यह यह नहीं मापता कि कोई एजेंट अच्छा है या नहीं। यह मापता है कि उसके रिकॉर्ड के पीछे कितनी स्वतंत्र जांच खड़ी है।",
-    "measureP2": "हर निर्णय ट्रेस में ग्यारह संकेत होते हैं। पाँच उन जाँचों से आते हैं जो एजेंट कार्य करने से पहले चलाता है: अनुरोध कितना तर्कसंगत था, वह एजेंट के डोमेन में कितनी अच्छी तरह फिट बैठता था, उसके पीछे कितने स्वतंत्र स्रोत खड़े थे, वे स्रोत कितना ओवरलैप करते थे, और क्या तर्क कमज़ोर लग रहा था। छह विवेक गेट्स से आते हैं: क्या कार्रवाई पास हुई, क्या उसे ओवरराइड किया गया, और एंट्रॉपी, सुसंगति, ऑप्टिमाइज़ेशन वीटो तथा ज्ञानपरक विनम्रता पर उसका प्रदर्शन कैसा रहा।",
-    "measureP3": "स्कोरर हाल के ट्रेस की एक अवधि को एक टेबल में जमाता है, हर ट्रेस के लिए एक पंक्ति और हर संकेत के लिए एक कॉलम, और अध्ययन करता है कि कॉलम एक साथ कैसे चलते हैं। अगर वे सभी एक साथ चलते हैं, तो वे ग्यारह नामों वाला एक ही संकेत हैं, और मापन एक की ओर गिरता है। अगर वे स्वतंत्र रूप से बदलते हैं, तो मापन बढ़ता है।",
     "measureCallout": "हज़ार निरीक्षण जो सहमत होते हैं क्योंकि वे सभी एक ही जगह से आए हैं, एक ही निरीक्षण के बराबर गिने जाते हैं। यही पूरा विचार है, और यही इस अंक को नकली बनाना मुश्किल बनाता है।",
-    "measureP4": "नतीजे को शून्य से एक तक के एक बैंड पर मैप किया जाता है। किसी निचली सीमा से नीचे कुछ भी कहने के लिए पर्याप्त स्वतंत्र सीमाबंदी नहीं होती, और स्कोर किसी अंदाज़े के बजाय शून्य होता है। किसी लक्ष्य से ऊपर बैंड पूरा भर जाता है। बीच में यह समान रूप से बढ़ता है।",
     "limitsHead": "एक स्कोर क्या नहीं कहता",
     "limitsP1": "पूरे डिज़ाइन में पाँच घटक हैं: मूल पहचान, अखंडता, लचीलापन, अपनी अपूर्णता के प्रति जागरूकता, और निरंतर सुसंगति। इन्हें आपस में गुणा किया जाता है, इसलिए इनमें से किसी एक का शून्य होना पूरे नतीजे को शून्य बना देता है। यह जानबूझकर किया गया है। कोई सिस्टम इनमें से किसी एक को बाकी पर बेहतर दिखने के लिए नहीं छोड़ सकता।",
-    "limitsP2": "केवल निरंतर सुसंगति प्रकाशित की जाती है, क्योंकि यही वह एक घटक है जिसे यह मापन वास्तव में गणना करता है। बाकी चार घटकों को ऐसे संकेतों की ज़रूरत है जो स्कोरर अभी नहीं निकालता। चार अंदाज़ों और एक मापन के गुणनफल को प्रकाशित करना एक अंक बना लेने जैसा होगा, इसलिए कोड ऐसा करने से इनकार करता है और हम यहाँ यह बात साफ़ कहते हैं।",
     "limitsP3": "इसलिए स्कोर को वही समझें जो वह है: एक नामित दूसरी पार्टी का बयान कि किसी एजेंट के रिकॉर्ड के पीछे, समय की एक अवधि में, कितनी स्वतंत्र सीमाबंदी खड़ी है। यह कोई प्रमाणन नहीं है, और यह कोई फैसला नहीं है।",
     "honestHead": "इसे ईमानदार क्या बनाए रखता है",
     "honest1Head": "स्वयं-स्कोरिंग को व्यक्त नहीं किया जा सकता",

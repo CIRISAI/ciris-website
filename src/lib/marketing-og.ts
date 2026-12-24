@@ -627,7 +627,7 @@ export const MARKETING_OG: Record<
   "/how-it-works": {
     "en": {
       "title": "How It Works: The H3ERE Pipeline",
-      "description": "Every decision flows through observation, context, analysis, conscience checks, and execution. Auditable and replayable."
+      "description": "Every decision is evaluated, drafted, looked at again, judged, and reviewed when the task is done. Every step is signed into a record you can open."
     },
     "es": {
       "title": "Cómo funciona: El Pipeline H3ERE",

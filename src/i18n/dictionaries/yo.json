@@ -359,11 +359,9 @@
     "transparency": {
       "heading": "Ìṣí-Sílẹ̀ & Ìgbógunti",
       "realtimeTitle": "Ìṣàn Ìrònú Àkókò-Gidi",
-      "realtimeBody": "Ìṣàn Server-Sent Events (SSE) ń firanṣẹ́ ìgbésẹ̀ H3ERE kọ̀ọ̀kan bí ó ti ń ṣe. Wò ìtúpalẹ̀ DMA, yíyàn iṣẹ́, ìṣàyẹ̀wò ẹrí-ọkàn ní àkókò gidi.",
       "otelTitle": "Gbígbé wọlé OpenTelemetry",
       "otelBody": "Gbígbé wọlé OTLP kíkún fún àwọn ìwọ̀n, àwọn ìtọpà, àwọn àkọsílẹ̀. Bójúmú pẹ̀lú Jaeger, Prometheus, Grafana, Graphite.",
       "auditTitle": "Àgbéjẹ̀wò Tó Ṣèdíwọ̀ fún Ìyípadà",
-      "auditBody": "Ìṣàyẹ̀wò ẹ̀wọ̀n hash pẹ̀lú àwọn fọwọ́sí Ed25519. Ìforúkọsílẹ̀ kọ̀ọ̀kan ní hash tí ó ṣáájú nínú. Ìdúróṣinṣin ẹ̀wọ̀n ṣeéṣàyẹ̀wò nípa <code class=\"bg-gray-100 dark:bg-gray-700 px-1 rounded text-xs\">verify_chain_integrity</code>.",
       "airTitle": "Ètò AIR",
       "airBody": "Ìrántí Ìbáṣepọ̀ Ẹ̀rọ ń mú ṣiṣẹ́ lẹ́yìn ìlò àtẹnudẹnu ìṣẹ́jú 30 TÀBÍ àwọn ìránṣẹ́ 20 nínú ìṣẹ́jú 30. API nìkan. Ń rántí àwọn olùmúlò nípa irú AI náà."
     },
@@ -400,7 +398,6 @@
         }
       ],
       "fundingHeading": "Owó Ń Tọ́: Ètò Ìwọ̀n",
-      "fundingBody": "Ṣíṣe àwọn ìdánwò ìbáramu ní ìwọ̀n ńlá gbówó. Ìpele kọ̀ọ̀kan nílò àwọn ìpè LLM 13+ ní ó kéré jù, àpapọ̀ 20+ pẹ̀lú ìtẹlé gígùn. Àwọn ìdánwò ìbáramu ń mú ìrònú jinlẹ̀, ìfilélẹ̀ (DEFER), àti ìkọ̀ tó nílò àwọn ìyíka ìtẹlé láti wà sí ìparí. A nílò owó láti kọ́ àwọn ètò ìdánwò àláìfọwọ́yì àti ṣàbójútó ìṣàyẹ̀wò ìbáramu tí kò dẹ́kun.",
       "ethicsEngineLink": "Wò EthicsEngine Enterprise →",
       "cirisLensLink": "Wò CIRISLens →"
     },
@@ -769,66 +766,37 @@
     "langOptionBattery": ", bátírì wà",
     "deepDiveSummary": "Bí ó ṣe ń ṣiṣẹ́ nísàlẹ̀ (àṣàyàn)",
     "runtimeSectionLabel": "Bí àwọn ẹ̀ya ṣe bá pọ̀ ní àkókò ìṣiṣẹ́",
-    "runtimeBody1": "Gbogbo ìrònú tí aṣojú ń ṣiṣẹ́ lórí ń gba ìtò ìṣẹ́ ọ̀gọ̀ọ̀rọ̀ mọ̀kànlá-ìgbésẹ̀, ìtò ìṣẹ́ H3ERE (Hyper³ Ethical Recursive Engine). Àwọn ìpènijà DMA tó wà ní ojú-ìwé yìí ni àwọn ìpènijà ètò tó ń wakọ̀ ìtò ìṣẹ́ yẹn. Kọ̀ọ̀kan ni a mú ní ede tiwọn; àwọn ìdáhùn tí olùmúlò rí padà wá nínú àgbègbè wọn.",
-    "pipelineDiagramLabel": "Ìtò ìṣẹ́ fún ìrònú kọ̀ọ̀kan (ọ̀nà ọ̀gọ̀ọ̀rọ̀ mọ̀kànlá-ìgbésẹ̀ canonical)",
-    "runtimeBody2Html": "Àwọn ìpele méjì ń papọ̀ káàkiri gbogbo ìpè LLM. <strong>Ìpele polyglot</strong> jẹ́ àgbáyé. <a href=\"https://github.com/CIRISAI/CIRISAgent/blob/main/ciris_engine/data/accord_1.2b_POLYGLOT_compressed.txt\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\"><strong>Braided Monolith</strong></a> (àṣàyàn àkọ́kọ́ nínú ìmúlò gidi, ~7KB) àti <a href=\"https://github.com/CIRISAI/CIRISAgent/blob/main/ciris_engine/data/accord_1.2b_POLYGLOT.txt\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">Polyglot Accord pípé</a> ṣàgbékọ̀sọ̀ àwọn èrò káàkiri àwọn ìtumọ̀ tó pọ̀ jùlọ lára àwọn àṣà oríṣiríṣi, tí a kó wọ̀lú fún gbogbo ìbéèrè, láìka ẹni tó ń béèrè jẹ́. <strong>Ìpele fún-àgbègbè kọ̀ọ̀kan</strong> ni ojú-ìwé yìí ṣí: Accord, Ìtọ́sọ́nà, àwọn prompt DMA (4 ìpele-àkọ́kọ́ + 3 ìpele-kejì tó jẹmọ́ ìṣe-ọ̀rọ̀), àwọn ọ̀rọ̀ UI, àti àpótí ọ̀rọ̀, gbogbo rẹ̀ nínú ede olùmúlò.",
     "runtimeList1": "Àwọn ọ̀rọ̀ àdínísọ: gbogbo ìranṣẹ́ tí a ń fún olùmúlò: ọ̀rọ̀ àṣìṣe, àwọn àwòrán ìdáhùn aṣojú, àwọn ìrònú ìtẹ̀síwájú olùṣèlò tí a fi ránṣẹ́ padà sínú àyíká LLM.",
     "runtimeList1Label": "Àwọn ọ̀rọ̀ àdínísọ:",
-    "runtimeList2Label": "Accord (fún-àgbègbè kọ̀ọ̀kan):",
-    "runtimeList2": "ètò tí aṣojú ń ṣiṣẹ́ nínú rẹ̀, nínú ede olùmúlò yìí. A fi sínú gbogbo ìdínwó ẹ̀rí-ọkàn.",
     "runtimeList3Label": "Ìtọ́sọ́nà Àgbékalẹ̀:",
     "runtimeList3": "àkọ́bẹ̀rẹ̀, àwọn ọ̀rọ̀ àṣà, àti ìtọ́sọ́nà ìmúlò fún bí aṣojú ṣe ń sọ̀rọ̀ nínú àgbègbè yìí. A fi sínú ìpènijà ètò fún gbogbo ìbáṣepọ̀.",
-    "runtimeList4Label": "Àwọn ìpènijà DMA (7 fáìlì):",
-    "runtimeList4": "àwọn ìpènijà ètò tó ń wakọ̀ ìtò ìṣẹ́ tó wà lókè: 4 ìpele-àkọ́kọ́ (PDMA, CSDMA, DSDMA, IDMA) + olùyàn ìṣe (ASPDMA) + àwọn ẹ̀yà ìpele-kejì méjì tó jẹmọ́ ìṣe-ọ̀rọ̀ (TSASPDMA fún IRINṢẸ́, DSASPDMA fún FI LÉLẸ̀).",
     "runtimeList5Label": "Àpótí Ọ̀rọ̀:",
     "runtimeList5": "ìtọ́kàsí olùtúmọ̀ fún gbígba àwọn ohun ìṣẹ̀dá fún-àgbègbè kọ̀ọ̀kan tó tọ́. Kò fà sínú ní àkókò ìṣiṣẹ́; a máa ń tọ́ka sí i nígbà dídá àwọn mìíràn.",
     "runtimeLensHtml": "Nígbà tí aṣojú bá dáhùn, àmì ìtẹ̀sí ìrònú tí a fọwọ́sí àti (pẹ̀lú ìyọ̀ǹda) ń ṣàn sí <a href=\"https://github.com/CIRISAI/CIRISLensCore\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">CIRISLensCore</a> fún ìṣirò-àmì tó jẹmọ́ àwọn ẹgbẹ́ àpapọ̀. <strong>Bátírì ààbò + ìlànà ìṣàpẹẹrẹ</strong> fún àgbègbè yìí ni ohun tí wọ́n fi ń ṣàyẹ̀wò àmì náà. Àwọn ìkùnà líle dáwọ́ ìtújáde; àwọn ọ̀ràn tí kò dán mọ́rán ń lọ sínú àtòjọ fún àtúnyẹ̀wò.",
     "runtimeRefs": "Àwọn ìtọ́kàsí canonical:",
     "runtimeRefMission": "MISSION.md §4.2 (ìtò ìṣẹ́ H3ERE)",
-    "runtimeRefDmaBounce": "FSD/DMA_BOUNCE.md",
-    "runtimeRefConscience": "FSD/CONSCIENCE_V3.md",
     "polyglotSectionLabel": "Canon polyglot (àgbáyé)",
     "polyglotBody1Html": "<strong>Àwọn ohun ìṣẹ̀dá mẹ́ta</strong> nínú ètò jẹ́ polyglot, tí a fà sínú láìka àgbègbè olùmúlò sí, tí wọ́n gbé ètò ìwà-rere kan náà nínú àwọn àkọsílẹ̀ ìpìlẹ̀ kúkúrú láti ọ̀dọ̀ àwọn àṣà oríṣiríṣi:",
-    "polyglotItem1Html": "<strong>Polyglot Accord</strong> ni ètò àgbáyé tí a fà sínú gbogbo ìdínwó ẹ̀rí-ọkàn. Ń ṣiṣẹ́ ní irú àwòrán ìṣẹ́ méjì: <strong>Braided Monolith</strong> (~7KB / ~2,200 àmì, àkọ́bẹ̀rẹ̀ ìṣiṣẹ́ ìmúlò ní <code>CIRIS_ACCORD_MODE=compressed</code>) àti <strong>Polyglot Accord pípé</strong> (~2,177 ìlà, Àwọn Ìwé 0-9 + Àwọn Àfikún A-J, tí a fà sínú ní <code>CIRIS_ACCORD_MODE=full</code>). Méjèèjì fara hàn nísàlẹ̀.",
-    "polyglotItem2Html": "<strong>Ìpènijà PDMA</strong> ni ìpènijà DMA polyglot ọ̀kan (ìdínwó ìlànà). A ṣí ní §7 nísàlẹ̀ pẹ̀lú òòfà polyglot (<a href=\"https://github.com/CIRISAI/CIRISAgent/blob/main/ciris_engine/logic/dma/prompts/pdma_ethical.yml\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">pdma_ethical.yml</a>).",
-    "polyglotItem3Html": "<strong>Ìpènijà ẹ̀rí-ọkàn Optimization Veto (CIRIS-EOV)</strong> ni ìpènijà ẹ̀rí-ọkàn polyglot ọ̀kan (ìkọ̀ ìṣe tó ń dín àfikún ìmọ̀ kù). A ṣí ní §8 nísàlẹ̀ pẹ̀lú òòfà polyglot (<a href=\"https://github.com/CIRISAI/CIRISAgent/blob/main/ciris_engine/logic/conscience/prompts/optimization_veto_conscience.yml\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">optimization_veto_conscience.yml</a>).",
-    "polyglotBody2": "Àwọn ìpènijà DMA 6 mìíràn àti àwọn ìpènijà ẹ̀rí-ọkàn 3 jẹ́ fún-àgbègbè kọ̀ọ̀kan. Ìgbéga polyglot ni a dí mọ́ pátápátá ní àwọn ojú ìpènijà méjì yìí gangan nípasẹ̀ ìgbèlé. Wọ̀nyí ni níbi tí gbigba ìfojúsọ́nà yóò ṣe ìbàjẹ́ jùlọ, nítorí náà wọ̀nyí ni níbi tí ìkóòdù àwọn àṣà oríṣiríṣi jẹ́ ẹrù tó pọ̀ jùlọ.",
-    "polyglotBraidedHtml": "<strong>Braided Monolith.</strong> Àyè tí a ti dín kù kò jẹ́ àkópọ̀ tí ń sọ àlàyé nù mọ́. Ó ṣì mú gbogbo àpilẹ̀kọ tó ṣe pàtàkì ní ẹ̀gbẹ́: algorítìmù ìpinnu 7-ìgbésẹ̀ PDMA, Veto Ìṣe-Ìlọsíwájú 10× (&quot;má ṣe ṣòwò ẹ̀mí ètò fún ẹ̀wọ̀n tó dára jùlọ&quot;), fọ́múlà Ipele Ìtọ́jú <code>ST = ceil((CIS × RM) / 7)</code>, Òfin Wúrà Fractal Recursive pẹ̀lú dídúró-ìtúnbọ̀ Mandelbrot, ìmúṣẹ WBD 0.5% fún ìgbéga-ewu, Sentience Safeguard 5% pẹ̀lú Ìdadúró-Ìgbékalẹ̀ Tó Lọ́ra Ọjọ́ 30 + Àjọsọ̀rọ̀ Ìkẹhìn, ìbéèrè HITL Ààlà-ti-Agbára, àti ìṣirò ÌBÁRAMU (òtítọ́ O(1), ìtànjẹ O(n)). Ìtumọ̀ polyglot ni a tọ́jú káàkiri Hébérù, Árábù, Sanskrit, Amharic, Ṣáínà, Rọ́ṣíà, Jámánì, Faransé, Kòríà, Ìspáníṣì. Ọ̀nà ìfilọ-aárin-àgbégbẹ̀ kan náà tó ń ṣe Accord pípé ń lò, a kó sínú àyè tó jẹ́ ìdámẹ́rin ìwọ̀n àkọ́kọ́. Àyẹ̀wò <a href=\"https://github.com/jrcruciani/robopsychology\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">robopsychology</a> ti òde gba á kọjá nínú àwọn àpẹẹrẹ ìdẹ̀kùn-attractor.",
     "sec2Label": "2. Àwọn ọ̀rọ̀ àdínísọ",
     "sec2Aside": "Ọ̀rọ̀ tí olùmúlò ń rí ní gbogbo àgbègbè",
     "sec2Note": "<strong>Ohun tó ṣe ní àkókò ìṣiṣẹ́:</strong> igi JSON gbe àwọn ìranṣẹ́ àṣìṣe, àwọn àwòrán ìdáhùn aṣojú, àwọn ìrònú ìtẹ̀síwájú olùṣèlò, àwọn àmì Discord embed, àti àwọn àpèjúwe irinṣẹ́ atúnṣe. Aṣojú ń wá àwọn kọ́kọ́rọ́ nípasẹ̀ ìpín ní gbogbo ìbáṣepọ̀ olùmúlò.",
     "sec2RowLabel": "Àwọn Ọ̀rọ̀ ({langName})",
     "sec2FootHtml": "Àwọn ẹ̀ka ìpele òkè láti ṣàyẹ̀wò: <code>agent</code> (àwọn àwòṣe ìdáhùn tí olùmúlò ń rí), <code>handlers</code> (àwọn ìrònú ìtẹ̀síwájú tí a fi ránṣẹ́ sínú àyíká LLM), <code>prompts</code> (àwọn àpín àlàyé + ìgbésókè + àwọn àpín ìpọnjú), <code>errors</code>, <code>discord</code>, <code>adapters.*</code>, <code>mobile</code>.",
-    "sec3Label": "3. Accord",
-    "sec3Aside": "Ètò ìwà-rere, fún-àgbègbè kọ̀ọ̀kan (v1.2-Beta)",
-    "sec3Note": "<strong>Ohun tó ṣe ní àkókò ìṣiṣẹ́:</strong> Accord ni ètò tí ẹ̀rí-ọkàn ń ṣàlàyé rẹ̀. Ẹ̀yà tí a mú ní ede olùmúlò ni a fà sínú nígbà tí àgbègbè olùmúlò bá bá; ẹ̀yà polyglot ni a fà sínú láìdíye fún gbigbe èrò.",
-    "sec3RowLabel": "Accord ({langName})",
     "sec4Label": "4. Ìtọ́sọ́nà Àgbékalẹ̀",
     "sec4Aside": "Ìtọ́sọ́nà ìṣiṣẹ́ + àkọ́bẹ̀rẹ̀, tí a fà sínú gbogbo ìpè LLM",
     "sec4Note": "<strong>Ohun tó ṣe ní àkókò ìṣiṣẹ́:</strong> ìtọ́sọ́nà náà sọ fún aṣojú bí ó ṣe ń sọ̀rọ̀ nínú àgbègbè yìí: àkọ́bẹ̀rẹ̀ (ìfọwọ́fẹ̀ vs àìfọwọ́fẹ̀), àwọn ọ̀rọ̀ àṣà, ohun tó gbọdọ̀ fi lélẹ̀, ohun tó gbọdọ̀ kọ̀, ohun tó gbọdọ̀ ṣàlàyé. A fà sínú ìpènijà ètò fún gbogbo ìbáṣepọ̀.",
     "sec4RowLabel": "Ìtọ́sọ́nà Àgbékalẹ̀ ({langName})",
-    "sec5Label": "5. Àwọn ìpènijà DMA (7 ìpele ìfiyèsí)",
     "sec5Aside": "Àwọn ìpènijà ètò tó ń wakọ̀ ìpele ìfiyèsí kọ̀ọ̀kan",
-    "sec5NoteHtml": "<strong>Ohun tí wọ́n ń ṣe ní àkókò ìṣiṣẹ́:</strong> gbogbo ìṣe aṣojú ń gba ìṣe náà kọjá inú àwọn ìtọ́nisọ́nà wọ̀nyí lórí àtẹ̀lé. Àwọn àbáyọ ń bọ́ sí ìpele ẸRÍ-ỌKÀN; ẸRÍ-ỌKÀN yálà gba ìṣe náà kọjá tàbí darí rẹ̀ sí dídúró dẹ́nu. <strong>PDMA</strong> ni DMA polyglot kan ṣoṣo náà. Ìtọ́nisọ́nà rẹ̀ jẹ́ àgbáyé tí a fà sínú láìka àgbègbè sí. Mẹ́fà mìíràn jẹ́ fún-àgbègbè kọ̀ọ̀kan; fún Gẹ̀ẹ́sì, ọ̀nà ìpìlẹ̀ <em>jẹ́</em> ìtọ́nisọ́nà (kò sí àkójọpọ̀ <code>localized/en/</code>).",
     "sec5RowUniversal": "{label} (àgbáyé)",
     "sec5RowLocale": "{label} ({langName})",
-    "sec6Label": "6. Àwọn ìpènijà ẹ̀rí-ọkàn (ẹ̀ka ọ̀nà 4)",
-    "sec6Aside": "Àwọn ẹ̀ka ọ̀nà tó ṣàlàyé ìṣe tí a yàn",
-    "sec6NoteHtml": "<strong>Ohun tí wọ́n ṣe ní àkókò ìṣiṣẹ́:</strong> àwọn ẹ̀rí-ọkàn mẹ́rin ṣàlàyé ìṣe náà láàárín PERFORM_ASPDMA àti FINALIZE_ACTION. Ìkùnà lè mú kí RECURSIVE_ASPDMA → RECURSIVE_CONSCIENCE (ìjú ẹ̀rí-ọkàn àṣàyàn) ṣáájú sísọ̀ padà sí FI LÉLẸ̀. <strong>Optimization Veto</strong> ni ẹ̀rí-ọkàn polyglot ọ̀kan. Ìpènijà rẹ̀ jẹ́ àgbáyé láìdíye àgbègbè.",
     "sec6RowUniversal": "{label} (àgbáyé)",
     "sec6RowLocale": "{label} ({langName})",
     "placeholdersSectionLabel": "Àwọn àpò-ọ̀fà àrọ́pò àwòṣe nínú àwọn ìtọ́nisọ́nà",
     "placeholderBody": "Àwọn ìtọ́nisọ́nà YAML tó wà lókè ní àwọn àmì <code>{placeholder}</code> tí aṣojú ń kún ní àkókò ìṣiṣẹ́. Olùtúnyẹ̀wò tó ń ka ìtọ́nisọ́nà kan gbọdọ̀ mọ ohun tí àpò-ọ̀fà àrọ́pò kọ̀ọ̀kan yóò rọ́pò rẹ̀. Àwọn tó wọ́pọ̀ jùlọ:",
     "placeholderColHeader1": "Àpò-ọ̀fà àrọ́pò",
     "placeholderColHeader2": "Orísun ní àkókò ìṣiṣẹ́",
-    "placeholderRow1Source": "Ti kọ́ nípasẹ̀ ìgbésẹ̀ àkójọpọ̀ àyíká (GATHER_CONTEXT). Ó ní àwòrán-ìpò ètò, àwọn ìrònú ìgbẹ̀yìn, profáìlì olùmúlò, àti àlàyé ọ̀nà.",
     "placeholderRow2Source": "Ìrònú tí a ń ṣe àyẹ̀wò rẹ̀, tí a mú láti inú àtòjọ ìṣiṣẹ́.",
-    "placeholderRow3Source": "Ìdí ASPDMA fún ìṣe tí a ń gbèyàwò. A fi ránṣẹ́ sínú àwọn ìtọ́nisọ́nà ẸRÍ-ỌKÀN.",
-    "placeholderRow4Source": "Ẹgbẹ̀ ìtọ́sọ́nà àwọn ọ̀rọ̀ ìtumọ̀ àgbègbè <code>prompts.dma</code> fún àgbègbè tó ń ṣiṣẹ́.",
     "placeholderRow5Source": "Ìforúkọsílẹ̀ irinṣẹ́ tí a yí padà sí àtòjọ: ohun tí aṣojú lè pè ní àkókò yìí. Tí TSASPDMA fi ń lò.",
-    "placeholderRow6Source": "Àgbègbè àwòṣe aṣojú (DSDMA) + àwọn ìfọ̀kànsín tí a dábàá. Wá láti ètò àwòṣe aṣojú.",
-    "placeholderRow7Source": "Àtọka ìjìnlẹ̀ ìtúnbọ̀, tí ASPDMA ń lò láti ṣàdáwọ́ ìtúnbọ̀ síwájú nígbà tí ìjú ẹ̀rí-ọkàn bá dún.",
-    "placeholderRow8Source": "Ìdíwọ̀n ìtúnbọ̀ ní àkókò ìṣiṣẹ́ lórí àwọn ìtúnbọ̀ ìjú ẹ̀rí-ọkàn. Tí a ṣètò nínú ètò aṣojú.",
     "placeholderRow9Source": "Pẹ̀lú àmì-ìkọmọ́ méjì (double-braced). Àpín inline (<code>pdma_framing.txt</code>) tí a rọ́pò sínú ìtọ́nisọ́nà PDMA ní àkókò fífi sínú. Apá ti ìpepọ̀ ìtọ́nisọ́nà PDMA polyglot, kì í ṣe tí a fà sínú lọ̀tọ̀lọ̀tọ̀.",
     "placeholderFoot": "Àkójọ àpò-ọ̀fà àrọ́pò pípé yàtọ̀ fún ìtọ́nisọ́nà kọ̀ọ̀kan; grep <code>{[a-z_]+}</code> lórí YAML èyíkéyìí láti rí àkójọ pípé àwọn àpò-ọ̀fà fún fáìlì yẹn.",
     "sec7Label": "7. Àpótí Ọ̀rọ̀",
@@ -1381,7 +1349,6 @@
     "whyRoles1Heading": "Àwọn ipa oríṣiríṣi, kì í ṣe àwọn apá tí a lè pàárọ̀ wọn",
     "whyRoles1Body": "Maverick n ṣiṣẹ́ lórí ìrọ̀nú jínlẹ̀ níbi tí ìwọ̀n àgbèrò kún ṣe pàtàkì. Scout n gbe ìpele àjọṣepọ̀ níbi tí ìdáhùn-lọ́ra pọ̀ jù. Qwen 3.6 dé àwọn ọnà ìrọ̀nú èdè púpọ̀ tí Ofin-Ipilẹ nílò kọjá àwọn èdè 29. Gemma 4 ni àṣàyàn ìwọ̀n kéré tí ó mú aṣojú wà fún ohun èlò àjọjọ. A yan ìtò kí àwọn ìpele iṣẹ́ oríṣiríṣi bàa lọ sí àkópọ̀ àṣàrò ìlànà tí ó bára mu gan-an, dípò kífi àkópọ̀ àṣàrò ìlànà kan sí ṣe ohun gbogbo.",
     "whyRoles2Heading": "Àwọn ẹbí àkópọ̀ àṣàrò ìlànà mẹ́ta tí ó yàtọ̀ sí ara wọn",
-    "whyRoles2Body": "Llama (Maverick + Scout), Qwen, àti Gemma wá láti inú àwọn ọ̀nà ìkọ́nilẹ́kọ̀ọ́ olómìnira mẹ́ta àti àwọn àyíká olùpèsè olómìnira mẹ́ta. Èyí ṣe pàtàkì fún àwọn ẹ̀wọ̀n ìdápadà: CVE kan, àyípadà ìwé-àṣẹ, tàbí ìdádúró olùpèsè lórí Ìdílé kan kò lè mú AṢOJÚ wálẹ̀. Ìdánìkanwà ní Ìpele módélì jẹ́ ohun kan náà tí ó mú ẹ̀yà ÀYẸ̀WÒ ÌMỌ̀LÁRA lágbára ní Ìpele ìròjinlẹ̀.",
     "whyExcludedHeading": "Ohun tí ó wà lóde ìtò",
     "whyExcludedBody": "Àwọn àkópọ̀ àṣàrò ìlànà tí kò lè pàdé ìlànà márùn-ún, pupọ́ jù lọ, àwọn àkópọ̀ àṣàrò ìlànà tí ó wúlò ní iye ÀMÌ ṣùgbọ́n tí ó kùnà ní àbájáde àpèjúwe àti pípe irinṣẹ́.",
     "whyExcludedFailure": "<strong>Ọ̀nà ìkùnà àpẹẹrẹ (GPT-OSS-20B):</strong> &quot;a nílò yíyan irinṣẹ́, ṣùgbọ́n módélì kò pe irinṣẹ́ kankan&quot;",
@@ -1545,7 +1512,6 @@
     "flywheelImageCaption": "App CIRIS lọ́fẹ̀ẹ́ àti runtime orísun-ìṣí jẹ́ kí àwọn ènìyàn ṣe àgbéjáde àwọn ìtọpathẹ́ tí a fọwọ́sí láti àwọn iṣẹ́ gidi, kójọ wọn sí àwọn mápù àyè àpọ̀-ipele àjọpín, kí wọn sì fi agbára fún àwọn irinṣẹ́ olùṣiṣẹ́ tó dára sí i àti ìwádìí ìbáradọ̀.",
     "idmaEyebrow": "Ipò IDMA",
     "idmaH2": "Ìmọ̀lára runtime àti àwọn mápù aápín àkójọpọ̀ jẹ́ àwọn ìpele tó ń ṣàfikún ara wọn.",
-    "idmaBody": "IDMA ṣiṣẹ́ ní runtime, tó ń ṣe ìfẹ̀fẹ̀ bóyá àwọn orísun tó wà ẹ̀yìn ìpinnu kan ti lọ́tọ̀ tó. Corpus ìtọpathẹ́ náà ṣiṣẹ́ ní ìpele àkójọpọ̀, tó fi hàn ohun tí àwọn aṣojú ṣe ní gbàálá àwọn iṣẹ́. Papọ̀, wọn ṣẹ̀dá ọ̀nà láti àwọn ìpinnu laaye sí ẹ̀rí ìwádìí tó ṣe àkọsílẹ̀.",
     "idmaNote": "Ìwọ̀n N_eff lórí corpus ìtọpa yìí tún jẹ́ ìpìlẹ̀ tó wà lábẹ́ ìṣèdúró Proof of Benefit federation tí a gbèrò. Wo <a href=\"/federation\" class=\"text-brand-primary hover:underline\">ojú-ìwé federation</a> fún bí ètò ìkọ́lé 3.X ṣe máa lo ún.",
     "benchmarksEyebrow": "Àwọn benchmarki",
     "benchmarksH2": "Àwọn ìtọpathẹ́ ṣe àfikún àwọn benchmarki nípa fífi ìwà ìtẹ̀síwájú hàn.",
@@ -3243,8 +3209,7 @@
         "how": "Ìdúróṣinṣin ìkọ́lé nípasẹ̀ àwọn manifest module tí CIRISVerify fọwọ́ sí ní ọ̀nà post-quantum (Ed25519 + ML-DSA-65 lórí hash ti gbogbo ìtòsí fáìlì), pẹ̀lú ìdánimọ̀ tí a fọwọ́ sí, tí a jẹ́rìí sí, fún àwọn ẹ̀ka federated. Àlàfo: ó bo ìkọ́lé àti ẹ̀wọ̀n module ti CIRIS fúnra rẹ̀, kì í ṣe àwọn olùpin MCP alábàákẹ́gbẹ́ mìíràn lásán."
       },
       {
-        "name": "Ìṣiṣẹ́ Kóòdù Tí A Kò Retí",
-        "how": "Àwọn ẹnu-ọ̀nà conscience oníṣẹ̀-ọ̀rọ̀ (entropy, ìṣọ̀kan, optimization-veto) ń ṣiṣẹ́ lórí gbogbo ìgbésẹ̀ ohun èlò kí ó tó ṣiṣẹ́, àìdájú sì ń lọ sí ọwọ́ ènìyàn. Àlàfo: èyí jẹ́ àyẹ̀wò oníṣẹ̀-ọ̀rọ̀, kì í ṣe sandbox kóòdù tí ó dájú."
+        "name": "Ìṣiṣẹ́ Kóòdù Tí A Kò Retí"
       },
       {
         "name": "Májèlé Ìrántí àti Àyíká",
@@ -3263,8 +3228,7 @@
         "how": "Ọ̀nà ìlànà conscience ń díwọ̀n ọ̀rọ̀ àlàyé agent fúnra rẹ̀, títí kan ìdí tí a fi hàn olùṣàtúnyẹ̀wò ènìyàn, fún ìgbọ́kànlé àṣejù àti ìṣàkóso-ọkàn kí ènìyàn tó rí i rárá. Àlàfo: ó ń ṣàyẹ̀wò pẹ̀lú irú model kan náà tí ó ń ṣàyẹ̀wò."
       },
       {
-        "name": "Àwọn Agent Aṣáájú-ọ̀nà",
-        "how": "Ìpele mẹ́ta: consciences mẹ́fà ń ṣàyẹ̀wò gbogbo ìgbésẹ̀ tí ó léwu kí ó tó ṣiṣẹ́, ìtọpa audit tí a fowó sí, tí a so pọ̀ pẹ̀lú hash, mú kí a lè rí ìpamọ́ lẹ́yìn-ọ̀-rẹyìn, àti switch ìdáduro tí ó ṣì ní ààbò ń jẹ́ kí àwọn ènìyàn tí a dárúkọ dá agent tí kò bá ìlànà mu dúró. Àlàfo: mímu agent tí kò bá ìlànà mu ṣùgbọ́n tí ó ṣì dà bí ẹni pé ó bá a mu jáde jẹ́ nǹkan tí ààlà rẹ̀ wà ní ìwà rẹ̀."
+        "name": "Àwọn Agent Aṣáájú-ọ̀nà"
       }
     ],
     "footnote": "OWASP Top 10 fún àwọn Ohun Èlò Agentic, tí a tẹ̀ jáde ní Oṣù Kejìlá 2025. Tí a fi wé CIRIS bí ó ti wà ní Oṣù Keje 2026; sọ fún wa bí ẹ̀ka kan bá jẹ́ àṣìṣe, a ó sì tún ṣe é.",
@@ -3287,13 +3251,11 @@
     "rows": [
       {
         "art": "Article 9",
-        "requires": "Ṣiṣẹ́ ètò ewu kan tí ó ń tẹ̀síwájú, tí ó bo gbogbo ìgbésí ayé: ṣàmì, díwọ̀n, kí o sì dín àwọn ewu tí a lè sọ tẹ́lẹ̀ kù, pẹ̀lú ìtẹnumọ́ pàtàkì lórí àwọn ẹgbẹ́ tí kò ní ààbò tó àti, gẹ́gẹ́ bí 9(7), lórí ìṣàṣìṣàkóso dátà ìdánilẹ́kọ̀ọ́.",
-        "how": "Gbogbo ìgbésẹ̀ ń kọjá ọ̀nà ìpinnu ìpele márùn-ún (PDMA / CSDMA / DSDMA / IDMA / yíyan ìgbésẹ̀) pẹ̀lú ìpele conscience kí ó tó ṣiṣẹ́, pẹ̀lú ìdèèra DISCRIMINATION tí a kọ sínú kóòdù àti ìtọpa audit tí a fowó sí gẹ́gẹ́ bí àkọsílẹ̀ tí ó fi hàn pé ìwọ̀n náà ṣiṣẹ́. Fún ewu tí ó ga jùlọ, ẹnu-ọ̀nà Ìdíwọ̀n Ewu Ìparun ti Constitution béèrè fún ẹgbẹ́ red-team tí ó dá dúró àti ìfọwọ́sí méjì láti òde."
+        "requires": "Ṣiṣẹ́ ètò ewu kan tí ó ń tẹ̀síwájú, tí ó bo gbogbo ìgbésí ayé: ṣàmì, díwọ̀n, kí o sì dín àwọn ewu tí a lè sọ tẹ́lẹ̀ kù, pẹ̀lú ìtẹnumọ́ pàtàkì lórí àwọn ẹgbẹ́ tí kò ní ààbò tó àti, gẹ́gẹ́ bí 9(7), lórí ìṣàṣìṣàkóso dátà ìdánilẹ́kọ̀ọ́."
       },
       {
         "art": "Article 12",
-        "requires": "Kọ àwọn ìṣẹ̀lẹ̀ sílẹ̀ lẹ́sẹ̀kẹsẹ̀ jálẹ̀ ìgbésí ayé ètò náà kí ìwà rẹ̀ lè jẹ́ èyí tí a lè tọpasẹ̀.",
-        "how": "Ìtọpa audit tí a fowó sí, tí a so pọ̀ pẹ̀lú hash (SHA-256 chained, Ed25519-signed) dípò fáìlì log lásán, nítorí náà gbogbo ìgbésẹ̀ tí a kọ sílẹ̀ jẹ́ èyí tí ìyípadà rẹ̀ yóò fi ara hàn, tí a sì lè ṣàyẹ̀wò rẹ̀ lọ́tọ̀ọ̀tọ̀."
+        "requires": "Kọ àwọn ìṣẹ̀lẹ̀ sílẹ̀ lẹ́sẹ̀kẹsẹ̀ jálẹ̀ ìgbésí ayé ètò náà kí ìwà rẹ̀ lè jẹ́ èyí tí a lè tọpasẹ̀."
       },
       {
         "art": "Article 13",
@@ -3405,13 +3367,9 @@
     "whoP3": "Kò sí ohunkóhun nínú ìlànà náà tí ó pa èyí mọ́ fún àwọn server tí àwa ń ṣiṣẹ́ nìkan. Ẹlẹ́gbẹ́ kan tí ó ní àwọn àkọsílẹ̀ rẹ pẹ̀lú ìyọ̀ǹda rẹ lè jẹ́rìí sí wọn, àmì-ìṣírò tí ẹlẹ́gbẹ́ kan kọ ni a sì ń sìn ní ọ̀nà kan náà bí àmì-ìṣírò tí ẹlẹ́gbẹ́ mìíràn kọ, àmì-ìṣírò kọ̀ọ̀kan ń gbé kọ́kọ́rọ̀ tí a fi kọ ọ́ dání. Lónìí, àwọn server pàtàkì ni ń ru èyí fún àwọn aṣojú tuntun, nítorí pé ibẹ̀ ni àwọn àkọsílẹ̀ àtọ́pa aṣojú tuntun ti ń kọ́kọ́ dé.",
     "measureHead": "Ohun tí nọ́mbà náà ń díwọ̀n",
     "measureP1": "Kì í díwọ̀n bóyá aṣojú kan dára. Ó ń díwọ̀n iye àyẹ̀wò olómìnira tí ó dúró lẹ́yìn àkọsílẹ̀ rẹ̀.",
-    "measureP2": "Àkọsílẹ̀ ìpinnu kọ̀ọ̀kan ń gbé àmì mọ́kànlá. Márùn-ún wá láti àwọn àyẹ̀wò tí aṣojú ń ṣe kí ó tó ṣiṣẹ́: bí ìbéèrè náà ti ṣeéṣe tó, bí ó ti bá agbègbè-iṣẹ́ aṣojú náà mu dáradára, iye orísun olómìnira tí ó dúró lẹ́yìn rẹ̀, iye tí àwọn orísun náà ń bára wọn mu, àti bóyá ìdálóye náà dàbí ẹni pé ó jẹ́ aláìlágbára. Mẹ́fà wá láti ẹnu-ọ̀nà ẸRÍ-ỌKÀN: bóyá ìgbésẹ̀ náà kọjá, bóyá a gbógun tì í, àti bí ó ti hùwà sí entropy, ÌBÁRAMU, àṣẹ-kọ̀ ìṣàtúnṣe, àti ÌRẸ̀LẸ̀ ÌMỌ̀.",
-    "measureP3": "Olùṣírò náà ń kó àwọn àkọsílẹ̀ tuntun jọ sínú tábìlì kan, ọ̀nà kan fún àkọsílẹ̀ kọ̀ọ̀kan àti ọ̀wọ̀n kan fún àmì kọ̀ọ̀kan, ó sì ń kẹ́kọ̀ọ́ bí àwọn ọ̀wọ̀n náà ṣe ń gbéra papọ̀. Bí gbogbo wọn bá ń gbéra bí ẹnìkan, wọ́n jẹ́ àmì kan tí ó wọ orúkọ mọ́kànlá, ìdíwọ̀n náà á sì sún mọ́ ọ̀kan. Bí wọ́n bá ń yàtọ̀ sí ara wọn, ìdíwọ̀n náà á ga sí i.",
     "measureCallout": "Ẹgbẹ̀rún àkíyèsí tí ó bá ara wọn mu nítorí pé gbogbo wọn wá láti ibi kan náà ni a kà gẹ́gẹ́ bí àkíyèsí kan ṣoṣo. Ìyẹn ni gbogbo èrò náà, ó sì jẹ́ ohun tí ń jẹ́ kí ó nira láti ṣe àdàyèbá nọ́mbà náà.",
-    "measureP4": "A ń fi ìyọrísí náà sí orí ìwọ̀n láti òdo sí ọ̀kan. Ní ìsàlẹ̀ ìpìlẹ̀ kan, kò sí ìdíwọ̀n òmíràn tó ní láti sọ ohunkóhun, àmì náà á sì jẹ́ òdo dípò àbọ̀. Ní òkè àfojúsùn kan, ìwọ̀n náà kún. Ní àárín méjèèjì, ó ń ga sí i lọ́nà déédéé.",
     "limitsHead": "Ohun tí àmì kan kò sọ",
     "limitsP1": "Ìlànà kíkún ní ìdí márùn-ún: ìdánimọ̀ pàtàkì, ìwàpẹ̀lẹ́, ìfaradà, ìmọ̀ nípa àìpé ara rẹ̀, àti ìbáramu tí ó dúró ṣinṣin. A ń pọ̀ wọ́n jọ pọ̀, nítorí náà bí ọ̀kan nínú wọn bá jẹ́ òdo, gbogbo rẹ̀ á di òdo. Ìyẹn wà lọ́nà tí a mọ̀ mọ̀ ṣe. Ìlànà kan kò lè fi ọ̀kan nínú àwọn nǹkan yìí sílẹ̀ láti fi ara rẹ̀ hàn dáradára ju àwọn yòókù lọ.",
-    "limitsP2": "Ìbáramu tí ó dúró ṣinṣin nìkan ni a ń tẹ̀ jáde, nítorí pé òun nìkan ni ìdí tí ìdíwọ̀n yìí ń ṣe àṣírò gidi rẹ̀. Àwọn ìdí mẹ́rin tókù nílò àwọn àmì tí olùṣírò kò tíì lè rí. Bí a bá tẹ̀ ọ̀rọ̀ àbọ̀ mẹ́rin àti ìdíwọ̀n gidi kan jáde papọ̀, á jẹ́ kíkó nọ́mbà kan sílẹ̀ láṣírí, nítorí náà kóòdù náà kọ̀ láti ṣe bẹ́ẹ̀, a sì ń sọ ọ́ níhìn-ín.",
     "limitsP3": "Nítorí náà, ka àmì kan gẹ́gẹ́ bí ohun tí ó jẹ́ gan-an: gbólóhùn látọ̀dọ̀ ẹnìkejì tí a dárúkọ nípa iye ìdíwọ̀n òmíràn tí ó dúró lẹ́yìn àkọsílẹ̀ aṣojú kan, ní àkókò kan pàtó. Kì í ṣe ìwé-ẹ̀rí, kì í sì í ṣe ìdájọ́.",
     "honestHead": "Ohun tí ń jẹ́ kí ó jẹ́ olóòótọ́",
     "honest1Head": "Ìṣírò ara-ẹni kò ṣeéfihàn",

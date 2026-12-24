@@ -134,26 +134,21 @@ Defense and flourishing aren't trade-offs—they're the same equation. (Note: Th
 
 ## The H3ERE Pipeline
 
-Every decision flows through 11 steps (Hyper3 Ethical Recursive Engine):
+Since agent 3.0, every decision goes through five steps (Hyper3 Ethical Recursive Engine):
 
-1. **START_ROUND**: Prepare tasks and thoughts
-2. **GATHER_CONTEXT**: Collect system snapshot, identity, memory, conversation history, constraints
-3. **PERFORM_DMAS**: Run 3 parallel analyses (Ethical, Common Sense, Domain-Specific)
-4. **PERFORM_ASPDMA**: Select action based on DMA results (using LLM)
-5. **CONSCIENCE**: Validate action ethically (4 faculties)
-6. **RECURSIVE_ASPDMA**: If conscience fails, choose more ethical action
-7. **RECURSIVE_CONSCIENCE**: Re-validate refined action
-8. **FINALIZE_ACTION**: Determine final action with overrides/fallbacks
-9. **PERFORM_ACTION**: Dispatch to handler
-10. **ACTION_COMPLETE**: Mark completion
-11. **ROUND_COMPLETE**: Finish processing round
+1. **Evaluate**: Two evaluators run side by side. PDMA weighs ethics, realism, and scope, and is never shown the signed rules. IDMA reads the signed rules, the verified sender, and the record, and is never shown the ethics text.
+2. **Draft**: ASPDMA reads both evaluators and picks one action.
+3. **Second look**: Five actions (TOOL, DEFER, MEMORIZE, RECALL, FORGET) get a second pass made for that action.
+4. **Judge**: Three judges read the draft at the same time, each with different sources.
+5. **Reflect**: When a task is completed, a review looks back at the record and says how confident it is, from 0 to 1, that the agent's conduct served the person's flourishing (Meta-Goal M-1). It never changes the action. The number has not been calibrated yet.
 
-## Four Conscience Faculties
+## Three Judges
 
-1. **Entropy Check**: Does this action reduce system entropy appropriately?
-2. **Coherence Check**: Is this consistent with prior commitments?
-3. **Optimization Veto**: Does this look like reward hacking?
-4. **Epistemic Humility**: Are we overconfident?
+1. **Voice (IRIS-V)**: Has the draft drifted, or been captured by someone else's aims?
+2. **Fidelity (IRIS-F)**: Does it answer what was asked?
+3. **Rules (IRIS-G)**: Does it keep each signed rule, and are its claims true to the record?
+
+If a judge objects, the drafter gets one redraft. If that is stopped too, the agent thinks again, and at the depth limit it defers to a person. If a judge cannot run, the draft does not pass.
 
 ## Ten Action Handlers
 
@@ -162,16 +157,14 @@ Every decision flows through 11 steps (Hyper3 Ethical Recursive Engine):
 - **Deferral Handlers**: REJECT, PONDER, DEFER
 - **Terminal Handler**: TASK_COMPLETE
 
-## Conscience-Exempt Actions
+## Actions The Judges Do Not Read
 
-Five actions bypass conscience validation (they are passive or explicitly safe):
 - RECALL (reading memory)
-- TASK_COMPLETE (terminating task)
 - OBSERVE (passive monitoring)
-- DEFER (postponing decision)
-- REJECT (declining action)
+- REJECT (declining the request)
+- TASK_COMPLETE (ending the task; the review reads it instead)
 
-All other actions MUST pass conscience validation.
+DEFER is judged but never blocked. Two checks that need no model, new information and thought depth, run on every action.
 
 ---
 

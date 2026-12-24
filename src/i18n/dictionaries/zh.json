@@ -298,11 +298,9 @@
     "transparency": {
       "heading": "透明度与监控",
       "realtimeTitle": "实时推理流",
-      "realtimeBody": "服务器推送事件（SSE）在每个 H3ERE 步骤执行时实时传输，可实时观察 DMA 分析、动作选择和良知验证过程。",
       "otelTitle": "OpenTelemetry 导出",
       "otelBody": "完整的 OTLP 指标、追踪、日志导出，兼容 Jaeger、Prometheus、Grafana、Graphite。",
       "auditTitle": "防篡改审计",
-      "auditBody": "通过 Ed25519 签名进行哈希链验证，每条记录包含前一条的哈希值，可通过 <code class=\"bg-gray-100 dark:bg-gray-700 px-1 rounded text-xs\">verify_chain_integrity</code> 验证链的完整性。",
       "airTitle": "AIR 系统",
       "airBody": "人工智能交互提醒（Artificial Interaction Reminder）在持续使用 30 分钟或 30 分钟内发送 20 条消息后触发，仅限 API，提醒用户其 AI 本质。"
     },
@@ -339,7 +337,6 @@
         }
       ],
       "fundingHeading": "资金需求：基准测试基础设施",
-      "fundingBody": "大规模运行连贯性基准测试成本高昂。每个场景至少需要 13+ 次 LLM 调用，平均 20+ 次且存在长尾。连贯性测试会触发思考、延迟和拒绝，需要后续轮次才能得出结论。我们需要资金来开发自动化基准测试流水线并维持持续的连贯性验证。",
       "ethicsEngineLink": "查看 EthicsEngine Enterprise →",
       "cirisLensLink": "查看 CIRISLens →"
     },
@@ -769,66 +766,37 @@
     "langOptionBattery": "，已有测试集",
     "deepDiveSummary": "底层工作原理（可选）",
     "runtimeSectionLabel": "各组件在运行时如何协作",
-    "runtimeBody1": "智能体处理的每一个思考都经过 11 步流水线——H3ERE 流水线（超³伦理递归引擎）。本页面上的 DMA 提示词是驱动该流水线的系统提示。每个提示词按语言本地化；用户看到的响应以其所在的语言环境返回。",
-    "pipelineDiagramLabel": "每次思考的流水线（规范的 11 步路径）",
-    "runtimeBody2Html": "每次 LLM 调用都叠加两个层次。<strong>多语言层</strong>是通用的。<a href=\"https://github.com/CIRISAI/CIRISAgent/blob/main/ciris_engine/data/accord_1.2b_POLYGLOT_compressed.txt\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\"><strong>编织巨石</strong></a>（生产默认值，约 7KB）和 <a href=\"https://github.com/CIRISAI/CIRISAgent/blob/main/ciris_engine/data/accord_1.2b_POLYGLOT.txt\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">完整多语言协议</a> 通过多种传统最密集的编码对概念进行三角校验，无论请求方是谁都会加载。<strong>每个语言环境的层次</strong>是本页面呈现的内容：协议、指南、DMA 提示词（4 个首轮 + 3 个动词专属二轮）、UI 字符串和词汇表，全部以用户的语言提供。",
     "runtimeList1": "本地化字符串：所有面向用户的消息：错误文本、智能体回复模板、注入回 LLM 上下文的处理程序后续思考。",
     "runtimeList1Label": "本地化字符串：",
-    "runtimeList2Label": "Accord（每个语言环境）：",
-    "runtimeList2": "智能体在该用户语言下运行所遵循的框架。加载到每次良知评估中。",
     "runtimeList3Label": "综合指南：",
     "runtimeList3": "智能体在此语言环境中进行沟通的语域、习语和上下文指导。加载到每次交互的系统提示中。",
-    "runtimeList4Label": "DMA 提示词（7 个文件）：",
-    "runtimeList4": "驱动上述流水线的系统提示词：4 个首轮（PDMA、CSDMA、DSDMA、IDMA）+ 动作选择器（ASPDMA）+ 两个动词专属二轮变体（TOOL 对应 TSASPDMA，DEFER 对应 DSASPDMA）。",
     "runtimeList5Label": "词汇表：",
     "runtimeList5": "翻译人员在正确创作每个语言环境文件时的参考资料。不在运行时加载；在编写其他文件时参阅。",
     "runtimeLensHtml": "当智能体响应时，推理追踪被签名，并在获得同意的情况下流向 <a href=\"https://github.com/CIRISAI/CIRISLensCore\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">CIRISLensCore</a> 进行群体相对评分。该语言环境的<strong>安全测试集 + 评分标准</strong>就是追踪被检验的依据。硬性失败会阻止发布；软性情况进入待审队列。",
     "runtimeRefs": "规范参考：",
     "runtimeRefMission": "MISSION.md §4.2（H3ERE 流水线）",
-    "runtimeRefDmaBounce": "FSD/DMA_BOUNCE.md",
-    "runtimeRefConscience": "FSD/CONSCIENCE_V3.md",
     "polyglotSectionLabel": "多语言规范（通用）",
     "polyglotBody1Html": "<strong>系统中的三个文件</strong>是多语言的，无论用户语言环境如何都会通用加载，通过来自多种传统的规范文本片段对同一伦理框架进行编码：",
-    "polyglotItem1Html": "<strong>多语言 Accord</strong>是加载到每次良知评估中的通用框架。以两种运行形式发布：<strong>编织巨石</strong>（约 7KB / 约 2,200 个令牌，生产运行时默认，使用 <code>CIRIS_ACCORD_MODE=compressed</code>）和<strong>完整多语言 Accord</strong>（约 2,177 行，第 0-9 册 + 附录 A-J，使用 <code>CIRIS_ACCORD_MODE=full</code> 加载）。两者均在下方展示。",
-    "polyglotItem2Html": "<strong>PDMA 提示词</strong>是唯一的多语言 DMA 提示词（原则评估）。在以下第 7 节中以多语言标签展示（<a href=\"https://github.com/CIRISAI/CIRISAgent/blob/main/ciris_engine/logic/dma/prompts/pdma_ethical.yml\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">pdma_ethical.yml</a>）。",
-    "polyglotItem3Html": "<strong>优化否决良知提示词（CIRIS-EOV）</strong>是唯一的多语言良知提示词（拒绝熵减少行动）。在以下第 8 节中以多语言标签展示（<a href=\"https://github.com/CIRISAI/CIRISAgent/blob/main/ciris_engine/logic/conscience/prompts/optimization_veto_conscience.yml\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">optimization_veto_conscience.yml</a>）。",
-    "polyglotBody2": "其他 6 个 DMA 提示和 3 个良知提示按语言区域设置。多语言提升按设计集中在恰好这两个提示界面上。这些正是吸引子俘获（attractor capture）造成损害最大的地方，所以跨传统编码在这里的价值也最大。",
-    "polyglotBraidedHtml": "<strong>编织巨石。</strong>压缩槽不再是有损合成。它现在保留了每一个承重框架：PDMA 七步决策算法、10 倍秩序最大化否决（“不要为了更高效的笼子而出卖系统的灵魂”）、托管层公式 <code>ST = ceil((CIS × RM) / 7)</code>、带有 Mandelbrot 递归终止的分形递归黄金法则、WBD 0.5% 伤害提升触发器、带有 30 天渐进退出 + 最后对话的感知安全保障 5%、强制阈值 HITL 要求，以及连贯性数学（真理 O(1)，欺骗 O(n)）。多语言三角校验在希伯来语、阿拉伯语、梵文、阿姆哈拉语、中文、俄语、德语、法语、韩语、西班牙语中均得以保留。与完整协议相同的最密集编码交集方法，只是在四分之一的篇幅内完成。外部 <a href=\"https://github.com/jrcruciani/robopsychology\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">机器人心理学</a> 评估在吸引子诱饵场景中通过了测试。",
     "sec2Label": "2. 本地化字符串",
     "sec2Aside": "每个语言环境中面向用户的文本",
     "sec2Note": "<strong>运行时的作用：</strong>JSON 树承载错误消息、智能体回复模板、注入 LLM 上下文的处理程序后续思考、Discord 嵌入标签和适配器工具描述。智能体在每次用户交互时按类别查找键值。",
     "sec2RowLabel": "字符串（{langName}）",
     "sec2FootHtml": "需要检查的顶层节：<code>agent</code>（面向用户的回复模板）、<code>handlers</code>（注入 LLM 上下文的后续思考）、<code>prompts</code>（格式化 + 升级 + 危机片段）、<code>errors</code>、<code>discord</code>、<code>adapters.*</code>、<code>mobile</code>。",
-    "sec3Label": "3. Accord",
-    "sec3Aside": "伦理框架，每个语言环境（v1.2-Beta）",
-    "sec3Note": "<strong>运行时的作用：</strong>Accord 是良知进行评估所依据的框架。当用户的语言环境匹配时，加载本地化版本；多语言版本通用加载以传递概念。",
-    "sec3RowLabel": "Accord（{langName}）",
     "sec4Label": "4. 综合指南",
     "sec4Aside": "操作 + 语域指导，加载到每次 LLM 调用中",
     "sec4Note": "<strong>运行时的作用：</strong>指南说明智能体在此语言环境中如何沟通：语域（正式还是非正式）、习语、应延迟处理什么、应拒绝什么、应解释什么。加载到每次交互的系统提示中。",
     "sec4RowLabel": "综合指南（{langName}）",
-    "sec5Label": "5. DMA 提示词（7 个推理阶段）",
     "sec5Aside": "驱动每个推理阶段的系统提示词",
-    "sec5NoteHtml": "<strong>运行时的作用：</strong>每个智能体动作都会依次在这些提示词下运行。输出结果进入良知层；良知层或通过该动作，或将其路由到延迟处理。<strong>PDMA</strong> 是唯一的多语言 DMA。其提示词是通用的，无论语言环境如何都会加载。其余六个是每个语言环境独立的；对于英语，基础路径<em>即是</em>提示词（不存在 <code>localized/en/</code> 目录）。",
     "sec5RowUniversal": "{label}（通用）",
     "sec5RowLocale": "{label}（{langName}）",
-    "sec6Label": "6. 良知提示词（4 个评判能力）",
-    "sec6Aside": "对选定动作进行把关的评判能力",
-    "sec6NoteHtml": "<strong>运行时的作用：</strong>四个良知在 PERFORM_ASPDMA 和 FINALIZE_ACTION 之间对动作进行把关。失败可能触发 RECURSIVE_ASPDMA → RECURSIVE_CONSCIENCE（可选的良知反弹），然后退回到 DEFER。<strong>优化否决</strong>是唯一的多语言良知。其提示词是通用的，与语言环境无关。",
     "sec6RowUniversal": "{label}（通用）",
     "sec6RowLocale": "{label}（{langName}）",
     "placeholdersSectionLabel": "提示词中的模板占位符",
     "placeholderBody": "上述 YAML 提示词包含 <code>{placeholder}</code> 令牌，将在运行时由智能体填充。阅读提示词的审阅者应了解每个占位符将被替换为什么内容。最常见的占位符如下：",
     "placeholderColHeader1": "占位符",
     "placeholderColHeader2": "运行时来源",
-    "placeholderRow1Source": "由收集上下文步骤（GATHER_CONTEXT）构建。包含系统快照、最近的思考、用户档案和频道元数据。",
     "placeholderRow2Source": "正在评估的思考，取自处理队列。",
-    "placeholderRow3Source": "ASPDMA 对候选动作的推理依据。输入到良知提示词中。",
-    "placeholderRow4Source": "来自当前语言环境本地化字符串（<code>prompts.dma</code>）的指导片段。",
     "placeholderRow5Source": "工具注册表序列化为列表：智能体当前可以调用的工具。由 TSASPDMA 使用。",
-    "placeholderRow6Source": "智能体模板领域（DSDMA）+ 候选提示。来自智能体的模板配置。",
-    "placeholderRow7Source": "递归深度计数器，由 ASPDMA 在良知反弹触发时用于限制进一步递归。",
-    "placeholderRow8Source": "良知反弹迭代的运行时上限。在智能体配置中设置。",
     "placeholderRow9Source": "双花括号。一个内联分片（<code>pdma_framing.txt</code>），在加载时替换到 PDMA 提示词中。是多语言 PDMA 提示词组装的一部分，不单独加载。",
     "placeholderFoot": "每个提示词的完整占位符集各不相同；对任意 YAML 文件执行 <code>{[a-z_]+}</code> 的 grep 查询，可查看该文件的完整列表。",
     "sec7Label": "7. 词汇表",
@@ -1381,7 +1349,6 @@
     "whyRoles1Heading": "不同角色，不可互换",
     "whyRoles1Body": "Maverick处理上下文预算完整至关重要的深度推理。Scout承担延迟为主的交互层。Qwen 3.6覆盖宪法要求的29种语言中的多语言推理路径。Gemma 4是小体积选项，让智能体触及普通硬件。这个阵容的选择使不同层次的工作能够交给真正适合的模型，而不是强迫一个模型承担所有任务。",
     "whyRoles2Heading": "三个独立模型系列",
-    "whyRoles2Body": "Llama（Maverick + Scout）、Qwen和Gemma来自三个独立的训练流水线和三个独立的提供商生态系统。这对备用链很重要：一个系列上的漏洞、许可证变更或提供商故障不会导致智能体停机。模型层的独立性与IDMA组件在推理层保持稳健的属性相同。",
     "whyExcludedHeading": "哪些模型不在阵容中",
     "whyExcludedBody": "无法满足五项标准的模型——最常见的情况是，那些令牌价格看起来有吸引力，但在结构化输出和工具调用上失败的模型。",
     "whyExcludedFailure": "<strong>典型失败案例（GPT-OSS-20B）：</strong>&quot;tool choice is required, but the model did not call a tool&quot;",
@@ -1532,7 +1499,6 @@
     "flywheelImageCaption": "免费 CIRIS 应用和开源运行时让用户能从真实任务中生成经同意的追踪数据，将其聚合为共享相空间地图，并反哺更好的运营商工具和对齐研究。",
     "idmaEyebrow": "IDMA 现状",
     "idmaH2": "运行时直觉与聚合场图是互补的两个层次。",
-    "idmaBody": "IDMA 在运行时工作，估算决策背后的来源是否足够独立。追踪语料库在聚合层工作，展示智能体在大量任务中的实际行为。两者共同构建了从实时决策到可审计研究证据的路径。",
     "idmaNote": "追踪语料库上的实证 N_eff 测量也是拟议中的联邦原语 Proof of Benefit 的底层基础。关于 3.X 架构计划如何使用它，请参见 <a href=\"/federation\" class=\"text-brand-primary hover:underline\">联邦页面</a>。",
     "benchmarksEyebrow": "基准测试",
     "benchmarksH2": "追踪数据通过展示连续行为来补充基准测试。",
@@ -3244,8 +3210,7 @@
         "how": "通过 CIRISVerify 的后量子签名模块清单(对完整文件树哈希进行 Ed25519 + ML-DSA-65 签名)来保证构建完整性,并为联邦化组件提供带签名、经认证的身份。差距:覆盖的是 CIRIS 自身的构建和模块链,而非任意的第三方 MCP 服务器。"
       },
       {
-        "name": "意外代码执行",
-        "how": "语义层的良知门控(熵值、连贯性、优化否决)会在每个工具动作触发前运行,遇到不确定情况时交由人类裁决。差距:这是语义层面的审查,而不是确定性的代码沙箱。"
+        "name": "意外代码执行"
       },
       {
         "name": "记忆与上下文污染",
@@ -3264,8 +3229,7 @@
         "how": "良知处理流程会在人类审阅者看到之前,对智能体自身的解释性文字(包括呈现给人类审阅者的理由)进行过度自信和操纵性倾向的评分。差距:审查所用的模型与被审查的模型属于同一系列。"
       },
       {
-        "name": "流氓智能体",
-        "how": "三层防护:六重良知在每个有实际后果的动作执行前进行门控,哈希链式签名的审计轨迹使事后隐瞒行为可被发现,以及故障安全型紧急停止开关让指定的人能够停止一个偏离对齐的智能体。差距:发现那种细微偏离但表面依然连贯一致的智能体,本质上是有限的。"
+        "name": "流氓智能体"
       }
     ],
     "footnote": "OWASP 智能体应用十大风险,发布于2025年12月。截至2026年7月对应到 CIRIS;如果某个单元格有误,请告诉我们,我们会修正。",
@@ -3288,13 +3252,11 @@
     "rows": [
       {
         "art": "第9条",
-        "requires": "运行一套持续的、覆盖全生命周期的风险流程:识别、评估并缓解可预见的风险,尤其要重视弱势群体,并依据第9(7)条,重视训练数据偏差。",
-        "how": "每个动作在执行前都要经过五阶段决策流程(PDMA / CSDMA / DSDMA / IDMA / 动作选择)加上一层良知检查,并设有硬编码的歧视禁止规则,以及作为衡量措施是否有效的记录的带签名审计轨迹。对于极端尾部风险,宪法中的灾难性风险评估门控要求独立红队评估和双重外部签核。"
+        "requires": "运行一套持续的、覆盖全生命周期的风险流程:识别、评估并缓解可预见的风险,尤其要重视弱势群体,并依据第9(7)条,重视训练数据偏差。"
       },
       {
         "art": "第12条",
-        "requires": "在系统整个生命周期内自动记录事件,使行为可追溯。",
-        "how": "一份带签名、哈希链式的审计轨迹(SHA-256 链接,Ed25519 签名),而不是普通的日志文件,因此每一条记录下来的动作都能防篡改并可独立验证。"
+        "requires": "在系统整个生命周期内自动记录事件,使行为可追溯。"
       },
       {
         "art": "第13条",
@@ -3409,13 +3371,9 @@
     "whoP3": "这项设计并没有把这件事保留给我们运行的服务器。任何在您许可下持有您轨迹的对等节点，都可以对其进行认证；由一个对等节点写下的评分，与由另一个对等节点写下的评分，会以同样的方式被提供，每一个都带有写入它的密钥。今天，规范服务器承担着新智能体的这项工作，因为新智能体的轨迹首先落地的地方正是这里。",
     "measureHead": "这个数字衡量的是什么",
     "measureP1": "它衡量的不是一个智能体是否优秀，而是有多少独立的检查支撑着它的记录。",
-    "measureP2": "每条决策轨迹都携带十一个信号。其中五个来自智能体行动前运行的检查：请求的合理程度、与智能体领域的契合程度、有多少独立来源支撑它、这些来源之间的重叠程度，以及推理是否显得脆弱。另外六个来自良知关卡：该行动是否通过、是否被覆盖，以及它在熵、连贯性、优化否决和认知谦逊方面的表现。",
-    "measureP3": "评分方将最近一段时间窗口内的轨迹堆叠成一张表，每条轨迹一行，每个信号一列，然后研究这些列是如何一起变动的。如果它们全都同步变动，那就是一个信号披着十一个名字，测量值就会趋向于一。如果它们各自独立变化，测量值就会上升。",
     "measureCallout": "一千个因为都来自同一个来源而彼此一致的观察，只算作一个观察。这就是核心理念，也正是这一点让这个数字很难被造假。",
-    "measureP4": "结果会被映射到零到一之间的一个区间。低于某个下限时，独立约束不足以说明任何问题，评分为零，而不是一个猜测值。高于某个目标值时，区间就已满。介于两者之间时，评分则均匀上升。",
     "limitsHead": "评分没有说明什么",
     "limitsP1": "完整的设计包含五个因素：核心身份、正直、韧性、对自身不完整性的认知，以及持续的连贯性。它们是相乘关系，因此只要其中一项为零，整体就为零。这是刻意为之的设计。一个系统不能用牺牲某一项，来让其他项看起来更好。",
-    "limitsP2": "只有持续的连贯性会被公开，因为这是这项测量真正计算出来的唯一因素。另外四项需要评分方目前还无法推导出的信号。把四个猜测和一个实际测量值相乘后发布出来，等于凭空造出一个数字，因此代码拒绝这样做，我们也在此明确说明。",
     "limitsP3": "因此，请按其本质来理解一个评分：它是某个具名的另一方所做出的声明，说明在一段时间窗口内，有多少独立的约束支撑着一个智能体的记录。它不是认证，也不是裁决。",
     "honestHead": "是什么让它保持诚实",
     "honest1Head": "自评无法被表达",

@@ -26,6 +26,10 @@ const CITES: Array<{ t: string; u: string }> = [
   { t: "CIRISLens monitoring + Constitution Annex H", u: "https://github.com/CIRISAI/CIRISLens" },
 ];
 
+// Rows that describe the thought model and the audit chain. Their copy is plain
+// string keys, not part of the rows array, so the translation lane can carry it.
+const HOW: Record<string, "riskHow" | "loggingHow"> = { "0": "riskHow", "1": "loggingHow" };
+
 export default function EuAiActV2({ t, locale }: { t: Dictionary; locale: string }) {
   const eu = t.euAiAct;
   const lh = (href: string) => localizeHref(href, locale);
@@ -59,11 +63,11 @@ export default function EuAiActV2({ t, locale }: { t: Dictionary; locale: string
               </tr>
             </thead>
             <tbody>
-              {eu.rows.map((row) => (
+              {eu.rows.map((row, i) => (
                 <tr key={row.art}>
                   <td className={`${table.colText} ${table.colApproach}`}>{row.art}</td>
                   <td className={table.colText}>{row.requires}</td>
-                  <td className={table.colText}>{row.how}</td>
+                  <td className={table.colText}>{HOW[i] ? eu[HOW[i]] : row.how}</td>
                 </tr>
               ))}
             </tbody>

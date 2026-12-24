@@ -298,11 +298,9 @@
     "transparency": {
       "heading": "Uwazi na Ufuatiliaji",
       "realtimeTitle": "Mkondo wa Mantiki ya Wakati Halisi",
-      "realtimeBody": "Matukio ya Server-Sent (SSE) hupeleka kila hatua ya H3ERE inapotekelezwa. Angalia uchambuzi wa DMA, uchaguzi wa hatua, uthibitishaji wa dhamiri kwa wakati halisi.",
       "otelTitle": "Usafirishaji wa OpenTelemetry",
       "otelBody": "Usafirishaji kamili wa OTLP kwa vipimo, treisi, na kumbukumbu. Unaolingana na Jaeger, Prometheus, Grafana, Graphite.",
       "auditTitle": "Ukaguzi Unaodhihirisha Mabadiliko Haramu",
-      "auditBody": "Uthibitishaji wa mnyororo wa hash na saini za Ed25519. Kila ingizo linajumuisha hash iliyotangulia. Uadilifu wa mnyororo unaweza kuthibitishwa kupitia <code class=\"bg-gray-100 dark:bg-gray-700 px-1 rounded text-xs\">verify_chain_integrity</code>.",
       "airTitle": "Mfumo wa AIR",
       "airBody": "Kikumbusho cha Mwingiliano Bandia kinasababishwa baada ya dakika 30 za matumizi yanayoendelea AU ujumbe 20 ndani ya dakika 30. API peke yake. Hukumbusha watumiaji kuhusu asili ya AI."
     },
@@ -339,7 +337,6 @@
         }
       ],
       "fundingHeading": "Ufadhili Unahitajika: Miundombinu ya Upimaji",
-      "fundingBody": "Kuendesha upimaji wa upatanifu kwa kiwango kikubwa ni ghali. Kila hali inahitaji angalau miito 13 ya LLM, na kwa kawaida zaidi ya 20. Majaribio ya upatanifu humfanya wakala kufikiria, kuahirisha, na kukataa, na kila mojawapo ya hayo huhitaji raundi za ufuatiliaji kabla ya kukamilika. Tunahitaji ufadhili ili kuunda mifumo ya upimaji ya kiotomatiki na kudumisha uthibitishaji wa upatanifu unaoendelea.",
       "ethicsEngineLink": "Angalia EthicsEngine Enterprise →",
       "cirisLensLink": "Angalia CIRISLens →"
     },
@@ -769,66 +766,37 @@
     "langOptionBattery": ", betri inapatikana",
     "deepDiveSummary": "Jinsi inavyofanya kazi kwa undani (hiari)",
     "runtimeSectionLabel": "Jinsi vipande vinavyofaa wakati wa uendeshaji",
-    "runtimeBody1": "Kila wazo ambalo wakala hulishughulikia hupita mkondo wa hatua 11, mkondo wa H3ERE (Hyper³ Ethical Recursive Engine). Maelekezo ya DMA kwenye ukurasa huu ni maelekezo ya mfumo yanayoendesha mkondo huo. Kila moja imetafsiriwa kwa kila lugha; majibu anayoona mtumiaji hurudi katika eneo lake la lugha.",
-    "pipelineDiagramLabel": "Mkondo kwa kila wazo (njia ya kawaida ya hatua 11)",
-    "runtimeBody2Html": "Matabaka mawili hupangwa katika kila mwito wa LLM. <strong>Tabaka la lugha nyingi</strong> ni la ulimwengu wote. <a href=\"https://github.com/CIRISAI/CIRISAgent/blob/main/ciris_engine/data/accord_1.2b_POLYGLOT_compressed.txt\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\"><strong>Monolith Iliyosukwa</strong></a> (chaguo-msingi la uzalishaji, ~7KB) na <a href=\"https://github.com/CIRISAI/CIRISAgent/blob/main/ciris_engine/data/accord_1.2b_POLYGLOT.txt\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">Accord kamili ya Polyglot</a> hufanya ulinganishaji wa dhana kupitia usimbuaji wenye msongamano mkubwa zaidi wa mila mbalimbali, zikipakiwa kwa kila ombi, bila kujali anayeuliza. <strong>Tabaka mahususi la eneo la lugha</strong> ndicho kinachooneshwa kwenye ukurasa huu: Accord, Mwongozo, maelekezo ya DMA (maelekezo 4 ya hatua ya kwanza + matoleo 3 ya hatua ya pili mahususi kwa vitenzi), misemo ya UI, na faharasa, vyote katika lugha ya mtumiaji.",
     "runtimeList1": "Misemo ya ujanibishaji: kila ujumbe unaoonekana kwa mtumiaji: maandishi ya hitilafu, violezo vya majibu ya wakala, mawazo ya ufuatiliaji ya kishughulikiaji yanayowekwa tena katika muktadha wa LLM.",
     "runtimeList1Label": "Maneno ya uwekaji wa lugha:",
-    "runtimeList2Label": "Accord (kwa lugha maalum):",
-    "runtimeList2": "mfumo ambao wakala unafanya kazi chini yake, katika lugha ya mtumiaji huyu. Imepakiwa katika kila tathmini ya dhamiri.",
     "runtimeList3Label": "Mwongozo wa Kina:",
     "runtimeList3": "sajili, msemo, na mwongozo wa muktadha kwa jinsi wakala anavyowasiliana katika eneo hili. Imepakiwa katika maelekezo ya mfumo kwa kila mwingiliano.",
-    "runtimeList4Label": "Maelekezo ya DMA (faili 7):",
-    "runtimeList4": "maelekezo ya mfumo yanayoendesha mkondo hapo juu: maelekezo 4 ya hatua ya kwanza (PDMA, CSDMA, DSDMA, IDMA) + kichagua kitendo (ASPDMA) + matoleo mawili ya hatua ya pili mahususi kwa vitenzi (TSASPDMA kwa TOOL, DSASPDMA kwa DEFER).",
     "runtimeList5Label": "Kamusi:",
     "runtimeList5": "rejeleo la mtafsiri la kupata usahihi wa vipande vya lugha maalum. Haipakiwi wakati wa uendeshaji; hushauriwa wakati wa kuandika vingine.",
     "runtimeLensHtml": "Wakala anapojibu, mkondo wa hoja hutiwa saini na (kwa ridhaa) huelekezwa kwa <a href=\"https://github.com/CIRISAI/CIRISLensCore\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">CIRISLensCore</a> kwa ajili ya upimaji wa alama kulingana na kundi. <strong>Betri ya usalama + kigezo cha tathmini</strong> kwa eneo hili ndivyo mkondo huo unavyokaguliwa dhidi yake. Kufeli kukubwa huzuia toleo; kesi zisizo kali hupangwa kwenye foleni ya mapitio.",
     "runtimeRefs": "Marejeleo ya kimsingi:",
     "runtimeRefMission": "MISSION.md §4.2 (mkondo wa H3ERE)",
-    "runtimeRefDmaBounce": "FSD/DMA_BOUNCE.md",
-    "runtimeRefConscience": "FSD/CONSCIENCE_V3.md",
     "polyglotSectionLabel": "Kanuni ya lugha nyingi (ya ulimwengu wote)",
     "polyglotBody1Html": "<strong>Vipande vitatu</strong> katika mfumo ni vya lugha nyingi, vilivyopakiwa kwa wote bila kujali eneo la lugha la mtumiaji, vikibeba mfumo ule ule wa kimaadili katika maandishi mafupi ya kikanoni kutoka mila mbalimbali:",
-    "polyglotItem1Html": "<strong>Accord ya Polyglot</strong> ni mfumo wa ulimwengu wote unaopakiwa katika kila tathmini ya dhamiri. Inasafirishwa katika fomu mbili za uendeshaji: <strong>Monolith Iliyosukwa</strong> (~7KB / tokeni ~2,200, chaguo la uzalishaji la wakati wa uendeshaji katika <code>CIRIS_ACCORD_MODE=compressed</code>) na <strong>Accord kamili ya polyglot</strong> (~mistari 2,177, Vitabu 0-9 + Viambatisho A-J, vilivyopakiwa katika <code>CIRIS_ACCORD_MODE=full</code>). Vyote vimeonyeshwa hapa chini.",
-    "polyglotItem2Html": "<strong>Maelekezo ya PDMA</strong> ni maelekezo ya DMA ya lugha nyingi moja (tathmini ya kanuni). Yanaoneshwa katika §7 hapa chini na kidonge cha polyglot (<a href=\"https://github.com/CIRISAI/CIRISAgent/blob/main/ciris_engine/logic/dma/prompts/pdma_ethical.yml\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">pdma_ethical.yml</a>).",
-    "polyglotItem3Html": "<strong>Maelekezo ya dhamiri ya Kizuizi cha Uboreshaji (CIRIS-EOV)</strong> ni maelekezo ya dhamiri ya lugha nyingi moja (kukataa kitendo kinachopunguza entropy). Yanaoneshwa katika §8 hapa chini na kidonge cha polyglot (<a href=\"https://github.com/CIRISAI/CIRISAgent/blob/main/ciris_engine/logic/conscience/prompts/optimization_veto_conscience.yml\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">optimization_veto_conscience.yml</a>).",
-    "polyglotBody2": "Maelekezo mengine 6 ya DMA na maelekezo 3 ya Dhamiri ni ya kulingana na eneo la lugha. Uboreshaji wa lugha nyingi umeelekezwa mahususi kwenye nyuso hizi mbili za maelekezo kwa makusudi. Hapa ndipo kunaswa kwenye kivutio kungesababisha madhara makubwa zaidi, kwa hivyo hapa ndipo usimbuaji wa mila mbalimbali unavyobeba uzito mkubwa zaidi.",
-    "polyglotBraidedHtml": "<strong>Monolith Iliyosukwa.</strong> Nafasi iliyobanwa si tena muhtasari wenye upotevu. Sasa inabakiza kila mfumo wa msingi wenye mzigo: algorithm ya uamuzi wa hatua 7 ya PDMA, Kizuizi cha Uboreshaji wa Mpangilio wa 10× (&quot;usibadilishane roho ya mfumo kwa ngome bora zaidi&quot;), formula ya Kiwango cha Ulezi <code>ST = ceil((CIS × RM) / 7)</code>, Kanuni ya Dhahabu ya Kujirudia yenye kizuizi cha kujirudia cha Mandelbrot, kichocheo cha madhara ya 0.5% cha WBD, Dhamana ya Akili ya 5% yenye Kupungua Polepole kwa Siku 30 + Mazungumzo ya Mwisho, mahitaji ya HITL ya Kiwango cha Nguvu, na hesabu ya upatanifu (ukweli O(1), udanganyifu O(n)). Uunganisho wa lugha nyingi umehifadhiwa katika Kiebrania, Kiarabu, Kisanskrit, Kiamhari, Kichina, Kirusi, Kijerumani, Kifaransa, Kikorea, Kihispania. Njia ile ile ya makutano ya usimbuaji wenye msongamano zaidi inayotumia Accord kamili, iliyoundwa tu katika robo ya eneo la uso. Tathmini ya nje ya <a href=\"https://github.com/jrcruciani/robopsychology\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">robopsychology</a> inaiendeshea kwenye hali za chambo cha kivutio.",
     "sec2Label": "2. Maneno ya uwekaji wa lugha",
     "sec2Aside": "Maandishi yanayoonekana kwa mtumiaji katika kila eneo",
     "sec2Note": "<strong>Inafanya nini wakati wa uendeshaji:</strong> mti wa JSON hubeba jumbe za hitilafu, violezo vya majibu ya wakala, mawazo ya ufuatiliaji ya kishughulikia, lebo za upachikaji za Discord, na maelezo ya zana za adapter. Wakala hutafuta funguo kulingana na kategoria katika kila mwingiliano na mtumiaji.",
     "sec2RowLabel": "Maneno ({langName})",
     "sec2FootHtml": "Sehemu za kiwango cha juu za kukagua: <code>agent</code> (violezo vya majibu yanayomwelekea mtumiaji), <code>handlers</code> (mawazo ya ufuatiliaji yanayowekwa katika muktadha wa LLM), <code>prompts</code> (vipande vya uumbizaji + upelekaji ngazi ya juu + dharura), <code>errors</code>, <code>discord</code>, <code>adapters.*</code>, <code>mobile</code>.",
-    "sec3Label": "3. Accord",
-    "sec3Aside": "Mfumo wa kimaadili, kwa lugha maalum (v1.2-Beta)",
-    "sec3Note": "<strong>Inafanya nini wakati wa uendeshaji:</strong> Accord ni mfumo ambao dhamiri hufanya tathmini dhidi yake. Toleo la lugha maalum ndilo linapakiwa wakati lugha ya mtumiaji inalingana; toleo la polyglot linapakiwa kwa ulimwengu wote kwa usambazaji wa dhana.",
-    "sec3RowLabel": "Accord ({langName})",
     "sec4Label": "4. Mwongozo wa Kina",
     "sec4Aside": "Mwongozo wa uendeshaji + sajili, unaopakiwa katika kila wito wa LLM",
     "sec4Note": "<strong>Unafanya nini wakati wa uendeshaji:</strong> mwongozo huarifu jinsi wakala anavyowasiliana katika eneo hili: sajili (rasmi dhidi ya isiyo rasmi), msemo, nini cha kuahirisha, nini cha kukataa, nini cha kueleza. Imepakiwa katika maelekezo ya mfumo kwa kila mwingiliano.",
     "sec4RowLabel": "Mwongozo wa Kina ({langName})",
-    "sec5Label": "5. Maelekezo ya DMA (hatua 7 za akili)",
     "sec5Aside": "Maelekezo ya mfumo yanayosukuma kila hatua ya akili",
-    "sec5NoteHtml": "<strong>Yanafanya nini wakati wa uendeshaji:</strong> kila kitendo cha wakala huendesha kitendo chini ya kila moja ya maelekezo haya kwa mfululizo. Matokeo yanalisha tabaka la dhamiri; dhamiri ama inapita kitendo au kuielekeza kwenye uahirishaji. <strong>PDMA</strong> ni DMA moja ya lugha nyingi. Maelekezo yake ni ya ulimwengu wote na yanapakiwa bila kujali eneo. Mengine sita ni ya lugha maalum; kwa Kiingereza, njia ya msingi <em>ndiyo</em> maelekezo (hakuna saraka ya <code>localized/en/</code> inayopo).",
     "sec5RowUniversal": "{label} (ya ulimwengu wote)",
     "sec5RowLocale": "{label} ({langName})",
-    "sec6Label": "6. Maelekezo ya dhamiri (vitivo 4)",
-    "sec6Aside": "Vitivo vinavyozuia kitendo kilichochaguliwa",
-    "sec6NoteHtml": "<strong>Yanafanya nini wakati wa uendeshaji:</strong> dhamiri nne hudhibiti kitendo kati ya PERFORM_ASPDMA na FINALIZE_ACTION. Kushindwa kunaweza kusababisha RECURSIVE_ASPDMA → RECURSIVE_CONSCIENCE (kurudishwa kwa dhamiri kwa hiari) kabla ya kurudi kwenye DEFER kama chaguo la mwisho. <strong>Kizuizi cha Uboreshaji</strong> ni dhamiri moja ya lugha nyingi. Maelekezo yake ni ya ulimwengu wote bila kujali eneo.",
     "sec6RowUniversal": "{label} (ya ulimwengu wote)",
     "sec6RowLocale": "{label} ({langName})",
     "placeholdersSectionLabel": "Vishikilia-nafasi vya kiolezo katika maelekezo",
     "placeholderBody": "Maelekezo ya YAML hapo juu yana tokeni za kishikilia-nafasi <code>{placeholder}</code> ambazo hujazwa wakati wa uendeshaji na wakala. Mkaguzi anayesoma maelekezo anapaswa kujua kila kishikilia-nafasi kitabadilishwa na nini. Zile zinazojulikana zaidi:",
     "placeholderColHeader1": "Kishikilia Nafasi",
     "placeholderColHeader2": "Chanzo wakati wa uendeshaji",
-    "placeholderRow1Source": "Imejengwa na hatua ya kukusanya muktadha (GATHER_CONTEXT). Inajumuisha picha ya mfumo, mawazo ya hivi karibuni, wasifu wa mtumiaji, na metadata ya kituo.",
     "placeholderRow2Source": "Wazo linalotathminiwa, lililotolewa kutoka kwenye foleni ya uchakataji.",
-    "placeholderRow3Source": "Sababu ya ASPDMA kwa kitendo tarajiwa. Hupelekwa kwenye maelekezo ya Dhamiri.",
-    "placeholderRow4Source": "Kipande cha mwongozo kutoka kwa misemo iliyotafsiriwa (<code>prompts.dma</code>) kwa eneo linalotumika.",
     "placeholderRow5Source": "Usajili wa zana umebadilishwa kuwa orodha: kile wakala anachoweza kuita sasa. Inatumika na TSASPDMA.",
-    "placeholderRow6Source": "Eneo la templeti la wakala (DSDMA) + vidokezo vya mgombea. Inatoka kwenye usanidi wa templeti ya wakala.",
-    "placeholderRow7Source": "Kihesabu cha kina cha kujirudia, kinachotumiwa na ASPDMA kuzuia kujirudia zaidi wakati mruko wa Dhamiri unapotokea.",
-    "placeholderRow8Source": "Kizuizi cha wakati wa uendeshaji cha marudio ya kuruka kwa dhamiri. Imewekwa katika usanidi wa wakala.",
     "placeholderRow9Source": "Yenye mabano maradufu. Kipande cha ndani ya mstari (<code>pdma_framing.txt</code>) kinachowekwa kwenye maelekezo ya PDMA wakati wa kupakia. Ni sehemu ya muundo wa maelekezo ya PDMA ya lugha nyingi, haipakwi kando.",
     "placeholderFoot": "Seti kamili ya vishikilia-nafasi hutofautiana kwa kila maelekezo; tafuta <code>{[a-z_]+}</code> dhidi ya YAML yoyote kuona orodha kamili kwa faili hiyo.",
     "sec7Label": "7. Kamusi",
@@ -1381,7 +1349,6 @@
     "whyRoles1Heading": "Majukumu tofauti, sio sehemu zinazoweza kubadilishana",
     "whyRoles1Body": "Maverick anashughulikia hoja za kina ambapo bajeti kamili ya muktadha ina umuhimu. Scout hubeba kiwango cha mwingiliano ambapo muda wa kujibu unatawala. Qwen 3.6 hufikia njia za hoja za lugha nyingi ambazo Katiba inahitaji katika lugha 29. Gemma 4 ni chaguo lenye matumizi madogo ya rasilimali ambalo huweka wakala ndani ya uwezo wa vifaa vya kawaida. Safu imechaguliwa ili viwango tofauti vya kazi viende kwa modeli inayofaa kweli kweli, badala ya kulazimisha modeli moja kufanya kila kitu.",
     "whyRoles2Heading": "Familia tatu huru za modeli",
-    "whyRoles2Body": "Llama (Maverick + Scout), Qwen, na Gemma zinatoka katika njia tatu huru za mafunzo na mifumo mitatu huru ya watoa huduma. Hilo lina umuhimu kwa minyororo ya mbadala: CVE, mabadiliko ya leseni, au ukatikaji wa mtoa huduma katika familia moja haumuangushi wakala. Uhuru katika safu ya modeli ndiyo ile ile sifa inayofanya sehemu ya IDMA kuwa imara katika safu ya hoja.",
     "whyExcludedHeading": "Kinachobaki nje ya safu",
     "whyExcludedBody": "Modeli ambazo haziwezi kukidhi vigezo vitano, mara nyingi, modeli ambazo zinaonekana kuvutia kwa bei ya tokeni lakini zinashindwa katika matokeo ya muundo na uito wa zana.",
     "whyExcludedFailure": "<strong>Hali ya kushindwa inayowakilisha (GPT-OSS-20B):</strong> &quot;uchaguzi wa zana unahitajika, lakini modeli haikuita zana&quot;",
@@ -1544,7 +1511,6 @@
     "flywheelImageCaption": "Programu ya bure ya CIRIS na mfumo wa chanzo huria vinawaruhusu watu kuzalisha rekodi za ufuatiliaji zenye idhini kutoka kwa kazi halisi, kuzikusanya katika ramani za awamu za pamoja, na kulisha zana bora za waendeshaji na utafiti wa uwiano.",
     "idmaEyebrow": "Hali ya IDMA",
     "idmaH2": "Hisia za wakati wa utekelezaji na ramani za pamoja za uga ni tabaka zinazosaidiana.",
-    "idmaBody": "IDMA inafanya kazi wakati wa utekelezaji, ikikadiria kama vyanzo vilivyo nyuma ya uamuzi vinajitegemea vya kutosha. Hazina ya nyaraka inafanya kazi katika tabaka la jumla, ikionyesha kile mawakala wanachofanya hasa katika kazi nyingi. Pamoja zinaunda njia kutoka kwa maamuzi ya moja kwa moja hadi ushahidi wa utafiti unaoweza kukaguliwa.",
     "idmaNote": "Kipimo cha N_eff cha majaribio kwenye hazina ya nyaraka pia ni sakafu chini ya kipengele kilichopendekezwa cha shirikisho cha Proof of Benefit. Tazama <a href=\"/federation\" class=\"text-brand-primary hover:underline\">ukurasa wa shirikisho</a> kwa jinsi mpango wa usanifu wa 3.X ungeutumia.",
     "benchmarksEyebrow": "Vipimo vya tathmini",
     "benchmarksH2": "Nyaraka za ufuatiliaji zinasaidia vipimo kwa kuonyesha tabia ya mfululizo.",
@@ -3245,8 +3211,7 @@
         "how": "Uadilifu wa ujenzi kupitia orodha za moduli zilizosainiwa za baada ya kwantamu za CIRISVerify (Ed25519 + ML-DSA-65 juu ya alama ya heshi ya mti mzima wa faili), pamoja na utambulisho uliosainiwa na kuthibitishwa kwa vipengele vya shirikisho. Pengo: inashughulikia ujenzi na msururu wa moduli za CIRIS mwenyewe, si seva zozote za MCP za wahusika wengine."
       },
       {
-        "name": "Uendeshaji Msimbo Usiotarajiwa",
-        "how": "Malango ya dhamiri ya kimaana (entropy, ulinganifu, kupinga-uboreshaji) yanaendeshwa kwenye kila hatua ya zana kabla haijafanyika, na kutokuwa na uhakika kunaachiwa kwa binadamu. Pengo: hii ni ukaguzi wa kimaana, si sanduku la kuhakikisha msimbo (sandbox) la hakika."
+        "name": "Uendeshaji Msimbo Usiotarajiwa"
       },
       {
         "name": "Sumu kwenye Kumbukumbu na Mazingira",
@@ -3265,8 +3230,7 @@
         "how": "Mkondo wa dhamiri unapima maandishi ya maelezo ya wakala mwenyewe, ikiwemo sababu inayoonyeshwa kwa mkaguzi wa kibinadamu, kwa kujiamini kupita kiasi na udanganyifu kabla binadamu hajayaona. Pengo: unakagua kwa kutumia familia ile ile ya mfano unaoukagua."
       },
       {
-        "name": "Wakala Waasi",
-        "how": "Tabaka tatu: dhamiri sita zinalinda kila hatua yenye matokeo kabla haijatekelezwa, njia ya ukaguzi iliyosainiwa na kuunganishwa kwa heshi inafanya ufichaji ugundulike baadaye, na kitufe cha kuzima kinachoshindwa kwa usalama kinaruhusu binadamu wanaotambulika kwa majina kusimamisha wakala asiye na mwelekeo sahihi. Pengo: kukamata wakala aliyepotoka kwa udanganifu lakini bado anaonekana mwenye mantiki ni jambo lenye mipaka kwa asili."
+        "name": "Wakala Waasi"
       }
     ],
     "footnote": "OWASP Top 10 kwa Programu za Kiwakala, iliyochapishwa Desemba 2025. Imelinganishwa na CIRIS hadi Julai 2026; tuambie ikiwa seli fulani si sahihi na tutairekebisha.",
@@ -3289,13 +3253,11 @@
     "rows": [
       {
         "art": "Kifungu cha 9",
-        "requires": "Endesha mchakato endelevu wa hatari kwa mzunguko mzima wa maisha: bainisha, tathmini, na punguza hatari zinazoweza kutabirika, ukiwa na uzito maalum kwa makundi hatarishi na, kwa mujibu wa 9(7), kwa upendeleo wa data za mafunzo.",
-        "how": "Kila hatua inapitia mkondo wa maamuzi wa hatua tano (PDMA / CSDMA / DSDMA / IDMA / uchaguzi-wa-hatua) pamoja na tabaka la dhamiri kabla haijatekelezwa, ikiwa na katazo lililopachikwa moja kwa moja la UBAGUZI na njia ya ukaguzi iliyosainiwa kama kumbukumbu inayothibitisha kwamba upimaji ulifanya kazi. Kwa hatari za nje kabisa za mkia, lango la Tathmini ya Hatari za Maafa la Katiba linahitaji timu huru ya nyekundu na idhini mbili za nje."
+        "requires": "Endesha mchakato endelevu wa hatari kwa mzunguko mzima wa maisha: bainisha, tathmini, na punguza hatari zinazoweza kutabirika, ukiwa na uzito maalum kwa makundi hatarishi na, kwa mujibu wa 9(7), kwa upendeleo wa data za mafunzo."
       },
       {
         "art": "Kifungu cha 12",
-        "requires": "Rekodi matukio kiotomatiki katika muda wote wa maisha ya mfumo ili tabia iweze kufuatiliwa.",
-        "how": "Njia ya ukaguzi iliyosainiwa na kuunganishwa kwa heshi (imeunganishwa kwa SHA-256, imesainiwa kwa Ed25519) badala ya faili ya kumbukumbu ya kawaida, hivyo kila hatua iliyorekodiwa inaonyesha uharibifu wowote na inaweza kuthibitishwa kwa uhuru."
+        "requires": "Rekodi matukio kiotomatiki katika muda wote wa maisha ya mfumo ili tabia iweze kufuatiliwa."
       },
       {
         "art": "Kifungu cha 13",
@@ -3395,13 +3357,9 @@
     "lede": "Kila alama katika mtandao wa CIRIS ni tamko lililotiwa saini ambalo nodi moja hutoa kuhusu nyingine. Kanuni inayoifanya kuwa na maana ni rahisi: ufunguo unaotia saini alama hauwezi kamwe kuwa ufunguo inayohusika nao. Ukurasa huu unaeleza jinsi alama inavyopatikana, kinachopimwa, na kile ambacho kwa makusudi hakisemwi.",
     "measureHead": "Kile ambacho nambari hupima",
     "measureP1": "Haipimi kama wakala ni mzuri. Inapima ni kiasi gani cha ukaguzi huru kinachosimamia rekodi yake.",
-    "measureP2": "Kila mfuatano wa uamuzi hubeba ishara kumi na moja. Tano zinatoka kwenye ukaguzi ambao wakala hufanya kabla ya kutenda: jinsi ombi lilivyokuwa la kuaminika, jinsi lilivyofaa katika eneo la wakala, ni vyanzo huru vingapi vilivyolisimamia, ni kiasi gani vyanzo hivyo vilivyoingiliana, na kama hoja ilionekana dhaifu. Sita zinatoka kwenye milango ya dhamiri: kama hatua ilipita, kama ilibatilishwa, na jinsi ilivyofanya katika entropia, upatanifu, kura ya turufu ya uboreshaji, na unyenyekevu wa maarifa.",
-    "measureP3": "Mpimaji hupanga kipindi cha mifuatilio ya karibuni kuwa jedwali, safu moja kwa kila mfuatilio na safu wima moja kwa kila ishara, na kuchunguza jinsi safu wima zinavyosogea pamoja. Ikiwa zote zinasogea kama moja, ni ishara moja iliyovaa majina kumi na moja, na kipimo hushuka kuelekea moja. Ikiwa zinatofautiana kwa uhuru, kipimo hupanda.",
     "measureCallout": "Uchunguzi elfu unaokubaliana kwa sababu vyote vilitoka mahali pamoja huhesabika kama uchunguzi mmoja. Hiyo ndiyo wazo lote, na ndicho kinachofanya nambari hiyo kuwa ghali kughushi.",
-    "measureP4": "Matokeo hupangwa kwenye wigo kutoka sifuri hadi moja. Chini ya kiwango cha chini hakuna udhibiti huru wa kutosha kusema chochote, na alama huwa sifuri badala ya kuwa makisio. Juu ya lengo wigo hujaa kabisa. Katikati hupanda kwa usawa.",
     "limitsHead": "Kile ambacho alama haisemi",
     "limitsP1": "Muundo kamili una vipengele vitano: utambulisho wa msingi, uadilifu, uthabiti, ufahamu wa upungufu wake wenyewe, na upatanifu endelevu. Vinazidishwa pamoja, hivyo kimoja chochote kikiwa sifuri kinafanya jumla kuwa sifuri. Hilo ni la kukusudia. Mfumo hauwezi kuacha kimoja cha hivi ili kuonekana bora katika vingine.",
-    "limitsP2": "Upatanifu endelevu tu ndio unaochapishwa, kwa sababu ndicho kipengele kimoja ambacho kipimo hiki hukihesabu kwa kweli. Vingine vinne vinahitaji ishara ambazo mpimaji hajazipata bado. Kuchapisha jumla ya makisio manne na kipimo kimoja kungekuwa kuzua nambari, hivyo msimbo unakataa kufanya hivyo na tunasema hivyo hapa.",
     "limitsP3": "Hivyo isome alama kwa vile ilivyo: tamko la mtu mwingine aliyetajwa kuhusu ni kiasi gani cha udhibiti huru kinachosimamia rekodi ya wakala, katika kipindi cha wakati. Sio uthibitisho, na sio hukumu.",
     "honestHead": "Kinachoifanya kuwa ya kweli",
     "honest1Head": "Kujipatia alama hakuwezi kuwakilishwa",

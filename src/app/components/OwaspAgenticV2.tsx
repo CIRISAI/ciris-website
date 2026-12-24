@@ -27,9 +27,13 @@ const META: Array<{ id: string; cov: string; cite: { t: string; u: string } }> =
   { id: "ASI06", cov: "partial", cite: { t: "CIRISAgent ciris_engine (governed graph memory)", u: "https://github.com/CIRISAI/CIRISAgent" } },
   { id: "ASI07", cov: "partial", cite: { t: "CIRISEdge README (verify-before-dispatch pipeline)", u: "https://github.com/CIRISAI/CIRISEdge/blob/main/README.md" } },
   { id: "ASI08", cov: "full", cite: { t: "CIRISAgent circuit_breaker.py + CIRISServer measured mesh isolation", u: "https://github.com/CIRISAI/CIRISAgent" } },
-  { id: "ASI09", cov: "partial", cite: { t: "CIRISAgent epistemic-humility conscience prompt", u: "https://github.com/CIRISAI/CIRISAgent/blob/main/ciris_engine/logic/conscience/prompts/epistemic_humility_conscience.yml" } },
+  { id: "ASI09", cov: "partial", cite: { t: "CIRISAgent voice judge prompt", u: "https://github.com/CIRISAI/CIRISAgent/blob/main/ciris_engine/logic/conscience/prompts/voice_conscience.yml" } },
   { id: "ASI10", cov: "partial", cite: { t: "CIRISVerify HUMANITY_ACCORD kill switch + conscience pipeline", u: "https://github.com/CIRISAI/CIRISVerify" } },
 ];
+
+// Rows that describe the conscience. Their copy is plain string keys, not part
+// of the rows array, so the translation lane can carry it.
+const HOW: Record<string, "codeExecHow" | "rogueHow"> = { ASI05: "codeExecHow", ASI10: "rogueHow" };
 
 export default function OwaspAgenticV2({ t, locale }: { t: Dictionary; locale: string }) {
   const o = t.owasp;
@@ -71,7 +75,7 @@ export default function OwaspAgenticV2({ t, locale }: { t: Dictionary; locale: s
                       <a href={OWASP} {...A}>{m.id}</a> {row.name}
                     </td>
                     <td data-tone={TONE[m.cov]}>{covLabel[m.cov]}</td>
-                    <td className={table.colText}>{row.how}</td>
+                    <td className={table.colText}>{HOW[m.id] ? o[HOW[m.id]] : row.how}</td>
                   </tr>
                 );
               })}

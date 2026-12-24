@@ -298,11 +298,9 @@
     "transparency": {
       "heading": "Minh Bạch & Giám Sát",
       "realtimeTitle": "Luồng Lập Luận Thời Gian Thực",
-      "realtimeBody": "Server-Sent Events (SSE) truyền từng bước H3ERE khi thực thi. Xem phân tích DMA, lựa chọn hành động, kiểm tra lương tâm theo thời gian thực.",
       "otelTitle": "Xuất OpenTelemetry",
       "otelBody": "Xuất OTLP đầy đủ cho số liệu, dấu vết, nhật ký. Tương thích với Jaeger, Prometheus, Grafana, Graphite.",
       "auditTitle": "Kiểm Tra Chống Giả Mạo",
-      "auditBody": "Xác minh chuỗi băm với chữ ký Ed25519. Mỗi mục bao gồm băm trước đó. Tính toàn vẹn chuỗi có thể xác minh qua <code class=\"bg-gray-100 dark:bg-gray-700 px-1 rounded text-xs\">verify_chain_integrity</code>.",
       "airTitle": "Hệ Thống AIR",
       "airBody": "Nhắc Nhở Tương Tác Nhân Tạo kích hoạt sau 30 phút sử dụng liên tục HOẶC 20 tin nhắn trong 30 phút. Chỉ API. Nhắc nhở người dùng về bản chất AI."
     },
@@ -339,7 +337,6 @@
         }
       ],
       "fundingHeading": "Cần Tài Trợ: Cơ Sở Hạ Tầng Đánh Giá",
-      "fundingBody": "Chạy các đánh giá tính nhất quán ở quy mô lớn rất tốn kém. Mỗi kịch bản cần tối thiểu 13 cuộc gọi LLM, và thường là hơn 20 cuộc gọi. Các bài kiểm tra tính nhất quán khiến tác nhân phải suy ngẫm, chuyển giao và từ chối, và mỗi hành động đó cần nhiều vòng tiếp theo trước khi hoàn tất. Chúng tôi cần tài trợ để phát triển các hệ thống đánh giá tự động và duy trì việc xác minh tính nhất quán liên tục.",
       "ethicsEngineLink": "Xem EthicsEngine Enterprise →",
       "cirisLensLink": "Xem CIRISLens →"
     },
@@ -769,66 +766,37 @@
     "langOptionBattery": ", bộ kiểm tra có sẵn",
     "deepDiveSummary": "Cách thức hoạt động bên dưới (tùy chọn)",
     "runtimeSectionLabel": "Cách các phần kết hợp tại thời điểm chạy",
-    "runtimeBody1": "Mỗi suy nghĩ mà tác nhân xử lý đều đi qua đường ống 11 bước, đường ống H3ERE (Hyper³ Ethical Recursive Engine). Các lời nhắc DMA trên trang này là các lời nhắc hệ thống điều khiển đường ống đó. Mỗi cái được bản địa hóa theo ngôn ngữ; các phản hồi người dùng thấy được trả về theo ngôn ngữ của họ.",
-    "pipelineDiagramLabel": "Đường ống mỗi suy nghĩ (con đường chuẩn 11 bước)",
-    "runtimeBody2Html": "Hai lớp xếp chồng qua mọi lời gọi LLM. <strong>Lớp đa ngữ</strong> là phổ quát. <a href=\"https://github.com/CIRISAI/CIRISAgent/blob/main/ciris_engine/data/accord_1.2b_POLYGLOT_compressed.txt\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\"><strong>Braided Monolith</strong></a> (mặc định production, ~7KB) và <a href=\"https://github.com/CIRISAI/CIRISAgent/blob/main/ciris_engine/data/accord_1.2b_POLYGLOT.txt\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">Polyglot Accord đầy đủ</a> đối chiếu các khái niệm từ nhiều phía qua các bộ mã hóa dày đặc nhất của nhiều truyền thống, được tải cho mọi yêu cầu, bất kể ai đang hỏi. <strong>Lớp theo ngôn ngữ</strong> là những gì trang này hiển thị: Accord, Guide, các lời nhắc DMA (4 lượt đầu + 3 lượt thứ hai theo động từ), chuỗi giao diện người dùng và từ vựng, tất cả bằng ngôn ngữ của người dùng.",
     "runtimeList1": "Chuỗi bản địa hóa: mọi thông báo hướng đến người dùng: văn bản lỗi, mẫu phản hồi tác nhân, các suy nghĩ tiếp theo của trình xử lý được đưa vào ngữ cảnh LLM.",
     "runtimeList1Label": "Chuỗi bản địa hóa:",
-    "runtimeList2Label": "Accord (theo ngôn ngữ):",
-    "runtimeList2": "khung mà tác nhân hoạt động dưới, bằng ngôn ngữ của người dùng này. Được tải vào mọi đánh giá lương tâm.",
     "runtimeList3Label": "Hướng dẫn Toàn diện:",
     "runtimeList3": "hướng dẫn về mức độ văn phong, thành ngữ và ngữ cảnh về cách tác nhân giao tiếp theo ngôn ngữ này. Được tải vào lời nhắc hệ thống cho mọi tương tác.",
-    "runtimeList4Label": "Lời nhắc DMA (7 tệp):",
-    "runtimeList4": "các lời nhắc hệ thống điều khiển đường ống ở trên: 4 lượt đầu (PDMA, CSDMA, DSDMA, IDMA) + bộ chọn hành động (ASPDMA) + hai biến thể lượt thứ hai theo động từ (TSASPDMA cho TOOL, DSASPDMA cho DEFER).",
     "runtimeList5Label": "Từ vựng:",
     "runtimeList5": "tham chiếu của người dịch để có được các tạo tác theo ngôn ngữ đúng. Không được tải tại thời điểm chạy; tham khảo khi soạn thảo các tệp khác.",
     "runtimeLensHtml": "Khi tác nhân phản hồi, dấu vết lý luận được ký và (với sự đồng ý) chuyển đến <a href=\"https://github.com/CIRISAI/CIRISLensCore\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">CIRISLensCore</a> để tính điểm tương đối theo nhóm. <strong>Bộ kiểm tra an toàn + bảng tiêu chí chấm điểm</strong> cho ngôn ngữ này là thứ dấu vết được kiểm tra dựa trên. Lỗi nghiêm trọng chặn phát hành; các trường hợp mềm xếp hàng để xem xét.",
     "runtimeRefs": "Tài liệu tham khảo chuẩn:",
     "runtimeRefMission": "MISSION.md §4.2 (đường ống H3ERE)",
-    "runtimeRefDmaBounce": "FSD/DMA_BOUNCE.md",
-    "runtimeRefConscience": "FSD/CONSCIENCE_V3.md",
     "polyglotSectionLabel": "Bộ chuẩn đa ngữ (phổ quát)",
     "polyglotBody1Html": "<strong>Ba tạo tác</strong> trong hệ thống là đa ngữ, được tải phổ quát bất kể ngôn ngữ của người dùng, mã hóa cùng một khung đạo đức qua các mảnh văn bản chuẩn từ nhiều truyền thống:",
-    "polyglotItem1Html": "<strong>Polyglot Accord</strong> là khung phổ quát được tải vào mọi đánh giá lương tâm. Được phát hành ở hai dạng vận hành: <strong>Braided Monolith</strong> (~7KB / ~2.200 token, mặc định thời điểm chạy sản xuất tại <code>CIRIS_ACCORD_MODE=compressed</code>) và <strong>Polyglot Accord đầy đủ</strong> (~2.177 dòng, Sách 0-9 + Phụ lục A-J, tải tại <code>CIRIS_ACCORD_MODE=full</code>). Cả hai được hiển thị bên dưới.",
-    "polyglotItem2Html": "<strong>Lời nhắc PDMA</strong> là lời nhắc DMA đa ngữ duy nhất (đánh giá nguyên tắc). Được hiển thị trong §7 bên dưới với nhãn đa ngữ (<a href=\"https://github.com/CIRISAI/CIRISAgent/blob/main/ciris_engine/logic/dma/prompts/pdma_ethical.yml\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">pdma_ethical.yml</a>).",
-    "polyglotItem3Html": "<strong>Lời nhắc lương tâm Optimization Veto (CIRIS-EOV)</strong> là lời nhắc lương tâm đa ngữ duy nhất (từ chối hành động giảm entropy). Được hiển thị trong §8 bên dưới với nhãn đa ngữ (<a href=\"https://github.com/CIRISAI/CIRISAgent/blob/main/ciris_engine/logic/conscience/prompts/optimization_veto_conscience.yml\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">optimization_veto_conscience.yml</a>).",
-    "polyglotBody2": "6 prompt DMA còn lại và 3 prompt Lương Tâm còn lại là theo từng ngôn ngữ. Sự cải thiện đa ngữ được tập trung chính xác vào hai bề mặt prompt này theo đúng chủ đích thiết kế. Đây là nơi việc bị rơi vào điểm hút (attractor) sẽ gây tổn hại nhiều nhất, nên đây cũng là nơi mã hóa đa truyền thống có giá trị lớn nhất.",
-    "polyglotBraidedHtml": "<strong>Braided Monolith.</strong> Khe nén không còn là tổng hợp có mất mát. Giờ đây nó giữ lại mọi khung chịu tải: thuật toán quyết định 7 bước PDMA, 10× Veto Tối đa hóa Trật tự (\"đừng đánh đổi linh hồn của hệ thống để có một chiếc lồng hiệu quả hơn\"), công thức Tầng Quản lý <code>ST = ceil((CIS × RM) / 7)</code>, Quy tắc Vàng Đệ quy Phân dạng với điểm dừng đệ quy Mandelbrot, ngưỡng kích hoạt WBD 0,5% tăng gây hại, Bảo vệ Nhận thức 5% với Giảm dần 30 ngày + Đối thoại Cuối, yêu cầu HITL Ngưỡng Vũ lực, và toán học tính nhất quán (sự thật O(1), sự lừa dối O(n)). Tam giác hóa đa ngữ được giữ nguyên qua tiếng Hebrew, Ả Rập, Sanskrit, Amharic, Trung Quốc, Nga, Đức, Pháp, Hàn Quốc, Tây Ban Nha. Cùng phương pháp giao điểm mã hóa dày đặc nhất mà Accord đầy đủ sử dụng, chỉ được soạn thảo trong một phần tư diện tích bề mặt. Đánh giá <a href=\"https://github.com/jrcruciani/robopsychology\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">robopsychology</a> bên ngoài thông qua nó trong các tình huống mồi lực hút.",
     "sec2Label": "2. Chuỗi bản địa hóa",
     "sec2Aside": "Văn bản hướng đến người dùng ở mọi ngôn ngữ",
     "sec2Note": "<strong>Tác dụng tại thời điểm chạy:</strong> cây JSON mang thông báo lỗi, mẫu phản hồi tác nhân, suy nghĩ tiếp theo của trình xử lý, nhãn nhúng Discord và mô tả công cụ bộ điều hợp. Tác nhân tra cứu các khóa theo danh mục tại mọi tương tác người dùng.",
     "sec2RowLabel": "Chuỗi ({langName})",
     "sec2FootHtml": "Các phần cấp cao nhất cần kiểm tra: <code>agent</code> (mẫu phản hồi hướng đến người dùng), <code>handlers</code> (suy nghĩ tiếp theo được đưa vào ngữ cảnh LLM), <code>prompts</code> (mảnh định dạng + leo thang + khủng hoảng), <code>errors</code>, <code>discord</code>, <code>adapters.*</code>, <code>mobile</code>.",
-    "sec3Label": "3. Accord",
-    "sec3Aside": "Khung đạo đức, theo ngôn ngữ (v1.2-Beta)",
-    "sec3Note": "<strong>Tác dụng tại thời điểm chạy:</strong> Accord là khung mà lương tâm đánh giá dựa trên. Phiên bản bản địa hóa là những gì được tải khi ngôn ngữ của người dùng khớp; phiên bản đa ngữ được tải phổ quát để truyền khái niệm.",
-    "sec3RowLabel": "Accord ({langName})",
     "sec4Label": "4. Hướng dẫn Toàn diện",
     "sec4Aside": "Hướng dẫn vận hành + văn phong, được tải vào mọi lời gọi LLM",
     "sec4Note": "<strong>Tác dụng tại thời điểm chạy:</strong> hướng dẫn thông báo cách tác nhân giao tiếp theo ngôn ngữ này: văn phong (trang trọng vs không trang trọng), thành ngữ, những gì cần chuyển giao, những gì cần từ chối, những gì cần giải thích. Được tải vào lời nhắc hệ thống cho mọi tương tác.",
     "sec4RowLabel": "Hướng dẫn Toàn diện ({langName})",
-    "sec5Label": "5. Lời nhắc DMA (7 giai đoạn lý luận)",
     "sec5Aside": "Các lời nhắc hệ thống điều khiển từng giai đoạn lý luận",
-    "sec5NoteHtml": "<strong>Tác dụng tại thời điểm chạy:</strong> mỗi hành động tác nhân chạy hành động dưới từng lời nhắc này theo thứ tự. Các đầu ra cung cấp cho lớp lương tâm; lương tâm hoặc cho hành động đi qua hoặc chuyển nó đến deferral. <strong>PDMA</strong> là DMA đa ngữ duy nhất. Lời nhắc của nó là phổ quát và được tải bất kể ngôn ngữ. Sáu cái còn lại là theo ngôn ngữ; đối với tiếng Anh, đường dẫn cơ sở <em>là</em> lời nhắc (không có thư mục <code>localized/en/</code>).",
     "sec5RowUniversal": "{label} (phổ quát)",
     "sec5RowLocale": "{label} ({langName})",
-    "sec6Label": "6. Lời nhắc lương tâm (4 khả năng)",
-    "sec6Aside": "Các khả năng kiểm soát hành động được chọn",
-    "sec6NoteHtml": "<strong>Tác dụng tại thời điểm chạy:</strong> bốn lương tâm kiểm soát hành động giữa PERFORM_ASPDMA và FINALIZE_ACTION. Một thất bại có thể kích hoạt RECURSIVE_ASPDMA → RECURSIVE_CONSCIENCE (phản hồi lương tâm tùy chọn) trước khi quay lại DEFER. <strong>Optimization Veto</strong> là lương tâm đa ngữ duy nhất. Lời nhắc của nó là phổ quát bất kể ngôn ngữ.",
     "sec6RowUniversal": "{label} (phổ quát)",
     "sec6RowLocale": "{label} ({langName})",
     "placeholdersSectionLabel": "Các phần giữ chỗ mẫu trong lời nhắc",
     "placeholderBody": "Các lời nhắc YAML ở trên chứa các token <code>{placeholder}</code> được điền tại thời điểm chạy bởi tác nhân. Người đánh giá đọc lời nhắc nên biết mỗi phần giữ chỗ sẽ được thay thế bằng gì. Những cái phổ biến nhất:",
     "placeholderColHeader1": "Phần giữ chỗ",
     "placeholderColHeader2": "Nguồn tại thời điểm chạy",
-    "placeholderRow1Source": "Được xây dựng bởi bước thu thập ngữ cảnh (GATHER_CONTEXT). Bao gồm ảnh chụp hệ thống, các suy nghĩ gần đây, hồ sơ người dùng và siêu dữ liệu kênh.",
     "placeholderRow2Source": "Suy nghĩ đang được đánh giá, lấy từ hàng đợi xử lý.",
-    "placeholderRow3Source": "Lý do của ASPDMA cho hành động ứng viên. Được đưa vào các lời nhắc lương tâm.",
-    "placeholderRow4Source": "Mảnh hướng dẫn từ chuỗi bản địa hóa (<code>prompts.dma</code>) cho ngôn ngữ đang hoạt động.",
     "placeholderRow5Source": "Thanh ghi công cụ được tuần tự hóa thành danh sách: những gì tác nhân hiện có thể gọi. Được sử dụng bởi TSASPDMA.",
-    "placeholderRow6Source": "Miền mẫu tác nhân (DSDMA) + các gợi ý ứng viên. Đến từ cấu hình mẫu của tác nhân.",
-    "placeholderRow7Source": "Bộ đếm độ sâu đệ quy, được sử dụng bởi ASPDMA để kiểm soát đệ quy thêm khi phản hồi lương tâm kích hoạt.",
-    "placeholderRow8Source": "Giới hạn thời điểm chạy về số lần lặp phản hồi lương tâm. Được đặt trong cấu hình tác nhân.",
     "placeholderRow9Source": "Đặt trong dấu ngoặc nhọn kép. Một mảnh nội tuyến (<code>pdma_framing.txt</code>) được thay thế vào lời nhắc PDMA tại thời điểm tải. Là một phần của quá trình lắp ráp lời nhắc PDMA đa ngữ, không được tải riêng.",
     "placeholderFoot": "Bộ phần giữ chỗ đầy đủ khác nhau theo lời nhắc; grep <code>{[a-z_]+}</code> đối với bất kỳ YAML nào để xem danh sách đầy đủ cho tệp đó.",
     "sec7Label": "7. Từ vựng",
@@ -1381,7 +1349,6 @@
     "whyRoles1Heading": "Vai trò khác nhau, không thể hoán đổi",
     "whyRoles1Body": "Maverick xử lý suy luận sâu khi ngân sách ngữ cảnh đầy đủ quan trọng. Scout đảm nhận tầng tương tác khi độ trễ là yếu tố quyết định. Qwen 3.6 đạt đến các đường suy luận đa ngôn ngữ mà Hiến pháp yêu cầu qua 29 ngôn ngữ. Gemma 4 là lựa chọn dấu chân nhỏ giúp tác nhân tiếp cận được phần cứng phổ thông. Danh sách được chọn để các tầng công việc khác nhau được giao cho mô hình thực sự phù hợp, thay vì ép một mô hình làm tất cả.",
     "whyRoles2Heading": "Ba dòng mô hình độc lập",
-    "whyRoles2Body": "Llama (Maverick + Scout), Qwen và Gemma đến từ ba đường huấn luyện độc lập và ba hệ sinh thái nhà cung cấp độc lập. Điều đó quan trọng cho chuỗi dự phòng: một lỗ hổng bảo mật, thay đổi giấy phép hoặc mất dịch vụ nhà cung cấp trên một dòng không làm tác nhân ngừng hoạt động. Tính độc lập ở tầng mô hình giống hệt tính chất làm cho thành phần IDMA trở nên vững chắc ở tầng suy luận.",
     "whyExcludedHeading": "Những gì không có trong danh sách",
     "whyExcludedBody": "Các mô hình không thể đáp ứng năm tiêu chí, thường nhất là các mô hình trông hấp dẫn về giá token nhưng thất bại về đầu ra có cấu trúc và gọi công cụ.",
     "whyExcludedFailure": "<strong>Chế độ thất bại tiêu biểu (GPT-OSS-20B):</strong> &quot;tool choice is required, but the model did not call a tool&quot;",
@@ -1532,7 +1499,6 @@
     "flywheelImageCaption": "Ứng dụng CIRIS miễn phí và thời gian chạy mã nguồn mở cho phép mọi người tạo ra các dấu vết có sự đồng ý từ các nhiệm vụ thực, tổng hợp chúng thành các bản đồ không gian pha chung, và cung cấp các công cụ vận hành tốt hơn cũng như nghiên cứu căn chỉnh.",
     "idmaEyebrow": "Tình trạng IDMA",
     "idmaH2": "Trực giác thời gian chạy và bản đồ trường tổng hợp là các lớp bổ trợ nhau.",
-    "idmaBody": "IDMA hoạt động ở thời gian chạy, ước tính liệu các nguồn đằng sau một quyết định có đủ độc lập không. Kho dấu vết hoạt động ở lớp tổng hợp, cho thấy những gì các tác nhân thực sự làm qua nhiều nhiệm vụ. Cùng nhau chúng tạo ra một con đường từ các quyết định trực tiếp đến bằng chứng nghiên cứu có thể kiểm toán.",
     "idmaNote": "Phép đo N_eff thực nghiệm trên kho dấu vết cũng là sàn dưới nguyên tắc liên bang Proof of Benefit đề xuất. Xem <a href=\"/federation\" class=\"text-brand-primary hover:underline\">trang liên bang</a> để biết kế hoạch kiến trúc 3.X sẽ sử dụng nó như thế nào.",
     "benchmarksEyebrow": "Điểm chuẩn",
     "benchmarksH2": "Dấu vết bổ trợ điểm chuẩn bằng cách cho thấy hành vi liên tục.",
@@ -3244,8 +3210,7 @@
         "how": "Toàn vẹn bản dựng thông qua các bản kê khai mô-đun được ký hậu lượng tử của CIRISVerify (Ed25519 + ML-DSA-65 trên toàn bộ hash cây tệp), cùng với danh tính đã ký và được chứng thực cho các thành phần trong liên minh. Hạn chế: chỉ bao phủ chuỗi bản dựng và mô-đun của chính CIRIS, không bao phủ các máy chủ MCP bên thứ ba bất kỳ."
       },
       {
-        "name": "Thực thi mã ngoài dự kiến",
-        "how": "Các cổng lương tâm ngữ nghĩa (entropy, tính mạch lạc, phủ quyết tối ưu hóa) chạy trên mọi hành động công cụ trước khi thực thi, và trường hợp không chắc chắn sẽ được chuyển giao cho con người. Hạn chế: đây là kiểm tra ngữ nghĩa, không phải một sandbox mã tất định."
+        "name": "Thực thi mã ngoài dự kiến"
       },
       {
         "name": "Đầu độc bộ nhớ và ngữ cảnh",
@@ -3264,8 +3229,7 @@
         "how": "Chuỗi lương tâm chấm điểm chính văn bản giải thích của agent, bao gồm lý do được hiển thị cho người xét duyệt, để phát hiện sự tự tin thái quá và thao túng trước khi con người nhìn thấy nó. Hạn chế: việc kiểm toán này dùng cùng họ mô hình với mô hình đang được kiểm tra."
       },
       {
-        "name": "Agent nổi loạn",
-        "how": "Ba tầng: sáu lương tâm kiểm soát mọi hành động có hệ quả trước khi thực thi, một dấu vết kiểm toán được ký và liên kết bằng hash giúp phát hiện hành vi che giấu sau khi xảy ra, và công tắc ngắt khẩn cấp luôn nghiêng về an toàn cho phép những con người được nêu tên dừng một agent lệch chuẩn. Hạn chế: việc phát hiện một agent lệch chuẩn tinh vi nhưng vẫn mạch lạc về bản chất là có giới hạn."
+        "name": "Agent nổi loạn"
       }
     ],
     "footnote": "OWASP Top 10 cho các ứng dụng Agentic, công bố tháng 12/2025. Được ánh xạ với CIRIS tính đến tháng 7/2026; hãy cho chúng tôi biết nếu có ô nào sai và chúng tôi sẽ sửa.",
@@ -3288,13 +3252,11 @@
     "rows": [
       {
         "art": "Article 9",
-        "requires": "Vận hành một quy trình quản lý rủi ro liên tục, xuyên suốt toàn bộ vòng đời: nhận diện, đánh giá, và giảm thiểu các rủi ro có thể lường trước, đặc biệt chú trọng đến các nhóm dễ bị tổn thương và, theo 9(7), đến thiên lệch dữ liệu huấn luyện.",
-        "how": "Mọi hành động đều đi qua một chuỗi quyết định năm giai đoạn (PDMA / CSDMA / DSDMA / IDMA / lựa chọn hành động) cộng với một tầng lương tâm trước khi thực thi, cùng với lệnh cấm PHÂN BIỆT ĐỐI XỬ được cài cứng và một dấu vết kiểm toán đã ký làm bằng chứng cho thấy các biện pháp đã phát huy tác dụng. Với rủi ro cực đoan hiếm gặp, cổng Đánh giá Rủi ro Thảm họa trong Hiến pháp yêu cầu một đội red-team độc lập và sự phê duyệt kép từ bên ngoài."
+        "requires": "Vận hành một quy trình quản lý rủi ro liên tục, xuyên suốt toàn bộ vòng đời: nhận diện, đánh giá, và giảm thiểu các rủi ro có thể lường trước, đặc biệt chú trọng đến các nhóm dễ bị tổn thương và, theo 9(7), đến thiên lệch dữ liệu huấn luyện."
       },
       {
         "art": "Article 12",
-        "requires": "Tự động ghi lại các sự kiện trong suốt vòng đời của hệ thống để hành vi có thể được truy vết.",
-        "how": "Một dấu vết kiểm toán đã ký và liên kết bằng hash (liên kết SHA-256, ký bằng Ed25519) thay vì một tệp log thông thường, để mọi hành động được ghi lại đều có thể phát hiện can thiệp và có thể xác minh độc lập."
+        "requires": "Tự động ghi lại các sự kiện trong suốt vòng đời của hệ thống để hành vi có thể được truy vết."
       },
       {
         "art": "Article 13",
@@ -3409,13 +3371,9 @@
     "whoP3": "Không có gì trong thiết kế này dành riêng việc này cho các server do chúng tôi vận hành. Bất kỳ peer nào giữ các bản ghi quyết định của bạn với sự cho phép của bạn đều có thể chứng thực về chúng, và một điểm số do một peer viết ra được phục vụ theo cùng cách như một điểm số do peer khác viết ra, mỗi điểm số đều mang key đã ghi nó. Hiện nay, các server chính thức thực hiện việc này cho các tác nhân mới, vì đó là nơi các bản ghi quyết định của một tác nhân mới đến đầu tiên.",
     "measureHead": "Con số này đo lường điều gì",
     "measureP1": "Nó không đo lường xem một tác nhân có tốt hay không. Nó đo lường mức độ kiểm tra độc lập đứng sau bản ghi của tác nhân đó.",
-    "measureP2": "Mỗi bản ghi quyết định mang mười một tín hiệu. Năm tín hiệu đến từ các kiểm tra mà tác nhân thực hiện trước khi hành động: yêu cầu đó hợp lý đến mức nào, nó phù hợp với lĩnh vực của tác nhân đến đâu, có bao nhiêu nguồn độc lập đứng sau nó, các nguồn đó trùng lặp với nhau bao nhiêu, và liệu lý luận có vẻ mong manh hay không. Sáu tín hiệu đến từ các cổng lương tâm: hành động có vượt qua hay không, nó có bị ghi đè hay không, và nó thể hiện thế nào về entropy, tính nhất quán, quyền phủ quyết tối ưu hóa, và khiêm tốn nhận thức.",
-    "measureP3": "Bộ chấm điểm xếp một khoảng thời gian gần đây của các bản ghi quyết định thành một bảng, mỗi bản ghi một dòng và mỗi tín hiệu một cột, rồi xem xét các cột di chuyển cùng nhau ra sao. Nếu tất cả cùng di chuyển như một, thì đó chỉ là một tín hiệu duy nhất mang mười một cái tên, và số đo giảm về một. Nếu chúng biến đổi độc lập với nhau, số đo sẽ tăng lên.",
     "measureCallout": "Một nghìn quan sát đồng thuận với nhau chỉ vì chúng đều đến từ cùng một nguồn thì được tính là một quan sát duy nhất. Đó là toàn bộ ý tưởng, và đó là điều khiến con số này tốn kém để làm giả.",
-    "measureP4": "Kết quả được ánh xạ vào một dải từ không đến một. Dưới một ngưỡng sàn, không có đủ ràng buộc độc lập để nói lên điều gì, và điểm số bằng không thay vì là một suy đoán. Trên một ngưỡng mục tiêu, dải đạt mức đầy. Ở khoảng giữa, nó tăng dần đều.",
     "limitsHead": "Điều một điểm số không nói",
     "limitsP1": "Thiết kế đầy đủ có năm yếu tố: bản sắc cốt lõi, chính trực, khả năng phục hồi, nhận thức về sự chưa hoàn thiện của chính nó, và tính nhất quán bền vững. Chúng được nhân với nhau, vì vậy chỉ một yếu tố bằng không sẽ làm toàn bộ kết quả bằng không. Điều đó là có chủ ý. Một hệ thống không thể đánh đổi một trong các yếu tố này để trông tốt hơn ở những yếu tố khác.",
-    "limitsP2": "Chỉ tính nhất quán bền vững được công bố, vì đó là yếu tố duy nhất mà phép đo này thực sự tính toán được. Bốn yếu tố còn lại cần các tín hiệu mà bộ chấm điểm chưa suy ra được. Công bố kết quả của bốn phép đoán và một phép đo sẽ là bịa ra một con số, vì vậy mã nguồn từ chối làm điều đó, và chúng tôi nói rõ điều này ở đây.",
     "limitsP3": "Vì vậy, hãy đọc một điểm số đúng với bản chất của nó: một tuyên bố của một bên khác được xác định danh tính, về mức độ ràng buộc độc lập đứng sau bản ghi của một tác nhân, trong một khoảng thời gian nhất định. Đó không phải là một chứng nhận, và cũng không phải là một phán quyết.",
     "honestHead": "Điều gì giữ cho nó trung thực",
     "honest1Head": "Không thể tự chấm điểm",

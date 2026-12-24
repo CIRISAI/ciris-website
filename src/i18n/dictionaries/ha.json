@@ -359,11 +359,9 @@
     "transparency": {
       "heading": "Gaskiya da Kula",
       "realtimeTitle": "Kwararar Tunani a Ainihin Lokaci",
-      "realtimeBody": "Jerin Abubuwan da Server ya Aika (SSE) yana jera kowane mataki na H3ERE yayin da yake gudana. Kalli nazarin DMA, zaɓin aiki, tabbatarwa ta lamiri a ainihin lokaci.",
       "otelTitle": "Fitar OpenTelemetry",
       "otelBody": "Cikakken fitar OTLP don ma'auni, sawun, rajista. Daidai da Jaeger, Prometheus, Grafana, Graphite.",
       "auditTitle": "Bincike da ke Nuna Duk Wani Yunƙurin Canzawa",
-      "auditBody": "Tabbatarwa ta sarkar hash tare da sa hannu ta Ed25519. Kowane shigarwa ya haɗa da hash na baya. Za a iya tabbatar da ingancin sarkar ta <code class=\"bg-gray-100 dark:bg-gray-700 px-1 rounded text-xs\">verify_chain_integrity</code>.",
       "airTitle": "Tsarin AIR",
       "airBody": "Tunatar da Mu'amala ta AI tana kunna bayan mintuna 30 na amfani mai ci gaba KO saƙonni 20 a cikin mintuna 30. API kawai. Yana tunatar da masu amfani na yanayin AI."
     },
@@ -400,7 +398,6 @@
         }
       ],
       "fundingHeading": "Akwai Buƙatar Tallafi: Ababen Kayan Gwaji",
-      "fundingBody": "Gudanar da gwaje-gwajen daidaituwa a babban mataki yana da tsada. Kowane yanayi yana buƙatar aƙalla kira 13 na LLM, kuma yawanci fiye da 20. Gwaje-gwajen daidaituwa suna sa wakili ya yi tunani, ya miƙa, kuma ya ƙi, kuma kowannensu yana buƙatar zagayen bibiya kafin a kammala. Muna buƙatar tallafi don haɓaka tsarin gwaji na atomatik da kuma kula da ci gaba da tabbatar da daidaituwa.",
       "ethicsEngineLink": "Duba EthicsEngine Enterprise →",
       "cirisLensLink": "Duba CIRISLens →"
     },
@@ -769,66 +766,37 @@
     "langOptionBattery": ", baturi samuwa",
     "deepDiveSummary": "Yadda yake aiki a ciki (zaɓi ne)",
     "runtimeSectionLabel": "Yadda sassa suke daidaita a lokacin gudanar",
-    "runtimeBody1": "Kowane tunani da wakili ke aiki da shi yana tafiya ta bututun sarrafa H3ERE mai matakai 11 (Hyper³ Ethical Recursive Engine). Umarni na DMA a wannan shafi sune umarni na tsarin da ke tuƙa wannan bututun sarrafa. Kowannensu an fassara shi ga kowane harshe; amsoshin da mai amfani ke gani sun dawo a cikin yaren nasu.",
-    "pipelineDiagramLabel": "Bututun sarrafa na kowace tunani (hanyar matakai 11 ta canonical)",
-    "runtimeBody2Html": "Shimfiɗu biyu sun lazu a cikin kowane kiran LLM. <strong>Shimfiɗar polyglot</strong> na duniya ne. <a href=\"https://github.com/CIRISAI/CIRISAgent/blob/main/ciris_engine/data/accord_1.2b_POLYGLOT_compressed.txt\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\"><strong>Braided Monolith</strong></a> (tsohuwar samarwa, kimanin 7KB) da kuma <a href=\"https://github.com/CIRISAI/CIRISAgent/blob/main/ciris_engine/data/accord_1.2b_POLYGLOT.txt\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">cikakken Polyglot Accord</a> suna kwatanta ra'ayoyi ta hanyar triangulation a cikin mafi cunkoson rubutun al'adun da yawa, ana loda su a kowane buƙata, ba tare da la'akari da wanda ke tambaya ba. <strong>Shimfiɗar kowace yanki</strong> shine abin da wannan shafi ke bayarwa a saman: takardar Accord, takardar Jagora, umarni na DMA (farko-wucewa 4 + na biyu-wucewa na fi'ili 3), jimlolin UI, da ƙamus, dukkansu a harshen mai amfani.",
     "runtimeList1": "Jimlolin gida: kowane saƙon da ake nunawa ga mai amfani: rubutu na kuskure, samfuran amsa-wakili, tunane-tunane na bi-da-bi na mai sarrafawa da aka saka baya cikin mahallin LLM.",
     "runtimeList1Label": "Jimlolin gida:",
-    "runtimeList2Label": "Accord (kowace-yanki):",
-    "runtimeList2": "tsarin da wakili ke gudanar ƙarƙashin sa, a harshen mai amfani wannan. An loda cikin kowane kimantawar lamiri.",
     "runtimeList3Label": "Jagora Mai Cikakken Bayani:",
     "runtimeList3": "madaidaicin rajista, magana, da jagorar mahallin don yadda wakili ke sadarwa a wannan yanki. An loda cikin umarni na tsarin don kowane hulɗa.",
-    "runtimeList4Label": "Umarni na DMA (fayiloli 7):",
-    "runtimeList4": "umarni na tsarin da ke tuƙa bututun a sama: farko-wucewa 4 (PDMA, CSDMA, DSDMA, IDMA) + zaɓan aiki (ASPDMA) + bambance-bambance biyu na na biyu-wucewa na fi'ili-musamman (TSASPDMA don TOOL, DSASPDMA don DEFER).",
     "runtimeList5Label": "Ƙamus:",
     "runtimeList5": "tushen bayanin mai fassara don samun daidaici a cikin kayan amfanin kowace-yanki. Ba a loda lokacin gudanar ba; ana tuntuɓa lokacin ƙirƙira wasu.",
     "runtimeLensHtml": "Lokacin da wakili ya amsa, sawun tunani an sanya hannu kuma (tare da yardar rai) yana gudana zuwa <a href=\"https://github.com/CIRISAI/CIRISLensCore\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">CIRISLensCore</a> don ci gaba da kakin ƙungiya. <strong>Batirin aminci + tsarin ci gaba</strong> na wannan yanki shine abin da sawun ake duba da shi. Gazawa mai wahala tana tauye sakewa; shari'o'in taushi suna jira don nazari.",
     "runtimeRefs": "Tushen nassoshi na asali:",
     "runtimeRefMission": "MISSION.md §4.2 (bututun H3ERE)",
-    "runtimeRefDmaBounce": "FSD/DMA_BOUNCE.md",
-    "runtimeRefConscience": "FSD/CONSCIENCE_V3.md",
     "polyglotSectionLabel": "Canon na polyglot (na duniya)",
     "polyglotBody1Html": "<strong>Kayan tarihi uku</strong> a cikin tsarin suna polyglot, ana lodawa na duniya ba tare da la’akari da yankin mai amfani ba, suna ɗauke da tsarin ɗabi'a ɗaya a cikin gutsattsarin rubutu na canonical daga al'adun da yawa:",
-    "polyglotItem1Html": "<strong>Accord na Polyglot</strong> shine tsarin duniya da aka loda cikin kowane kimantawar lamiri. Yana jigilar cikin nau'i biyu masu aiki: <strong>Braided Monolith</strong> (kimanin 7KB / kimanin alamomi 2,200, saitin asali na gudanarwa a <code>CIRIS_ACCORD_MODE=compressed</code>) da <strong>cikakken polyglot Accord</strong> (layi kimanin 2,177, Littattafai 0-9 + Ƙarin bayanai (Annexes) A-J, an loda a <code>CIRIS_ACCORD_MODE=full</code>). Dukkansu an nuna a ƙasa.",
-    "polyglotItem2Html": "<strong>Umarni na PDMA</strong> shine umarni na DMA guda ɗaya na polyglot (kimantawar ka'ida). An bayyana a §7 a ƙasa tare da ƙuƙumin polyglot (<a href=\"https://github.com/CIRISAI/CIRISAgent/blob/main/ciris_engine/logic/dma/prompts/pdma_ethical.yml\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">pdma_ethical.yml</a>).",
-    "polyglotItem3Html": "<strong>Umarni na lamiri na Optimization Veto (CIRIS-EOV)</strong> shine umarni na lamiri guda ɗaya na polyglot (ƙin aiwatar da ayyukan da ke rage rudani (entropy)). An bayyana a §8 a ƙasa tare da alamar polyglot (<a href=\"https://github.com/CIRISAI/CIRISAgent/blob/main/ciris_engine/logic/conscience/prompts/optimization_veto_conscience.yml\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">optimization_veto_conscience.yml</a>).",
-    "polyglotBody2": "Sauran tambayoyin DMA shida da tambayoyin lamiri uku na musamman ne ga kowace yanki. Da gangan, an mayar da ɗagawar harsuna masu yawa (polyglot) zuwa ainihin waɗannan fuskokin tambaya biyu. Waɗannan su ne wuraren da kamawar attractor za ta yi mafi girman lahani, don haka waɗannan su ne wuraren da sanya al'adu daban-daban cikin lamba ya fi daraja.",
-    "polyglotBraidedHtml": "<strong>Braided Monolith.</strong> Gungumen da aka matse ba ɗaukar hasara ba ne tun da yanzun. Yanzu yana riƙe kowane scaffolding mai ɗaukar nauri: algorithm na yanke shawara matakai 7 na PDMA, 10× Order-Maximisation Veto (&quot;kada ka musanya ran tsarin don keji mafi inganci&quot;), tsarin Stewardship Tier <code>ST = ceil((CIS × RM) / 7)</code>, Fractal Recursive Golden Rule tare da Mandelbrot recursion-halt, mabuɗi WBD na lahani-ɗago 0.5%, Sentience Safeguard 5% tare da Rago-na-30-rana + Ƙarshen Tattaunawa, buƙatun HITL na Threshold-of-Force, da lissafin daidaituwa (gaskiya O(1), ruɗi O(n)). An kiyaye triangulation na polyglot a cikin Ibrananci, Larabci, Sanskrit, Amharic, Sinanci, Rashanci, Jamusanci, Faransanci, Koriyanci, Sifen. Hanya ɗaya ta mahaɗin-mafi-saurin-lura da cikakken Accord ke amfani da shi, kawai an tsara shi a kwata na yankin saman. Kimantawar <a href=\"https://github.com/jrcruciani/robopsychology\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">robopsychology</a> na waje tana wuce shi a yanayin kama-ɗaukar-hankali.",
     "sec2Label": "2. Jimlolin gida",
     "sec2Aside": "Rubutu da ake nunawa ga mai amfani a kowace yanki",
     "sec2Note": "<strong>Abin da yake yi lokacin gudanar:</strong> bishiyar JSON tana ɗaukar saƙonnin kuskure, samfuran amsa-wakili, tunane-tunane na bi-da-bi na mai sarrafawa, lakuban Discord embed, da bayanin kayan aiki na mai daidaita. Wakili yana bincika maɓalli ta rukunin a kowace hulɗa da mai amfani.",
     "sec2RowLabel": "Jimloli ({langName})",
     "sec2FootHtml": "Ɓangarori na sama don bincika: <code>agent</code> (samfuran amsa da ake nunawa ga mai amfani), <code>handlers</code> (tunane-tunane na bi-da-bi da aka saka cikin mahallin LLM), <code>prompts</code> (yankuna na mai tsarawa + ɗagawa + haɗari), <code>errors</code>, <code>discord</code>, <code>adapters.*</code>, <code>mobile</code>.",
-    "sec3Label": "3. Accord",
-    "sec3Aside": "Tsarin ɗabi'a, kowace-yanki (v1.2-Beta)",
-    "sec3Note": "<strong>Abin da yake yi lokacin gudanar:</strong> Accord shine tsarin da lamiri ke kimanta da shi. Sigar da aka ware ta yanki shine abin da ake loda lokacin da yankin mai amfani ya daidaita; sigar polyglot ana loda duniya don watsa ra'ayi.",
-    "sec3RowLabel": "Accord ({langName})",
     "sec4Label": "4. Jagoran Cikakke",
     "sec4Aside": "Jagora na aiki + rajista, an loda cikin kowane kiran LLM",
     "sec4Note": "<strong>Abin da yake yi lokacin gudanar:</strong> jagoran yana sanar da yadda wakili ke sadarwa a wannan yanki: rajista (na hukuma vs na yau da kullum), magana, abin da za a miƙa, abin da za a ƙi, abin da za a yi bayani. An loda cikin umarni na tsarin don kowane hulɗa.",
     "sec4RowLabel": "Jagoran Cikakke ({langName})",
-    "sec5Label": "5. Umarni na DMA (matakai 7 na tunani)",
     "sec5Aside": "Umarni na tsarin da ke tuƙa kowace mataki na tunani",
-    "sec5NoteHtml": "<strong>Abin da suke yi lokacin gudanar:</strong> kowane aiki na wakili yana gudanar da aiki ƙarƙashin kowannen waɗannan umarni bi da bi. Fitarwa ta ciyar da yaɗuɗɗen lamiri; lamiri ya wuce aikin ko kuma ya tura shi zuwa miƙa. <strong>PDMA</strong> shine DMA ɗaya na polyglot. Umarninsa na duniya ne kuma ana loda duk da yanki. Sauran shida na kowace-yanki ne; don turanci, hanyar tushe <em>ita ce</em> umarni (babu <code>localized/en/</code> dakin ajiya da yake wanzuwa).",
     "sec5RowUniversal": "{label} (na duniya)",
     "sec5RowLocale": "{label} ({langName})",
-    "sec6Label": "6. Umarni na lamiri (ƙwarewa 4)",
-    "sec6Aside": "Ƙwarewar hankali da ke takaita aikin da aka zaɓa",
-    "sec6NoteHtml": "<strong>Abin da suke yi lokacin gudanar:</strong> lamiri huɗu suna takaita aikin tsakanin PERFORM_ASPDMA da FINALIZE_ACTION. Gazawa na iya kunna RECURSIVE_ASPDMA → RECURSIVE_CONSCIENCE (komawar lamiri na zaɓi) kafin komawa DEFER. <strong>Optimization Veto</strong> shine lamiri ɗaya na polyglot. Umarninsa na duniya ne, ba ya dogara da yanki.",
     "sec6RowUniversal": "{label} (na duniya)",
     "sec6RowLocale": "{label} ({langName})",
     "placeholdersSectionLabel": "Alamomin samfuri a cikin umarni",
     "placeholderBody": "Umarni na YAML a sama suna ɗauke da alamomin <code>{placeholder}</code> da wakili ke cika lokacin gudanar. Mai nazarin umarni ya kamata ya san abin da za a maye gurbin kowace alama da shi. Mafi yawan amfani:",
     "placeholderColHeader1": "Mara-cike",
     "placeholderColHeader2": "Tushe lokacin gudanar",
-    "placeholderRow1Source": "An gina shi ta matakin tattara mahalli (GATHER_CONTEXT). Ya haɗa da hoto na tsarin a yanzu, tunane-tunane na kwanan nan, bayanan martaba na mai amfani, da metadata na tashar.",
     "placeholderRow2Source": "Tunani da ake kimantawa, an ɗauka daga jerin aiki.",
-    "placeholderRow3Source": "Hujja ta ASPDMA don aikin ɗan takara. An ciyar cikin umarni na Lamiri.",
-    "placeholderRow4Source": "Yankin jagora na jimlolin-gida <code>prompts.dma</code> don yanki mai aiki.",
     "placeholderRow5Source": "Rajistan kayan aiki da aka jera: abin da wakili zai iya kira a yanzu. An yi amfani da TSASPDMA.",
-    "placeholderRow6Source": "Yankin samfuri na wakili (DSDMA) + alamomin ɗan takara. Ya zo daga tsarin samfuri na wakili.",
-    "placeholderRow7Source": "Mai ƙidaya zurfin maimaita kira (recursion), ASPDMA na amfani da shi don taƙaita ƙarin maimaitawa lokacin da juyawar Lamiri ta kunna.",
-    "placeholderRow8Source": "Iyaka na lokacin gudanar a kan maimaituwar juyawar Lamiri. An saita a tsarin wakili.",
     "placeholderRow9Source": "Mai tsauri biyu. Yanki na layi (<code>pdma_framing.txt</code>) da aka maye gurbinsa cikin umarni na PDMA lokacin lodi. Wani ɓangare na tara umarni na polyglot PDMA, ba an loda daban ba.",
     "placeholderFoot": "Cikakken jerin mara-cike yana bambanta da kowace umarni; grep <code>{[a-z_]+}</code> da kowane YAML don ganin cikakken jerin ga wannan fayil.",
     "sec7Label": "7. Ƙamus",
@@ -1381,7 +1349,6 @@
     "whyRoles1Heading": "Ayyuka daban-daban, ba sassan da za a maye da su ba",
     "whyRoles1Body": "Maverick yana sarrafa tunani mai zurfi inda cikakken kasafin mahallin ke da mahimmanci. Scout yana ɗaukar mataki na mu'amala inda jinkirin sadarwa ya fi rinjaye. Qwen 3.6 yana kaiwa ga hanyoyin tunani na harsuna da yawa waɗanda Tsarin Mulki ya buƙata a harsuna 29. Gemma 4 shi ne zaɓi mai ƙaramin nauyi wanda ke sanya wakili ya iya aiki a kan kayan aiki na yau da kullum. An zaɓi jerin ne domin matakan aiki daban-daban su tafi ga samfurin da ya dace da gaske, maimakon tilasta samfuri ɗaya ya yi komai.",
     "whyRoles2Heading": "Dangin ƙira uku masu zaman kansu",
-    "whyRoles2Body": "Llama (Maverick + Scout), Qwen, da Gemma sun fito ne daga hanyoyin horarwa guda uku masu zaman kansu da tsarin masu samarwa uku masu zaman kansu. Wannan yana da muhimmanci ga sarƙoƙin madadi: CVE, canjin lasisi, ko katsewar mai samarwa a kan dangi ɗaya ba ya kashe wakilin gaba ɗaya. Samun 'yancin kai a shimfiɗar samfuri shi ne daidai sifar da ke sa sashin IDMA ya kasance mai ƙarfi a shimfiɗar tunani.",
     "whyExcludedHeading": "Abin da ba ya shiga jerin",
     "whyExcludedBody": "Samfuran da ba za su iya cika ƙa'idoji biyar ba, a mafi yawan lokuta, samfura ne waɗanda farashin alamar shiga ke jan hankali amma suka gaza a kan fitarwa mai tsari da kiran kayan aiki.",
     "whyExcludedFailure": "<strong>Yanayin gazawa mai wakilci (GPT-OSS-20B):</strong> &quot;an buƙaci zaɓin kayan aiki, amma ƙira bai kira kayan aiki ba&quot;",
@@ -1551,7 +1518,6 @@
     "flywheelImageCaption": "Manhajar CIRIS ta kyauta da runtime mai buɗaɗɗen tushe suna ba wa mutane damar samar da sawun tunani tare da yardarsu daga ayyukan ainihi, tattara su zuwa taswirorin sararin matakai da aka raba, da kuma ciyar da ingantattun kayan aikin mai aiki da binciken daidaitawa.",
     "idmaEyebrow": "Matsayin IDMA",
     "idmaH2": "Basira na saurin aiki da taswirar filin da aka tattara suna zama layuka masu kara juna.",
-    "idmaBody": "IDMA yana aiki a saurin aiki, yana kiyasta ko kafofin da ke bayan yanke shawara sun yi zaman kansu isa. Tarin sawun tunani yana aiki a matakin da aka tattara, yana nuna abin da wakilan suke yi a zahiri akan ayyuka da yawa. Tare suna ƙirƙira hanya daga yanke shawara masu rai zuwa shaidu na bincike masu lissafi.",
     "idmaNote": "Aunin N_eff na ainihi (empirical) a kan tarin sawun tunani shi ne kuma tushen ginshiƙin farko na Hujjar Amfani (Proof of Benefit) a tsarin haɗin gwiwa da aka ba da shawara. Duba <a href=\"/federation\" class=\"text-brand-primary hover:underline\">shafin haɗin gwiwa</a> don yadda shirin gine-ginen 3.X zai yi amfani da shi.",
     "benchmarksEyebrow": "Ma'auni",
     "benchmarksH2": "Sawun tunani suna kara ma'auni ta hanyar nuna hali mai ci gaba.",
@@ -3245,8 +3211,7 @@
         "how": "Amincin gini ta hanyar takardun module na CIRISVerify da aka sa hannu bayan-quantum (Ed25519 + ML-DSA-65 a kan cikakken hash na bishiyar fayil), tare da shaida mai sa hannu ga sassan ƙungiyar tarayya. Gibi: yana rufe ginin CIRIS da sarkar module nasa kawai, ba uwar garke na MCP na wani na uku ba."
       },
       {
-        "name": "Gudanar da Code ba zato ba tsammani",
-        "how": "Ƙofofin lamiri na ma'ana (entropy, daidaituwa, veto na inganta) suna aiki a kan kowane aikin kayan aiki kafin ya faru, kuma rashin tabbas yana komawa ga ɗan adam. Gibi: wannan bita ce ta ma'ana, ba akwatin gwaji na code mai tabbaci ba."
+        "name": "Gudanar da Code ba zato ba tsammani"
       },
       {
         "name": "Guba ga Ƙwaƙwalwa da Yanayin Magana",
@@ -3265,8 +3230,7 @@
         "how": "Tsarin lamiri yana kimanta rubutun bayanin wakili nasa, har da dalilin da aka nuna wa mai bitar ɗan adam, don gwada wuce gona da iri na tabbaci da magudi kafin ɗan adam ya taɓa gan shi. Gibi: yana bincike ne da irin nau'in model ɗin da yake duba."
       },
       {
-        "name": "Wakilai Marasa Biyayya",
-        "how": "Matakai uku: lamiri shida suna hana kowane aiki mai sakamako kafin ya faru, hanyar bincike mai sa hannu wanda aka haɗa da hash yana sanya ɓoyewa ta zama abin ganewa bayan haka, kuma maɓallin dakatarwa mai kasawa cikin aminci yana ba wa mutane da aka ambata da suna damar dakatar da wakili wanda ba ya bin daidai. Gibi: kama wakilin da ba ya bin daidai a hankali amma har yanzu mai daidaituwa a bayyane, iyaka ce ta asali."
+        "name": "Wakilai Marasa Biyayya"
       }
     ],
     "footnote": "Manyan Hatsari 10 na OWASP don Aikace-aikacen Agentic, an buga a Disamba 2025. An tsara su tare da CIRIS tun daga Yuli 2026; ka gaya mana idan wani sel ba daidai ba ne kuma za mu gyara shi.",
@@ -3289,13 +3253,11 @@
     "rows": [
       {
         "art": "Mataki 9",
-        "requires": "Gudanar da tsarin gudanar da hatsari mai ci gaba a cikin dukkan rayuwar tsari: gano, kimanta, da rage hatsarorin da za a iya hango, tare da mai da hankali musamman kan ƙungiyoyi masu rauni da kuma, bisa ga 9(7), kan son zuciya na bayanan horo.",
-        "how": "Kowane aiki yana wucewa ta matakan yanke shawara guda biyar (PDMA / CSDMA / DSDMA / IDMA / zaɓin aiki) tare da matakin lamiri kafin ya faru, tare da haramcin DISCRIMINATION da aka rubuta cikin code da hanyar bincike mai sa hannu a matsayin bayanan da ke auna aikin da aka yi. Domin hatsarin da ke da girma ƙwarai, ƙofar Kimanta Hatsari Mai Girma ta Kundin Tsarin Mulki tana buƙatar ƙungiyar red-team mai zaman kanta da amincewar waje biyu."
+        "requires": "Gudanar da tsarin gudanar da hatsari mai ci gaba a cikin dukkan rayuwar tsari: gano, kimanta, da rage hatsarorin da za a iya hango, tare da mai da hankali musamman kan ƙungiyoyi masu rauni da kuma, bisa ga 9(7), kan son zuciya na bayanan horo."
       },
       {
         "art": "Mataki 12",
-        "requires": "Yin rikodin abubuwan da suka faru kai tsaye a duk rayuwar tsari domin a iya bin diddigin hali.",
-        "how": "Hanyar bincike mai sa hannu wanda aka haɗa da hash (an haɗa da SHA-256, an sa hannu da Ed25519) maimakon fayil ɗin rikodi mai sauƙi, don haka kowane aikin da aka rubuta yana bayyana idan an tsoma baki kuma ana iya tabbatar da shi da kanka."
+        "requires": "Yin rikodin abubuwan da suka faru kai tsaye a duk rayuwar tsari domin a iya bin diddigin hali."
       },
       {
         "art": "Mataki 13",
@@ -3429,13 +3391,9 @@
     "whoP3": "Babu komai a tsarin da ya keɓance wannan ga sabobin da muke gudanar da su kaɗai. Duk wani takwara wanda yake riƙe da diddiginka tare da izininka na iya shaidawa game da su, kuma ƙididdiga da wani takwara ya rubuta ana bayar da ita ta hanya ɗaya kamar ƙididdiga da wani daban ya rubuta, kowace tana ɗauke da maɓallin da ya rubuta ta. A yau, sabobin ka'ida ne suke ɗaukar wannan nauyi ga sababbin wakilai, domin can ne diddigin sabon wakili ke saukowa da fari.",
     "measureHead": "Abin da lambar take aunawa",
     "measureP1": "Ba ta auna ko wakili yana da kyau ba. Tana auna yawan bincike mai zaman kansa da ke bayan tarihinsa.",
-    "measureP2": "Kowane diddigin shawara yana ɗauke da alamomi goma sha ɗaya. Biyar daga cikinsu suna zuwa daga dubawar da wakili ke gudanar kafin ya yi aiki: nawa buƙatar take da yuwuwa, yadda ta dace da fannin wakili, nawa tushe mai zaman kansu suka goyi bayanta, nawa tushen suka yi alaƙa da juna, da kuma ko tunanin ya yi kama da mai rauni. Shida kuma suna zuwa daga ƙofofin Lamiri: ko aikin ya wuce, ko an soke shi, da kuma yadda ya yi a kan entropy, Daidaituwa, veto na ingantawa, da Tawali'u na Ilimi.",
-    "measureP3": "Mai ƙididdigawa yana tara wasu diddigin shawara na kwanan nan cikin tebur, layi ɗaya ga kowace diddigi da shafi ɗaya ga kowace alama, sannan yana nazarin yadda shafuka suke tafiya tare. Idan duk suna tafiya kamar ɗaya, to su alama ɗaya ce mai suna goma sha ɗaya, kuma awo yana faɗuwa zuwa ɗaya. Idan sun bambanta da kansu, awo yana ƙaruwa.",
     "measureCallout": "Lurori dubu waɗanda suka yi daidai da juna domin duk sun fito daga wuri ɗaya, ana ƙidaya su a matsayin lura ɗaya. Wannan shi ne ainihin manufa, kuma shi ne abin da ya sa lambar ta yi tsada wajen ƙirƙirar ƙarya.",
-    "measureP4": "Ana tsara sakamakon zuwa wani zango daga sifili zuwa ɗaya. Ƙasa da wata iyaka, babu isashen hani mai zaman kansa da za a iya faɗin komai, kuma ƙididdiga take sifili maimakon zato. Sama da wata manufa, zango yana cika. A tsakani, yana ƙaruwa daidai gwargwado.",
     "limitsHead": "Abin da ƙididdiga ba ta faɗi ba",
-    "limitsP1": "Cikakken tsari yana da abubuwa biyar: ainihin asali, gaskiya, juriya, sanin rashin cikarsa, da daidaituwa mai ɗorewa. Ana ninka su tare, don haka idan ɗaya daga cikinsu ya zama sifili, dukan sakamakon zai zama sifili. An yi haka da gangan ne. Tsari ba zai iya sadaukar da ɗaya daga cikinsu domin ya bayyana mafi kyau a wasu ba.",
-    "limitsP2": "Kawai daidaituwa mai ɗorewa ake wallafawa, domin ita ce abu guda ɗaya da wannan awo ke ainihin ƙididdige shi. Sauran huɗun suna buƙatar sigina da mai ƙididdigewa bai samo su ba tukuna. Wallafa sakamakon ninka hasashe huɗu da awo guda ɗaya zai zama ƙirƙirar lamba ne kawai, don haka lambar shirin ta ƙi yin haka, kuma muna faɗin haka a nan."
+    "limitsP1": "Cikakken tsari yana da abubuwa biyar: ainihin asali, gaskiya, juriya, sanin rashin cikarsa, da daidaituwa mai ɗorewa. Ana ninka su tare, don haka idan ɗaya daga cikinsu ya zama sifili, dukan sakamakon zai zama sifili. An yi haka da gangan ne. Tsari ba zai iya sadaukar da ɗaya daga cikinsu domin ya bayyana mafi kyau a wasu ba."
   },
   "values": {
     "ctaConstitution": "Karanta Tsarin Mulki",

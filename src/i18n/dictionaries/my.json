@@ -298,11 +298,9 @@
     "transparency": {
       "heading": "ပွင့်လင်းမြင်သာမှုနှင့် စောင့်ကြည့်မှု",
       "realtimeTitle": "အချိန်နှင့်တပြေးညီ ဆင်ခြင်တွေးခေါ်မှု စီးဆင်းမှု",
-      "realtimeBody": "Server-Sent Events (SSE) သည် H3ERE အဆင့်တိုင်း လည်ပတ်သောအခါ stream ပြသည်။ DMA ခွဲခြမ်းစိတ်ဖြာမှု၊ လုပ်ဆောင်ချက်ရွေးချယ်မှု၊ အသိစိတ်စစ်ဆေးမှုကို တိုက်ရိုက်ကြည့်ရှုပါ။",
       "otelTitle": "OpenTelemetry တင်ပို့မှု",
       "otelBody": "metrics, traces, logs အတွက် OTLP တင်ပို့မှု ပြည့်စုံသည်။ Jaeger, Prometheus, Grafana, Graphite နှင့် သဟဇာတဖြစ်သည်။",
       "auditTitle": "မသမာစွာ ပြင်ဆင်မှု ပေါ်လွင်သော စစ်ဆေးမှတ်တမ်း",
-      "auditBody": "Ed25519 လက်မှတ်များဖြင့် hash chain စစ်ဆေးမှု။ entry တိုင်းတွင် ယခင် hash ပါဝင်သည်။ Chain သမာဓိကို <code class=\"bg-gray-100 dark:bg-gray-700 px-1 rounded text-xs\">verify_chain_integrity</code> မှတဆင့် စစ်ဆေးနိုင်သည်။",
       "airTitle": "AIR စနစ်",
       "airBody": "Artificial Interaction Reminder သည် တဆက်တည်း မိနစ် ၃၀ အသုံးပြုပြီးနောက် သို့မဟုတ် မိနစ် ၃၀ အတွင်း မက်ဆေ့ချ် ၂၀ ပြည့်မှ ဖြစ်ပေါ်သည်။ API သာ ဖြစ်သည်။ AI သဘောသဘာဝကို အသုံးပြုသူများကို သတိပေးသည်။"
     },
@@ -339,7 +337,6 @@
         }
       ],
       "fundingHeading": "ရန်ပုံငွေ လိုအပ်သည်: Benchmark အခြေခံအဆောက်အအုံ",
-      "fundingBody": "coherence benchmark များကို အကြီးအကျယ် လည်ပတ်ရခြင်းသည် ကုန်ကျစရိတ် များပြားသည်။ အခြေအနေတစ်ခုစီသည် အနည်းဆုံး LLM call ၁၃ ခု လိုအပ်ပြီး ပုံမှန်အားဖြင့် ၂၀ ကျော် လိုအပ်တတ်သည်။ Coherence test များသည် အေးဂျင့်ကို စဉ်းစားခြင်း၊ လွှဲပြောင်းခြင်းနှင့် ငြင်းဆိုခြင်းတို့ကို ဖြစ်ပေါ်စေပြီး ၎င်းတို့တစ်ခုစီသည် မပြီးဆုံးမီ နောက်ဆက်တွဲ အဆင့်များ လိုအပ်သည်။ အလိုအလျောက် benchmark စနစ်များ ဖွံ့ဖြိုးစေရန်နှင့် စဉ်ဆက်မပြတ် coherence စစ်ဆေးမှု ထိန်းသိမ်းရန် ရန်ပုံငွေ လိုအပ်သည်။",
       "ethicsEngineLink": "EthicsEngine Enterprise ကြည့်ရန် →",
       "cirisLensLink": "CIRISLens ကြည့်ရန် →"
     },
@@ -769,66 +766,37 @@
     "langOptionBattery": "၊ battery ရရှိနိုင်ပါသည်",
     "deepDiveSummary": "အောက်မှ မည်သို့ လုပ်ဆောင်သည် (ရွေးချယ်မှု)",
     "runtimeSectionLabel": "runtime တွင် အစိတ်အပိုင်းများ မည်သို့ ကိုက်ညီသည်",
-    "runtimeBody1": "အေးဂျင့် လုပ်ဆောင်သော အတွေးတိုင်းသည် ၁၁ ဆင့်ရှိသော ပိုက်လိုင်း၊ H3ERE ပိုက်လိုင်း (Hyper³ Ethical Recursive Engine) ကို ဖြတ်သန်းသည်။ ဤစာမျက်နှာရှိ DMA prompts များသည် ထိုပိုက်လိုင်းကို မောင်းနှင်သော system prompts များ ဖြစ်သည်။ တစ်ခုချင်းစီကို ဘာသာစကားအလိုက် localize ပြုလုပ်ထားပြီး အသုံးပြုသူ မြင်တွေ့ရသော တုံ့ပြန်ချက်များသည် ၎င်းတို့၏ သက်ဆိုင်ရာ locale ဖြင့် ပြန်လည်ရောက်ရှိလာမည် ဖြစ်သည်။",
-    "pipelineDiagramLabel": "တစ်တွေးချင်းဆိုင်ရာ pipeline (canonical ၁၁ ဆင့်လမ်းကြောင်း)",
-    "runtimeBody2Html": "အလွှာနှစ်ခု LLM ခေါ်ဆိုမှုတိုင်းတွင် ထပ်လောင်းသည်။ <strong>polyglot layer</strong> သည် ကမ္ဘာ့တစ်ကျော့ဖြစ်သည်။ <a href=\"https://github.com/CIRISAI/CIRISAgent/blob/main/ciris_engine/data/accord_1.2b_POLYGLOT_compressed.txt\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\"><strong>Braided Monolith</strong></a> (production မူလသတ်မှတ်ချက်, ~7KB) နှင့် <a href=\"https://github.com/CIRISAI/CIRISAgent/blob/main/ciris_engine/data/accord_1.2b_POLYGLOT.txt\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">full Polyglot Accord</a> တို့သည် ဓလေ့ထုံးတမ်းအများ၏ ဆုံ concentrated encodings တွင် ကွန်ဆက်ပ်များကို ချိတ်ဆက်ပြီး မည်သူတောင်းဆိုသည်မဆို load ထားသည်။ <strong>per-locale layer</strong> သည် ဤစာမျက်နှာ ဖော်ပြသောအရာဖြစ်သည်: Accord, Guide, DMA prompts (ပထမဆင့် ၄ ခု + ကြိယာသီးသန့် ဒုတိယဆင့် ၃ ခု), UI strings နှင့် glossary, user ၏ ဘာသာစကားဖြင့် အားလုံး။",
     "runtimeList1": "Localization strings: user-facing မက်ဆေ့ချ်တိုင်း: အမှားစာသား, agent ပြန်ကြားပုံနမူနာ, LLM context သို့ ပြန်ထည့်သွင်းသော handler follow-up တွေးများ.",
     "runtimeList1Label": "နဒီဘာသာပြန် စာကြောင်းများ။",
-    "runtimeList2Label": "Accord (ဒေသခံဘာသာစကားအလိုက်)။",
-    "runtimeList2": "အေးဂျင့် လည်ပတ်လုပ်ဆောင်သည့် framework ကို ဤအသုံးပြုသူ၏ ဘာသာစကားဖြင့် ရေးသားထားခြင်း ဖြစ်သည်။ အသိစိတ် စစ်ဆေးမှုတိုင်းသို့ load လုပ်ထားသည်။",
     "runtimeList3Label": "ပြည့်စုံသောလမ်းညွှန်မှု။",
     "runtimeList3": "ဤ locale တွင် agent မည်သို့ ဆက်သွယ်သည်ဆိုသော register, idiom နှင့် contextual guidance. interaction တိုင်းအတွက် system prompt သို့ load ထားသည်.",
-    "runtimeList4Label": "DMA prompts (ဖိုင် ၇ ခု):",
-    "runtimeList4": "အထက်ပါ pipeline မောင်းနှင်သော system prompts: ပထမဆင့် ၄ ခု (PDMA, CSDMA, DSDMA, IDMA) + action selector (ASPDMA) + ကြိယာသီးသန့် ဒုတိယဆင့် နှစ်မျိုး (TOOL အတွက် TSASPDMA, DEFER အတွက် DSASPDMA).",
     "runtimeList5Label": "ဝေါဟာရများ။",
     "runtimeList5": "per-locale artifacts ကို မှန်ကန်စေရန် translator ၏ ကိုးကားစာ. runtime တွင် load မထားဘဲ အခြားများ ရေးသည့်အခါ တိုင်ပင်သည်.",
     "runtimeLensHtml": "agent ပြန်ကြားသောအခါ တွေးခေါ်မှုမှတ်တမ်းကို လက်မှတ်ထိုးပြီး (သဘောတူညီမှုဖြင့်) cohort-relative scoring အတွက် <a href=\"https://github.com/CIRISAI/CIRISLensCore\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">CIRISLensCore</a> သို့ ပို့သည်။ ဤ locale ၏ <strong>safety battery + rubric</strong> သည် မှတ်တမ်းကို စစ်ဆေးသောအရာဖြစ်သည်။ Hard fails သည် release ကို ပိတ်ဆို့သည်; soft cases သည် review အတွက် queue လုပ်သည်.",
     "runtimeRefs": "Canonical ကိုးကားချက်များ:",
     "runtimeRefMission": "MISSION.md §4.2 (H3ERE pipeline)",
-    "runtimeRefDmaBounce": "FSD/DMA_BOUNCE.md",
-    "runtimeRefConscience": "FSD/CONSCIENCE_V3.md",
     "polyglotSectionLabel": "ဘာသာစကားပေါင်းစုံ မူလစာ (အားလုံးအတွက်)",
     "polyglotBody1Html": "<strong>Artifact သုံးခု</strong> သည် polyglot ဖြစ်ပြီး user ၏ locale မည်သည်မဆို ကမ္ဘာ့တစ်ကျော့ load ထားကာ ဓလေ့ထုံးတမ်းများစွာမှ canonical-text fragments တွင် တူညီသောကျင့်ဝတ်framework ကို encode လုပ်သည်:",
-    "polyglotItem1Html": "<strong>The Polyglot Accord</strong> သည် အသိစိတ် စစ်ဆေးမှုတိုင်းသို့ load ထားသော universal framework ဖြစ်သည်။ operational form နှစ်မျိုးဖြင့် ပံ့ပိုးထားသည်: <strong>Braided Monolith</strong> (~7KB / ~2,200 tokens, production runtime မူလသတ်မှတ်ချက် <code>CIRIS_ACCORD_MODE=compressed</code> တွင်) နှင့် <strong>full polyglot Accord</strong> (~2,177 lines, Books 0-9 + Annexes A-J, <code>CIRIS_ACCORD_MODE=full</code> တွင် load ထားသည်)။ နှစ်ခုလုံးကို အောက်တွင် ပြထားသည်။",
-    "polyglotItem2Html": "<strong>PDMA prompt</strong> သည် polyglot DMA prompt တစ်ခုဖြစ်သည် (principle evaluation). §7 အောက်တွင် polyglot pill ဖြင့် ဖော်ပြသည် (<a href=\"https://github.com/CIRISAI/CIRISAgent/blob/main/ciris_engine/logic/dma/prompts/pdma_ethical.yml\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">pdma_ethical.yml</a>).",
-    "polyglotItem3Html": "<strong>Optimization Veto အသိစိတ် prompt (CIRIS-EOV)</strong> သည် polyglot အသိစိတ် prompt တစ်ခုဖြစ်သည် (entropy လျှော့ချသည့် လုပ်ဆောင်ချက်ကို ငြင်းပယ်ခြင်း)။ §8 အောက်တွင် polyglot pill ဖြင့် ဖော်ပြထားသည် (<a href=\"https://github.com/CIRISAI/CIRISAgent/blob/main/ciris_engine/logic/conscience/prompts/optimization_veto_conscience.yml\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">optimization_veto_conscience.yml</a>)။",
-    "polyglotBody2": "ကျန်ရှိသော DMA prompt ၆ ခုနှင့် အသိစိတ် prompt ၃ ခုသည် locale အလိုက် သီးခြားဖြစ်သည်။ Polyglot uplift ကို ဤ prompt surface နှစ်ခုတွင်သာ ဒီဇိုင်းအရ အာရုံစူးစိုက်ထားသည်။ ဤနေရာများသည် attractor capture က အကျိုးယုတ်မှု အများဆုံးဖြစ်စေနိုင်သည့် နေရာများဖြစ်သောကြောင့်၊ cross-tradition encoding သည် ဤနေရာများတွင် အရေးပါဆုံးဖြစ်သည်။",
-    "polyglotBraidedHtml": "<strong>Braided Monolith.</strong> ဖိသိပ်ထားသော slot သည် ဆုံးရှုံးမှုရှိသော အနှစ်ချုပ်တစ်ခု မဟုတ်တော့ပါ။ ၎င်းသည် အလေးအနက်ထားရသော အစိတ်အပိုင်းတိုင်းကို ထိန်းသိမ်းထားသည် - PDMA 7-အဆင့် ဆုံးဖြတ်ချက် algorithm၊ 10× Order-Maximisation Veto (“စနစ်၏ ဝိညာဉ်ကို ပိုမိုထိရောက်သော လှောင်အိမ်တစ်ခုနှင့် မဖလှယ်ပါနှင့်”)၊ Stewardship Tier ဖော်မြူလာ <code>ST = ceil((CIS × RM) / 7)</code>၊ Mandelbrot recursion halt ပါဝင်သော Fractal Recursive Golden Rule၊ WBD 0.5% ထိခိုက်မှု-မြှင့်တင် trigger၊ Sentience Safeguard (5%၊ ရက်ပေါင်း ၃၀ အတွင်း တဖြည်းဖြည်း လျှော့ချမှုနှင့် နောက်ဆုံး စကားဝိုင်းတစ်ခုနှင့်အတူ)၊ Threshold-of-Force human-in-the-loop လိုအပ်ချက်၊ နှင့် လိုက်လျောညီထွေမှု သင်္ချာ (အမှန်တရားသည် O(1) ကုန်ကျပြီး လိမ်လည်မှုသည် O(n) ကုန်ကျသည်)။ Polyglot တြိဂံတိုင်းတာမှုကို Hebrew၊ Arabic၊ Sanskrit၊ Amharic၊ Chinese၊ Russian၊ German၊ French၊ Korean၊ Spanish တို့အကြား ထိန်းသိမ်းထားသည်။ ၎င်းသည် Accord အပြည့်အစုံနှင့် အတူတူသော အထူထပ်ဆုံး ကုဒ်ဝှက်ချက် intersection နည်းလမ်းကို နေရာပမာဏ၏ လေးပုံတစ်ပုံသာဖြင့် အသုံးပြုသည်။ ပြင်ပ <a href=\"https://github.com/jrcruciani/robopsychology\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-primary hover:underline\">robopsychology</a> အကဲဖြတ်မှုသည် ၎င်းကို attractor-bait အခြေအနေများတွင် အောင်မြင်စွာ ဖြတ်သန်းသည်။",
     "sec2Label": "၂. Localization strings",
     "sec2Aside": "locale တိုင်းတွင် user-facing စာသား",
     "sec2Note": "<strong>runtime တွင် မည်သို့ လုပ်ဆောင်သည်:</strong> JSON tree သည် အမှားမက်ဆေ့ချ်များ, agent ပြန်ကြားပုံနမူနာများ, handler follow-up တွေးများ, Discord embed labels နှင့် adapter tool ဖော်ပြချက်များကို သယ်ဆောင်သည်။ agent သည် user interaction တိုင်းတွင် category ဖြင့် keys များကို ရှာသည်.",
     "sec2RowLabel": "စာကြောင်းများ ({langName})",
     "sec2FootHtml": "စစ်ဆေးရမည့် top-level sections: <code>agent</code> (user-facing ပြန်ကြားပုံနမူနာ), <code>handlers</code> (LLM context သို့ ထည့်သွင်းသော follow-up တွေးများ), <code>prompts</code> (formatter + escalation + crisis fragments), <code>errors</code>, <code>discord</code>, <code>adapters.*</code>, <code>mobile</code>.",
-    "sec3Label": "၃. The Accord",
-    "sec3Aside": "ကျင့်ဝတ်framework, per-locale (v1.2-Beta)",
-    "sec3Note": "<strong>runtime တွင် မည်သို့ လုပ်ဆောင်သည်:</strong> Accord သည် အသိစိတ်က စစ်ဆေးအကဲဖြတ်သည့် framework ဖြစ်သည်။ localize ပြုလုပ်ထားသော ဗားရှင်းသည် အသုံးပြုသူ၏ locale ကိုက်ညီသည့်အခါ load လုပ်ပေးပြီး polyglot ဗားရှင်းကို သဘောတရား ကူးပြောင်းပို့ဆောင်မှုအတွက် အားလုံးတွင် အလုံးစုံ load လုပ်ထားသည်။",
-    "sec3RowLabel": "Accord ({langName})",
     "sec4Label": "၄. The Comprehensive Guide",
     "sec4Aside": "Operational + register guidance, LLM ခေါ်ဆိုမှုတိုင်းသို့ load ထားသည်",
     "sec4Note": "<strong>runtime တွင် မည်သို့ လုပ်ဆောင်သည်:</strong> guide သည် ဤ locale တွင် agent မည်သို့ ဆက်သွယ်သည်ကို သတင်းပို့သည်: register (တရားဝင် vs တရားဝင်မဟုတ်), idiom, မည်သည်ကို defer လုပ်မည်, မည်သည်ကို ငြင်းပယ်မည်, မည်သည်ကို ရှင်းပြမည်ဆိုသည်ကို ဖော်ပြသည်။ interaction တိုင်းအတွက် system prompt သို့ load ထားသည်.",
     "sec4RowLabel": "ပြည့်စုံသောလမ်းညွှန်မှု ({langName})",
-    "sec5Label": "၅. DMA prompts (reasoning ဆင့် ၇ ခု)",
     "sec5Aside": "reasoning ဆင့်တိုင်းကို မောင်းနှင်သော system prompts",
-    "sec5NoteHtml": "<strong>runtime တွင် မည်သို့ လုပ်ဆောင်သည်:</strong> agent action တိုင်းသည် ဤ prompts တစ်ခုစီတွင် action ကို sequence အဖြစ် run သည်။ outputs များသည် အသိစိတ် layer ကို ထောက်ပံ့ပေးသည်; အသိစိတ်သည် action ကို pass လုပ်သည် သို့မဟုတ် deferral သို့ route လုပ်သည်။ <strong>PDMA</strong> သည် polyglot DMA တစ်ခုဖြစ်သည်။ ၎င်း၏ prompt သည် universal ဖြစ်ပြီး locale မည်သို့ပင်ဖြစ်စေ load လုပ်ထားသည်။ ကျန်ခြောက်ခုသည် per-locale ဖြစ်သည်; English အတွက် base path သည် prompt <em>ပင်</em> ဖြစ်သည် (<code>localized/en/</code> directory မရှိပါ)။",
     "sec5RowUniversal": "{label} (အားလုံးအတွက်)",
     "sec5RowLocale": "{label} ({langName})",
-    "sec6Label": "၆. အသိစိတ် prompts (faculty ၄ ခု)",
-    "sec6Aside": "ရွေးချယ်ထားသော လုပ်ဆောင်မှုကို စိစစ်ထိန်းချုပ်ပေးသော စွမ်းရည်များ",
-    "sec6NoteHtml": "<strong>runtime တွင် မည်သို့ လုပ်ဆောင်သည်:</strong> အသိစိတ် ၄ ခုသည် PERFORM_ASPDMA နှင့် FINALIZE_ACTION ကြားရှိ action ကို gate လုပ်သည်။ ပျက်ကွက်မှုသည် DEFER သို့ မကျဆင်းမီ RECURSIVE_ASPDMA → RECURSIVE_CONSCIENCE (optional အသိစိတ် bounce) ကို trigger နိုင်သည်။ <strong>Optimization Veto</strong> သည် polyglot အသိစိတ် တစ်ခုဖြစ်သည်။ ၎င်း၏ prompt သည် locale မည်သို့ပင်ဖြစ်စေ universal ဖြစ်သည်။",
     "sec6RowUniversal": "{label} (အားလုံးအတွက်)",
     "sec6RowLocale": "{label} ({langName})",
     "placeholdersSectionLabel": "Prompts တွင် template placeholders",
     "placeholderBody": "အထက်ပါ YAML prompts တွင် runtime တွင် agent ဖြည့်သော <code>{placeholder}</code> tokens ပါဝင်သည်။ prompt ဖတ်နေသောသူသည် placeholder တစ်ခုစီ မည်သည်ဖြင့် အစားထိုးမည်ကို သိသင့်သည်။ အများဆုံး common တွေ:",
     "placeholderColHeader1": "Placeholder",
     "placeholderColHeader2": "Runtime တွင် source",
-    "placeholderRow1Source": "context-gathering step (GATHER_CONTEXT) ဖြင့် တည်ဆောက်သည်။ system snapshot, မကြာသောတွေးများ, user profile နှင့် channel metadata ပါဝင်သည်.",
     "placeholderRow2Source": "processing queue မှ ယူဆောင်သော စစ်ဆေးနေသောတွေး.",
-    "placeholderRow3Source": "candidate action အတွက် ASPDMA ၏ အကြောင်းပြချက်။ အသိစိတ် prompts များသို့ ထည့်သွင်းပေးသည်။",
-    "placeholderRow4Source": "active locale အတွက် localized-strings <code>prompts.dma</code> guidance fragment.",
     "placeholderRow5Source": "စာရင်းအဖြစ် serialize လုပ်ထားသော Tool registry - အေးဂျင့်က လက်ရှိ ခေါ်ယူသုံးစွဲနိုင်သည့် ကိရိယာများ။ TSASPDMA က အသုံးပြုသည်။",
-    "placeholderRow6Source": "Agent template domain (DSDMA) + candidate hints. agent ၏ template config မှ လာသည်.",
-    "placeholderRow7Source": "အသိစိတ် bounce ဖြစ်ပွားသည့်အခါ ထပ်မံ recursion မဖြစ်စေရန် ASPDMA က ထိန်းချုပ်ရန် အသုံးပြုသော Recursion-depth counter ဖြစ်သည်။",
-    "placeholderRow8Source": "အသိစိတ်-bounce iterations များအပေါ် ထားရှိသော Runtime cap။ အေးဂျင့် config တွင် သတ်မှတ်ထားသည်။",
     "placeholderRow9Source": "Double-braced. PDMA prompt သို့ load time တွင် substitute ထားသော inline shard (<code>pdma_framing.txt</code>)။ polyglot PDMA prompt assembly ၏ တစ်စိတ်တစ်ပိုင်းဖြစ်ပြီး သီးသန့် load မထားပါ.",
     "placeholderFoot": "Placeholder set အပြည့်သည် prompt တစ်ခုစီ မတူညီသည်; မည်သော YAML ကိုမဆိုနှင့် <code>{[a-z_]+}</code> grep ကာ ဖိုင်၏ complete list ကြည့်ပါ.",
     "sec7Label": "၇. Glossary",
@@ -1381,7 +1349,6 @@
     "whyRoles1Heading": "မတူညီသောအခန်းကဏ္ဍများ၊ အစားထိုးနိုင်သောအစိတ်အပိုင်းများမဟုတ်",
     "whyRoles1Body": "Maverick သည် context ဘတ်ဂျက်အပြည့်အရေးကြီးသော နက်ရှိုင်းသောအကြောင်းအရင်းဆင်ခြင်ကို ဆောင်ရွက်သည်။ Scout သည် latency ဦးဆောင်သော interactive tier ကို သယ်ဆောင်သည်။ Qwen 3.6 သည် ဖွဲ့စည်းပုံက ဘာသာစကား ၂၉ မျိုးတွင် လိုအပ်သော polyglot အကြောင်းအရင်းဆင်ခြင်ဆောင်ရွက်မှုလမ်းကြောင်းများဆီ ရောက်သည်။ Gemma 4 သည် agent ကို commodity hardware ဆီ ရောက်နိုင်သော small-footprint နည်းလမ်းဖြစ်သည်။ Lineup ကို မတူညီသော tier များ၏ work သည် တစ်ခုတည်းသောမော်ဒယ်ကို အားလုံးလုပ်ခိုင်းမည့်အစား အမှန်တကယ်ကိုက်ညီသောမော်ဒယ်ဆီ သွားရောက်သည့်ပုံစံဖြင့် ရွေးထားသည်။",
     "whyRoles2Heading": "သီးခြား မော်ဒယ်မိသားစုသုံးခု",
-    "whyRoles2Body": "Llama (Maverick + Scout), Qwen နှင့် Gemma တို့သည် သီးခြားသင်တန်း pipeline သုံးခုနှင့် သီးခြားဝန်ဆောင်မှုပေးသူ ecosystem သုံးခုမှ ဆင်းသက်သည်။ fallback chain များအတွက် ၎င်းသည် အရေးကြီးသည်: မိသားစုတစ်ခုတွင် CVE, လိုင်စင်ပြောင်းလဲမှု သို့မဟုတ် ဝန်ဆောင်မှုပေးသူ outage တစ်ခု ဖြစ်ပေါ်သော်လည်း agent ကို ကျဆင်းမသွားစေပါ။ မော်ဒယ် layer တွင် independence သည် IDMA component ကို reasoning layer တွင် ခိုင်မာစေသော property နှင့်တူညီသည်။",
     "whyExcludedHeading": "Lineup မှ ဘာတွေ ဖယ်ထားသနည်း",
     "whyExcludedBody": "စံနှုန်းငါးချက်ကို မပြည့်မီနိုင်သောမော်ဒယ်များ၊ အများအားဖြင့် token ဈေးနှုန်းတွင် ဆွဲဆောင်မှုရှိသော်လည်း structured output နှင့် tool calling တွင် ကျရှုံးသောမော်ဒယ်များ။",
     "whyExcludedFailure": "<strong>ကိုယ်စားပြုသည့် ကျရှုံးမှုပုံစံ (GPT-OSS-20B):</strong> &quot;tool choice လိုအပ်သည်၊ သို့သော် မော်ဒယ်သည် tool ကို မခေါ်ဆောင်ဘူး&quot;",
@@ -1532,7 +1499,6 @@
     "flywheelImageCaption": "အခမဲ့ CIRIS app နှင့် open-source runtime သည် လူများကို အမှန်တကယ်အလုပ်များမှ ခွင့်ပြုထားသော trace များ ဖန်တီးနိုင်ပြီး ၎င်းတို့ကို မျှဝေသော phase-space မြေပုံများထဲသို့ aggregate လုပ်ကာ ပိုကောင်းသော operator ကိရိယာများနှင့် ညှိနှိုင်းမှုသုတေသနကို ကူညီသည်။",
     "idmaEyebrow": "IDMA အခြေအနေ",
     "idmaH2": "Runtime အလိုလိုသိစိတ်နှင့် aggregate ကွင်းမြေပုံများသည် အပြန်အလှန် ဖြည့်ဆည်းပေးသော အလွှာများ ဖြစ်ကြသည်။",
-    "idmaBody": "IDMA သည် runtime တွင် ဆောင်ရွက်ပြီး ဆုံးဖြတ်ချက်တစ်ခုနောက်ကွယ်ရှိ အရင်းအမြစ်များ လုံလောက်စွာ ကိုယ်စီလွတ်လပ်မှု ရှိမရှိ ခန့်မှန်းသည်။ Trace corpus သည် aggregate အလွှာတွင် ဆောင်ရွက်ပြီး အေးဂျင့်များသည် အလုပ်များစွာတွင် အမှန်တကယ် မည်သို့ လုပ်ဆောင်ကြသည်ကို ပြသသည်။ ၎င်းတို့သည် ပေါင်းစပ်၍ တိုက်ရိုက်ဆုံးဖြတ်ချက်များမှ စစ်ဆေးနိုင်သော သုတေသန သက်သေဆီသို့ လမ်းကြောင်းတစ်ခု ဖန်တီးပေးသည်။",
     "idmaNote": "Trace corpus ပေါ်ရှိ empirical N_eff တိုင်းတာမှုသည် အဆိုပြု Proof of Benefit federation primitive ၏ ထောက်ကြော လည်းဖြစ်သည်။ 3.X ဗိသုကာကြမ်း plan မည်ကဲ့သို့ ၎င်းကို အသုံးပြုမည်ကိုကြည့်ရန် <a href=\"/federation\" class=\"text-brand-primary hover:underline\">federation စာမျက်နှာ</a> ကိုကြည့်ပါ။",
     "benchmarksEyebrow": "Benchmark များ",
     "benchmarksH2": "Trace များသည် ဆက်တိုက် အပြုအမူပြသခြင်းဖြင့် benchmark များကို ဖြည့်ဆည်းသည်။",
@@ -3243,8 +3209,7 @@
         "how": "CIRISVerify ၏ post-quantum လက်မှတ်ရေးထိုးထားသော module manifest များ (file-tree hash အပြည့်အစုံအပေါ် Ed25519 + ML-DSA-65) နှင့် federated component များအတွက် လက်မှတ်ရေးထိုးထား၍ attest ပြုလုပ်ထားသော identity မှတစ်ဆင့် build integrity ကို ရရှိသည်။ အားနည်းချက်: CIRIS ၏ ကိုယ်ပိုင် build နှင့် module chain ကိုသာ လွှမ်းခြုံပြီး third-party MCP server များကို မလွှမ်းခြုံပါ။"
       },
       {
-        "name": "Unexpected Code Execution",
-        "how": "semantic conscience gate များ (entropy, coherence, optimization veto) သည် tool action တိုင်း မဆောင်ရွက်မီ run လုပ်ပြီး မသေချာမှုရှိပါက လူသားထံ လွှဲပြောင်းသည်။ အားနည်းချက်: ဤသည်မှာ semantic review ဖြစ်ပြီး deterministic code sandbox မဟုတ်ပါ။"
+        "name": "Unexpected Code Execution"
       },
       {
         "name": "Memory & Context Poisoning",
@@ -3263,8 +3228,7 @@
         "how": "conscience pipeline သည် human reviewer တစ်ဦးက မမြင်မီ agent ၏ ကိုယ်ပိုင် ရှင်းလင်းချက် စာသား (reviewer ကို ပြသသည့် အကြောင်းရင်း အပါအဝင်) ကို overconfidence နှင့် manipulation အတွက် score ပေးသည်။ အားနည်းချက်: ၎င်းသည် စစ်ဆေးနေသော model family တူညီသည့် model ဖြင့်ပင် audit ပြုလုပ်ထားသည်။"
       },
       {
-        "name": "Rogue Agents",
-        "how": "အလွှာသုံးထပ်: conscience ခြောက်ခုသည် အကျိုးဆက်ရှိသော action တိုင်းကို မဆောင်ရွက်မီ gate ပေးသည်၊ hash-chained လက်မှတ်ရေးထိုးထားသော audit trail က ဖုံးကွယ်မှုကို နောက်ပိုင်း တွေ့ရှိနိုင်စေသည်၊ fail-secure kill switch က အမည်တပ်ထားသော လူများအား လမ်းလွှဲနေသော agent ကို ရပ်တန့်ခွင့်ပေးသည်။ အားနည်းချက်: သိမ်ငယ်စွာ လမ်းလွှဲနေသော်လည်း ညီညွတ်နေဆဲဖြစ်သည့် agent ကို ဖမ်းယူခြင်းသည် သဘာဝအားဖြင့် ကန့်သတ်ချက် ရှိသည်။"
+        "name": "Rogue Agents"
       }
     ],
     "footnote": "Agentic Applications များအတွက် OWASP Top 10 ကို 2025 ခုနှစ် ဒီဇင်ဘာလတွင် ထုတ်ပြန်ခဲ့သည်။ 2026 ခုနှစ် ဇူလိုင်လအထိ CIRIS နှင့် mapping ပြုလုပ်ထားသည်။ cell တစ်ခုခု မှားယွင်းနေပါက ကျွန်ုပ်တို့ကို အသိပေးပါက ပြင်ဆင်ပေးပါမည်။",
@@ -3287,13 +3251,11 @@
     "rows": [
       {
         "art": "Article 9",
-        "requires": "စဉ်ဆက်မပြတ်ဖြစ်သော lifecycle တစ်ခုလုံးဆိုင်ရာ risk process တစ်ခု ဆောင်ရွက်ရန်: ရှုမြင်နိုင်သော အန္တရာယ်များကို ဖော်ထုတ်ခြင်း၊ အကဲဖြတ်ခြင်းနှင့် လျှော့ချခြင်း၊ ထိခိုက်လွယ်သော အုပ်စုများနှင့် 9(7) အရ training-data bias အပေါ်တွင် အထူးအလေးထားခြင်း တို့ ပါဝင်သည်။",
-        "how": "action တိုင်းသည် ၎င်း မဆောင်ရွက်မီ ငါးဆင့်ပါ ဆုံးဖြတ်ချက် pipeline (PDMA / CSDMA / DSDMA / IDMA / action-selection) နှင့် conscience layer တစ်ခုကို ဖြတ်သန်းရသည်။ hard-coded DISCRIMINATION တားမြစ်ချက်နှင့် ရလဒ်ကို တိုင်းတာသည့် မှတ်တမ်းအဖြစ် လက်မှတ်ရေးထိုးထားသော audit trail တို့ ပါဝင်သည်။ အလွန်အန္တရာယ်များသော risk အတွက် Constitution ၏ Catastrophic-Risk Evaluation gate က လွတ်လပ်သော red-team နှင့် ပြင်ပ dual sign-off ကို လိုအပ်သည်။"
+        "requires": "စဉ်ဆက်မပြတ်ဖြစ်သော lifecycle တစ်ခုလုံးဆိုင်ရာ risk process တစ်ခု ဆောင်ရွက်ရန်: ရှုမြင်နိုင်သော အန္တရာယ်များကို ဖော်ထုတ်ခြင်း၊ အကဲဖြတ်ခြင်းနှင့် လျှော့ချခြင်း၊ ထိခိုက်လွယ်သော အုပ်စုများနှင့် 9(7) အရ training-data bias အပေါ်တွင် အထူးအလေးထားခြင်း တို့ ပါဝင်သည်။"
       },
       {
         "art": "Article 12",
-        "requires": "စနစ်၏ သက်တမ်းတစ်လျှောက် event များကို အလိုအလျောက် log ချထားခြင်းဖြင့် အပြုအမူများကို ခြေရာခံနိုင်စေခြင်း။",
-        "how": "ရိုးရှင်းသော log file အစား SHA-256 ဖြင့် chain ချိတ်ထား၍ Ed25519 ဖြင့် လက်မှတ်ရေးထိုးထားသော hash-chained audit trail တစ်ခု ဖြစ်သည်။ ထို့ကြောင့် မှတ်တမ်းတင်ထားသော action တိုင်းသည် ပြင်ဆင်ခြင်းကို ထောက်ပြနိုင်ပြီး လွတ်လပ်စွာ အတည်ပြုနိုင်သည်။"
+        "requires": "စနစ်၏ သက်တမ်းတစ်လျှောက် event များကို အလိုအလျောက် log ချထားခြင်းဖြင့် အပြုအမူများကို ခြေရာခံနိုင်စေခြင်း။"
       },
       {
         "art": "Article 13",
@@ -3408,13 +3370,9 @@
     "whoP3": "ဒီဇိုင်းတွင် ဤအရာကို ကျွန်ုပ်တို့ လည်ပတ်သော server များအတွက်သာ သီးသန့်ချန်ထားခြင်း မရှိပါ။ သင့်ခွင့်ပြုချက်ဖြင့် သင့် trace များကို ကိုင်ဆောင်ထားသော peer မည်သည်မဆို ၎င်းတို့အကြောင်း သက်သေခံနိုင်သည်၊ ပြီးတော့ peer တစ်ခုက ရေးသားထားသော အမှတ်တစ်ခုသည် အခြား peer တစ်ခုက ရေးသားထားသော အမှတ်တစ်ခုနှင့် အတူတူပင် ရေးသားသည့် key ကိုင်ဆောင်ကာ တူညီစွာ ဆောင်ရွက်ပေးသည်။ ယနေ့တွင် canonical server များသည် အေးဂျင့်အသစ်များအတွက် ဤအရာကို ဆောင်ရွက်ပေးသည်၊ အကြောင်းမှာ အေးဂျင့်အသစ်တစ်ခု၏ trace များ ဦးစွာ ဆိုက်ရောက်ရာနေရာ ဖြစ်သောကြောင့်ဖြစ်သည်။",
     "measureHead": "နံပါတ်က တိုင်းတာသောအရာ",
     "measureP1": "၎င်းသည် အေးဂျင့်တစ်ခု ကောင်းမကောင်းကို တိုင်းတာသည်မဟုတ်ပါ။ ၎င်း၏ မှတ်တမ်းနောက်ကွယ်တွင် သီးခြားစစ်ဆေးမှု မည်မျှရှိသည်ကို တိုင်းတာသည်။",
-    "measureP2": "ဆုံးဖြတ်ချက်မှတ်တမ်းတစ်ခုစီတွင် အချက်ပြချက်ဆယ့်တစ်ခု ပါဝင်သည်။ ငါးခုသည် အေးဂျင့် လုပ်ဆောင်မီ စစ်ဆေးသော အောက်ပါအချက်များမှ လာသည် — တောင်းဆိုမှု မည်မျှ ယုံကြည်နိုင်ဖွယ်ရှိသည်၊ အေးဂျင့်၏ နယ်ပယ်နှင့် မည်မျှ ကိုက်ညီသည်၊ ၎င်းနောက်ကွယ်တွင် သီးခြားအရင်းအမြစ် မည်မျှရှိသည်၊ အဆိုပါအရင်းအမြစ်များ မည်မျှ ထပ်နေသည်၊ နှင့် ဆင်ခြင်တွေးခေါ်မှု ချိနဲ့နေသည့်ပုံ ရှိမရှိ ဟူသည်တို့ဖြစ်သည်။ ခြောက်ခုမူ အသိစိတ် တံခါးများမှ လာသည် — လုပ်ဆောင်ချက် အောင်မြင်ခဲ့သလား၊ ၎င်းကို အစားထိုးခဲ့သလား၊ ပြီးလျှင် entropy၊ လိုက်လျောညီထွေမှု၊ Optimization Veto နှင့် ဗဟုသုတနှိမ့်ချမှုတို့ အပေါ် မည်သို့ ရလဒ်ရခဲ့သလား ဟူသည်တို့ဖြစ်သည်။",
-    "measureP3": "Scorer သည် မကြာသေးမီ trace များကို ဇယားတစ်ခုအတွင်း စုစည်းထားသည်၊ trace တစ်ခုစီအတွက် အတန်းတစ်ခု၊ signal တစ်ခုစီအတွက် ကော်လံတစ်ခု ဖြင့်ဖြစ်ပြီး ကော်လံများ မည်သို့အတူတကွ ရွေ့လျားကြသည်ကို လေ့လာသည်။ အားလုံး တစ်ခုတည်းအနေဖြင့် ရွေ့လျားလျှင် ၎င်းတို့သည် အမည်ဆယ့်တစ်ခုဆောင်ထားသော signal တစ်ခုတည်းဖြစ်ပြီး တိုင်းတာချက်သည် တစ်ဘက်သို့ ကျဆင်းသည်။ သီးခြားစီ ကွဲပြားစွာ ပြောင်းလဲကြလျှင် တိုင်းတာချက် မြင့်တက်သည်။",
     "measureCallout": "နေရာတစ်ခုတည်းမှ လာသောကြောင့် သဘောတူညီနေသော လေ့လာတွေ့ရှိချက် တစ်ထောင်ကို လေ့လာတွေ့ရှိချက် တစ်ခုအဖြစ် သတ်မှတ်သည်။ ၎င်းသည် အဓိကအကြောင်းအရာအားလုံးဖြစ်ပြီး နံပါတ်ကို အတုလုပ်ရန် ကုန်ကျစရိတ်ကြီးစေသောအရာ ဖြစ်သည်။",
-    "measureP4": "ရလဒ်ကို သုညမှ တစ် အထိ အပိုင်းအခြားတစ်ခုအတွင်း ထားသတ်မှတ်သည်။ အနည်းဆုံးအဆင့်အောက်တွင် မည်သည့်အရာကိုမျှ ပြောရန် သီးခြားချုပ်ချယ်မှု မလုံလောက်ပါသောကြောင့် အမှတ်သည် ခန့်မှန်းချက်တစ်ခုမဟုတ်ဘဲ သုညဖြစ်သည်။ ပစ်မှတ်အဆင့်အထက်တွင် အပိုင်းအခြားသည် အပြည့်ဖြစ်သည်။ ကြားအလတ်တွင် တည်ငြိမ်စွာ တိုးတက်သည်။",
     "limitsHead": "အမှတ်တစ်ခု မပြောသောအရာ",
     "limitsP1": "အပြည့်အစုံ ဒီဇိုင်းတွင် အချက်ငါးခု ပါဝင်သည်- အခြေခံ ကိုယ်ပိုင်ဂုဏ်သတ္တိ၊ သမာဓိ၊ ခံနိုင်ရည်၊ ၎င်း၏ မပြည့်စုံမှုအား သတိပြုမှု၊ နှင့် ရေရှည် လိုက်လျောညီထွေမှု။ ၎င်းတို့ကို အချင်းချင်း မြှောက်ကြသည့်အတွက် တစ်ခုခုသည် သုညဖြစ်နေလျှင် စုစုပေါင်းသည် သုညဖြစ်သွားသည်။ ၎င်းသည် တမင်ပြုလုပ်ထားခြင်းဖြစ်သည်။ စနစ်တစ်ခုသည် ဤအချက်များထဲမှ တစ်ခုကို စာနာ၍ အခြားအချက်များတွင် ပိုကောင်းသလိုပြရန် ရောင်းစားလို့ မရပါ။",
-    "limitsP2": "ရေရှည် လိုက်လျောညီထွေမှုကိုသာ ထုတ်ပြန်သည်၊ အကြောင်းမှာ ဤတိုင်းတာမှုက အမှန်တကယ် တွက်ချက်ပေးသော တစ်ခုတည်းသောအချက် ဖြစ်သောကြောင့်ဖြစ်သည်။ ကျန်သောအချက်လေးခုသည် scorer မှ မရသေးသော signal များ လိုအပ်သည်။ ခန့်မှန်းချက်လေးခုနှင့် တိုင်းတာမှုတစ်ခုကို မြှောက်ပြီး ထုတ်ပြန်ခြင်းသည် နံပါတ်တစ်ခုကို ဖန်တီးလိုက်ခြင်းသာ ဖြစ်မည်ဖြစ်သောကြောင့် ကုဒ်သည် ၎င်းကို ငြင်းဆန်ပြီး ဤနေရာတွင် ကျွန်ုပ်တို့ ဤအတိုင်းပြောပါသည်။",
     "limitsP3": "ထို့ကြောင့် အမှတ်တစ်ခုကို ၎င်း၏ အမှန်တကယ် သဘောနှင့်အညီ ဖတ်ပါ- ၎င်းသည် အေးဂျင့်တစ်ခု၏ မှတ်တမ်းနောက်ကွယ်တွင် အချိန်ကာလတစ်ခုအတွင်း သီးခြားချုပ်ချယ်မှု မည်မျှရှိသည်ကို အမည်ဖော်ပြထားသော အခြားပါတီတစ်ဦးမှ ပြောကြားချက်တစ်ခု ဖြစ်သည်။ ၎င်းသည် အသိအမှတ်ပြုလက်မှတ် (certification) မဟုတ်၊ စီရင်ချက် (verdict) လည်းမဟုတ်ပါ။",
     "honestHead": "၎င်းကို ရိုးသားမှုရှိနေစေသောအရာများ",
     "honest1Head": "ကိုယ်တိုင် အမှတ်ပေးခြင်းကို ဖော်ပြ၍မရ",
