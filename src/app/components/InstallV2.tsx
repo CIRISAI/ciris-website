@@ -173,7 +173,7 @@ export default function InstallV2({ t, locale }: { t: Dictionary; locale: string
           <p>{i.apkBody}</p>
           <div className={s.ctaRow}>
             <a href={R.apk.url} className={`${s.btn} ${s.btnS}`}>
-              {i.apkBtn} · {R.apk.size}
+              {i.apkBtn} · {R.apk.version} · {R.apk.size}
             </a>
           </div>
         </div>
