@@ -5,7 +5,7 @@ import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import { PREFIXED_LOCALES, LOCALIZED_ROUTES } from "@/i18n/config";
-import { DEFAULT_OG_IMAGE } from "@/lib/seo";
+import { DEFAULT_OG_IMAGE, HOLON_KEYWORDS } from "@/lib/seo";
 import V1Banner from "@/app/components/V1Banner";
 import { NEW_LOOK_ROUTES, DARK_SCENE_ROUTES } from "@/app/components/newLookRoutes";
 
@@ -212,6 +212,17 @@ const jsonLd = {
       publisher: { "@id": "https://ciris.ai/#organization" },
       url: "https://zenodo.org/records/19839280",
       sameAs: "https://doi.org/10.5281/zenodo.19839280",
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://zenodo.org/records/25430729",
+      name: "One walk: the object, its constants, and what they are named",
+      author: { "@type": "Person", "name": "Eric Moore" },
+      publisher: { "@id": "https://ciris.ai/#organization" },
+      datePublished: "2026-12-19",
+      url: "https://zenodo.org/records/25430729",
+      sameAs: "https://doi.org/10.5281/zenodo.25430562",
+      keywords: HOLON_KEYWORDS.join(", "),
     },
     {
       "@type": "TechArticle",
