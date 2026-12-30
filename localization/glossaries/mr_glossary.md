@@ -183,3 +183,13 @@ Keep them exactly, including any article the rendering carries.
 - Agreement with this glossary or with the anchors is NOT a finding. Report a terminology finding only when the translation disagrees with them.
 - `lobby.store.*` strings are the two lines of an App Store / Google Play badge ("Download on the" + "App Store", "Get it on" + "Google Play"). Judge each line as half of the standard badge wording, never as a sentence.
 - When the English source itself says Accord (a historical reference to the document the Constitution replaced), keep the shipped rendering the anchors use. The retired term in the source is not a terminology finding.
+
+## One Walk Terms (/holon)
+
+Inflect these as the sentence needs. Frame and beat keep the renderings the page already shipped.
+
+| English | Rendering | Usage Context |
+|---------|-----------|---------------|
+| frame | फ्रेम | One tick of time in the walk, like a frame of a film |
+| beat | बीट | Three frames in a row, the walk's repeating cycle; a rhythm word |
+| the walk | चाल | The one rule that moves everything, from the physics term "quantum walk"; also the subject of "The walk 5.33" |

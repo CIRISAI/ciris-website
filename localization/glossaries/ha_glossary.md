@@ -205,3 +205,13 @@ Keep them exactly, including any article the rendering carries.
 | safety case | Hujjar aminci | The argued case that CIRIS is safe (the /safety page); a term of art from safety engineering, not a legal case |
 | Meta-Goal M-1 | Meta-Goal M-1 | The Constitution's top-level goal; M-1 is a label, keep it |
 | Constitutional AI | Constitutional AI | Anthropic's training method, a proper name: keep it in English exactly; it is NOT the CIRIS Constitution and the Constitution row does not apply to it |
+
+## One Walk Terms (/holon)
+
+Inflect these as the sentence needs. Frame and beat keep the renderings the page already shipped.
+
+| English | Rendering | Usage Context |
+|---------|-----------|---------------|
+| frame | firam | One tick of time in the walk, like a frame of a film |
+| beat | bugu | Three frames in a row, the walk's repeating cycle; a rhythm word |
+| the walk | tattaki | The one rule that moves everything, from the physics term "quantum walk"; also the subject of "The walk 5.33" |
