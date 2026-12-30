@@ -56,14 +56,49 @@ const DICT_OG: Record<string, "homeHero" | "safety" | "scoring" | "values" | "we
   "/coordination": "coordinationPage",
 };
 
-function dictOg(basePath: string, locale: string): { title: string; description: string } | undefined {
+type DictSeo = { title: string; description: string; pageTitle?: string; standard?: string };
+
+function dictOg(basePath: string, locale: string): DictSeo | undefined {
   const section = DICT_OG[basePath];
   if (!section) return undefined;
-  const d = getDictionary(locale)[section] as { ogTitle?: string; ogDescription?: string };
+  const d = getDictionary(locale)[section] as {
+    ogTitle?: string;
+    ogDescription?: string;
+    seoTitle?: string;
+    seoStandard?: string;
+  };
   const title = d.ogTitle?.trim();
   const description = d.ogDescription?.trim();
-  return title && description ? { title, description } : undefined;
+  return title && description
+    ? { title, description, pageTitle: d.seoTitle?.trim(), standard: d.seoStandard?.trim() }
+    : undefined;
 }
+
+// The terms a physicist searches by (issue #116), for the archived paper of
+// 19 December 2026. English in every locale: they are the field's own search terms.
+export const HOLON_KEYWORDS = [
+  "discrete-time quantum walk",
+  "split-step quantum walk",
+  "three-dimensional quantum walk",
+  "quantum cellular automaton",
+  "Floquet period",
+  "Weyl equation",
+  "fermion doubling",
+  "Weyl nodes",
+  "Brillouin zone corners",
+  "Nielsen–Ninomiya theorem",
+  "Standard Model generation",
+  "SO(10) spinor",
+  "hypercharge assignment",
+  "anomaly cancellation",
+  "ancilla qubit",
+  "neutrino mass-squared difference ratio",
+  "Lean 4",
+  "machine-checked proof",
+  "preregistered prediction",
+];
+
+const PAGE_KEYWORDS: Record<string, string[]> = { "/holon": HOLON_KEYWORDS };
 
 export function localizedSeo(basePath: string, locale: string): Metadata {
   const og =
@@ -74,14 +109,22 @@ export function localizedSeo(basePath: string, locale: string): Metadata {
   const heroOg = dictOg(basePath, locale);
   const title = heroOg?.title ?? og?.title;
   const description = heroOg?.description ?? og?.description;
+  // A page may carry a browser title apart from its card's title (seoTitle), and
+  // one sentence in its field's standard terms after the plain description
+  // (seoStandard). The social card keeps the plain title and description.
+  const pageTitle = heroOg?.pageTitle || title;
+  const pageDescription =
+    heroOg?.standard && description ? `${description} ${heroOg.standard}` : description;
+  const keywords = PAGE_KEYWORDS[basePath];
   const image = ogImage(basePath, locale);
   const languages: Record<string, string> = {};
   for (const l of LOCALES) languages[l.code] = localizedPath(basePath, l.code);
   languages["x-default"] = basePath;
   const url = localizedPath(basePath, locale);
   return {
-    title,
-    description,
+    title: pageTitle,
+    description: pageDescription,
+    ...(keywords ? { keywords } : {}),
     alternates: { canonical: url, languages },
     openGraph: {
       type: "website",

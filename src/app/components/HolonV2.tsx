@@ -392,6 +392,8 @@ export default function HolonV2({ t, locale }: { t: Dictionary; locale: string }
             {p.repoLabel}
           </a>
         </div>
+        {/* The field's own terms, in visible text, so a search in them finds the page (issue #116). */}
+        <p className={s.paragraph} style={{ marginTop: 20 }}>{rich(p.sciBlock)}</p>
       </section>
 
       <section className={s.section} id="paper">
