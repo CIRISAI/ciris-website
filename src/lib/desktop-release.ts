@@ -6,8 +6,8 @@ export const DESKTOP_RELEASE = {
   version: "3.1.6",
   page: "https://github.com/CIRISAI/CIRISAgent/releases/tag/v3.1.6-stable",
   windows: { url: `${BASE}/CIRIS-Setup-3.1.6-x64.exe`, size: "269 MB" },
-  macArm: { url: "https://github.com/CIRISAI/CIRISAgent/releases/download/v3.1.5-stable/CIRIS-3.1.5-macos-arm64.dmg", size: "602 MB", version: "3.1.5" },
-  macIntel: { url: "https://github.com/CIRISAI/CIRISAgent/releases/download/v3.1.5-stable/CIRIS-3.1.5-macos-x86_64.dmg", size: "561 MB", version: "3.1.5" },
+  macArm: { url: `${BASE}/CIRIS-3.1.6-macos-arm64.dmg`, size: "464 MB", version: "3.1.6" },
+  macIntel: { url: `${BASE}/CIRIS-3.1.6-macos-x86_64.dmg`, size: "478 MB", version: "3.1.6" },
   linuxX64: { url: `${BASE}/CIRIS-3.1.6-linux-x86_64.tar.gz`, size: "406 MB" },
   linuxArm: { url: `${BASE}/CIRIS-3.1.6-linux-aarch64.tar.gz`, size: "229 MB" },
   // Signed release build (ai.ciris.mobile) for sideloading, built and attached by hand after the tag, so it can be a version
